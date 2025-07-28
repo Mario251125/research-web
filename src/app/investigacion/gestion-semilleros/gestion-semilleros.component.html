@@ -169,11 +169,17 @@
   </table>
 
   <div *ngIf="selectedSemillero" class="tabs-container">
-    <nav class="tabs-nav">
-      <button [class.active]="activeTab === 'informacion'" (click)="setActiveTab('informacion')">Información General</button>
-      <button [class.active]="activeTab === 'docentes'" (click)="setActiveTab('docentes')">Docentes</button>
-      <button [class.active]="activeTab === 'estudiantes'" (click)="setActiveTab('estudiantes')">Estudiantes</button>
-    </nav>
+    <ul class="nav nav-tabs">
+      <li class="nav-item">
+<a class="nav-link" [class.active]="activeTab === 'informacion'" (click)="setActiveTab('informacion'); $event.preventDefault()" href="#">Información General</a>
+      </li>
+      <li class="nav-item">
+<a class="nav-link" [class.active]="activeTab === 'docentes'" (click)="setActiveTab('docentes'); $event.preventDefault()" href="#">Docentes</a>
+      </li>
+      <li class="nav-item">
+<a class="nav-link" [class.active]="activeTab === 'estudiantes'" (click)="setActiveTab('estudiantes'); $event.preventDefault()" href="#">Estudiantes</a>
+      </li>
+    </ul>
 
     <div class="tab-content">
       <div *ngIf="activeTab === 'informacion'">
@@ -233,6 +239,31 @@
       <div *ngIf="activeTab === 'docentes'">
         <h3>Docentes que dirigen, aportan y/o acompañan el semillero de investigación</h3>
         <button (click)="addDocente()" class="btn btn-secondary mb-2">Añadir docente</button>
+
+        <div *ngIf="showDocenteSearchForm" class="docente-search-form">
+          <h4>Buscar Docente</h4>
+          <div class="form-row">
+            <label>Nombre y Apellidos:</label>
+            <input type="text" [(ngModel)]="searchNombreApellido" placeholder="Ingrese nombre y apellidos" />
+          </div>
+          <div class="form-row">
+            <label>Cédula:</label>
+            <input type="number" [(ngModel)]="searchCedula" placeholder="Ingrese número de cédula" />
+          </div>
+          <button (click)="searchDocentes()" class="btn btn-primary mb-2 me-2">Buscar</button>
+          <button (click)="cancelDocenteSearch()" class="btn btn-secondary mb-2">Cancelar</button>
+
+          <div *ngIf="searchResultsDocentes.length > 0" class="search-results">
+            <h5>Resultados de búsqueda:</h5>
+            <ul>
+              <li *ngFor="let docente of searchResultsDocentes" class="search-result-item">
+                {{ docente.nombreCompleto }} - Cédula: {{ docente.numeroIdentificacion }}
+                <button (click)="selectDocente(docente)" class="btn btn-success btn-sm ms-2">Añadir</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
         <div *ngFor="let docente of selectedSemillero.docentes; let i = index" class="docente-entry">
           <h4>Docente {{ i + 1 }}</h4>
           <div class="form-row">

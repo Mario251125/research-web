@@ -167,3 +167,66 @@ button[type="submit"]:disabled {
 .forgot-password-btn:hover {
   background-color: rgba(247, 183, 51, 0.2);
 }
+
+.recovery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f7b733;
+}
+
+.recovery-form h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.recovery-form p {
+  font-size: 1rem;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.recovery-form .form-group input {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.recovery-form .form-group input:focus {
+  box-shadow: 0 0 8px 2px #f7b733;
+}
+
+.recovery-form button[type="submit"],
+.recovery-form button[type="button"] {
+  background-color: #f7b733;
+  color: #1a2a6c;
+  font-weight: 700;
+  padding: 12px 0;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(247, 183, 51, 0.6);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.recovery-form button[type="submit"]:hover:not(:disabled),
+.recovery-form button[type="button"]:hover {
+  background-color: #e6a800;
+}
+
+.recovery-form button[type="submit"]:disabled {
+  background-color: #bfbfbf;
+  cursor: not-allowed;
+  box-shadow: none;
+}

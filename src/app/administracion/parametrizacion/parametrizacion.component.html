@@ -1,50 +1,270 @@
 <div class="container mt-4">
   <h2>Parametrización</h2>
 
-  <div class="module-filters mb-3">
-    <button *ngFor="let module of modulesKeys" class="btn btn-outline-primary custom-btn me-2" [class.active]="selectedModule === module" (click)="selectModule(module)">
-      <i [ngClass]="getModuleIcon(module)" class="me-1"></i> {{ getModuleLabel(module) }}
+  <div class="d-flex mb-3">
+    <button *ngFor="let module of modules; let i = index" class="custom-btn me-2" [class.active]="selectedModuleIndex === i" (click)="selectedModuleIndex = i; selectedSubmoduleIndex = null">
+      {{ module.name }}
     </button>
   </div>
 
-  <div *ngFor="let category of getCategories()" class="category-box mb-4 p-3 rounded shadow-sm bg-white">
-    <h4 class="category-title">
-      {{ getCategoryLabel(category) }}
-      <small class="text-muted d-block">{{ getCategoryDescription(category) }}</small>
-    </h4>
-    <ul class="list-group mb-2">
-      <li *ngFor="let option of getOptions(category); let i = index" class="list-group-item d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-          <span (dblclick)="enableEdit(category, i)" *ngIf="!isEditing(category, i)">{{ option }}</span>
-          <input *ngIf="isEditing(category, i)" type="text" class="form-control me-2" [(ngModel)]="editValue" (blur)="saveEdit(category, i)" (keydown.enter)="saveEdit(category, i)" />
-          <button class="btn btn-link btn-sm p-0 ms-2" title="Editar" *ngIf="!isEditing(category, i)" (click)="enableEdit(category, i)">
-            <i class="fas fa-pencil-alt"></i>
-          </button>
-        </div>
-        <button class="btn btn-danger btn-sm" (click)="confirmDelete(category, i)">Eliminar</button>
-      </li>
-    </ul>
-    <div class="input-group input-group-sm align-items-center">
-      <input type="text" class="form-control me-2" [(ngModel)]="newOption" placeholder="Nueva opción para {{ getCategoryLabel(category) }}">
-      <button class="btn btn-primary" (click)="addOption(category)">Agregar</button>
-    </div>
-  </div>
+  <div *ngIf="modules.length > 0">
+    <div *ngFor="let submodule of modules[selectedModuleIndex].submodules; let j = index" class="mb-3">
+      <h5 class="submodule-header" [class.expanded]="submodule.expanded" (click)="toggleSubmodule(selectedModuleIndex, j)">
+        <i class="fas" [ngClass]="{'fa-chevron-down': submodule.expanded, 'fa-chevron-right': !submodule.expanded}"></i>
+        {{ submodule.name }}
+      </h5>
+      <div *ngIf="submodule.expanded" class="p-3 border rounded bg-light">
+        <!-- For Gestión de usuario, show estados table and nested tables for sedes, facultades, programas -->
+        <ng-container *ngIf="submodule.name === 'Gestión de usuario'">
+          <!-- Estados table -->
+          <h6>Estados</h6>
+          <table class="table table-sm table-bordered mb-3">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.codigo" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.nombre" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.estado" placeholder="Filtrar Estado" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let option of filterOptions(submodule); let k = index">
+                <td *ngIf="submodule.editingIndex !== k">{{ option.codigo }}</td>
+                <td *ngIf="submodule.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.codigo" /></td>
+                <td *ngIf="submodule.editingIndex !== k">{{ option.nombre }}</td>
+                <td *ngIf="submodule.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.nombre" /></td>
+                <td *ngIf="submodule.editingIndex !== k">{{ option.estado }}</td>
+                <td *ngIf="submodule.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.estado" /></td>
+                <td>
+                  <button *ngIf="submodule.editingIndex !== k" class="btn btn-sm btn-danger me-2" (click)="deleteOption(submodule, k)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button *ngIf="submodule.editingIndex !== k" class="btn btn-sm btn-primary" (click)="startEdit(submodule, k)">
+                    Editar
+                  </button>
+                  <button *ngIf="submodule.editingIndex === k" class="btn btn-sm btn-success me-2" (click)="saveEdit(submodule)">
+                    Guardar
+                  </button>
+                  <button *ngIf="submodule.editingIndex === k" class="btn btn-sm btn-secondary" (click)="cancelEdit(submodule)">
+                    Cancelar
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="submodule.editingIndex === null">
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.estado" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="addOption(submodule)">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
 
-  <!-- Confirmation Modal -->
-  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="confirmDeleteLabel">Confirmar eliminación</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body">
-          ¿Está seguro que desea eliminar esta opción?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-danger" (click)="deleteConfirmed()">Eliminar</button>
-        </div>
+          <!-- Nested tables for sedes, facultades, programas -->
+          <ng-container *ngFor="let subfield of submodule.subfields">
+            <div class="mb-3">
+              <h6>{{ subfield.name }}</h6>
+              <table class="table table-sm table-bordered mb-3">
+                <thead>
+                  <tr>
+                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.codigo" placeholder="Filtrar Código" /></th>
+                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.nombre" placeholder="Filtrar Nombre" /></th>
+                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.estado" placeholder="Filtrar Estado" /></th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let option of (subfield.name === 'Facultad' ? filterFacultades(subfield) : (subfield.name === 'Programa' ? filterProgramas(subfield) : filterOptions(subfield))); let k = index" (click)="
+                    subfield.name === 'Sede' ? selectSede(option.codigo) :
+                    subfield.name === 'Facultad' ? selectFacultad(option.codigo) : null
+                  " [class.selected]="
+                    (subfield.name === 'Sede' && option.codigo === selectedSedeCodigo) ||
+                    (subfield.name === 'Facultad' && option.codigo === selectedFacultadCodigo)
+                  ">
+                    <td *ngIf="subfield.editingIndex !== k">{{ option.codigo }}</td>
+                    <td *ngIf="subfield.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.newOption.codigo" /></td>
+                    <td *ngIf="subfield.editingIndex !== k">{{ option.nombre }}</td>
+                    <td *ngIf="subfield.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.newOption.nombre" /></td>
+                    <td *ngIf="subfield.editingIndex !== k">{{ option.estado }}</td>
+                    <td *ngIf="subfield.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.newOption.estado" /></td>
+                    <td>
+                      <button *ngIf="subfield.editingIndex !== k" class="btn btn-sm btn-danger me-2" (click)="deleteOption(subfield, k)">
+                        <i class="fas fa-times-circle"></i>
+                      </button>
+                      <button *ngIf="subfield.editingIndex !== k" class="btn btn-sm btn-primary" (click)="startEdit(subfield, k)">
+                        Editar
+                      </button>
+                      <button *ngIf="subfield.editingIndex === k" class="btn btn-sm btn-success me-2" (click)="saveEdit(subfield)">
+                        Guardar
+                      </button>
+                      <button *ngIf="subfield.editingIndex === k" class="btn btn-sm btn-secondary" (click)="cancelEdit(subfield)">
+                        Cancelar
+                      </button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="subfield.editingIndex === null">
+                    <td><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.newOption.codigo" /></td>
+                    <td><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.newOption.nombre" /></td>
+                    <td><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.newOption.estado" /></td>
+                    <td><button class="btn btn-sm btn-primary" (click)="addOption(subfield)">Agregar</button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Recursive rendering of nested subfields -->
+              <ng-container *ngIf="subfield.subfields?.length">
+                <ng-container *ngFor="let nestedSubfield of subfield.subfields">
+                  <div class="mb-3">
+                    <h6>{{ nestedSubfield.name }}</h6>
+                    <table class="table table-sm table-bordered mb-3">
+                      <thead>
+                        <tr>
+                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.codigo" placeholder="Filtrar Código" /></th>
+                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.nombre" placeholder="Filtrar Nombre" /></th>
+                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.estado" placeholder="Filtrar Estado" /></th>
+                          <th>Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let option of (nestedSubfield.name === 'Facultad' ? filterFacultades(nestedSubfield) : (nestedSubfield.name === 'Programa' ? filterProgramas(nestedSubfield) : filterOptions(nestedSubfield))); let k = index" (click)="
+                          nestedSubfield.name === 'Sede' ? selectSede(option.codigo) :
+                          nestedSubfield.name === 'Facultad' ? selectFacultad(option.codigo) : null
+                        " [class.selected]="
+                          (nestedSubfield.name === 'Sede' && option.codigo === selectedSedeCodigo) ||
+                          (nestedSubfield.name === 'Facultad' && option.codigo === selectedFacultadCodigo)
+                        ">
+                          <td *ngIf="nestedSubfield.editingIndex !== k">{{ option.codigo }}</td>
+                          <td *ngIf="nestedSubfield.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.newOption.codigo" /></td>
+                          <td *ngIf="nestedSubfield.editingIndex !== k">{{ option.nombre }}</td>
+                          <td *ngIf="nestedSubfield.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.newOption.nombre" /></td>
+                          <td *ngIf="nestedSubfield.editingIndex !== k">{{ option.estado }}</td>
+                          <td *ngIf="nestedSubfield.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.newOption.estado" /></td>
+                          <td>
+                            <button *ngIf="nestedSubfield.editingIndex !== k" class="btn btn-sm btn-danger me-2" (click)="deleteOption(nestedSubfield, k)">
+                              <i class="fas fa-times-circle"></i>
+                            </button>
+                            <button *ngIf="nestedSubfield.editingIndex !== k" class="btn btn-sm btn-primary" (click)="startEdit(nestedSubfield, k)">
+                              Editar
+                            </button>
+                            <button *ngIf="nestedSubfield.editingIndex === k" class="btn btn-sm btn-success me-2" (click)="saveEdit(nestedSubfield)">
+                              Guardar
+                            </button>
+                            <button *ngIf="nestedSubfield.editingIndex === k" class="btn btn-sm btn-secondary" (click)="cancelEdit(nestedSubfield)">
+                              Cancelar
+                            </button>
+                          </td>
+                        </tr>
+                        <tr *ngIf="nestedSubfield.editingIndex === null">
+                          <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.newOption.codigo" /></td>
+                          <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.newOption.nombre" /></td>
+                          <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.newOption.estado" /></td>
+                          <td><button class="btn btn-sm btn-primary" (click)="addOption(nestedSubfield)">Agregar</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <!-- Recursive rendering of nested subfields -->
+                    <ng-container *ngIf="nestedSubfield.subfields?.length">
+                      <ng-container *ngFor="let nestedSubfield2 of nestedSubfield.subfields">
+                        <div class="mb-3">
+                          <h6>{{ nestedSubfield2.name }}</h6>
+                          <table class="table table-sm table-bordered mb-3">
+                            <thead>
+                              <tr>
+                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.codigo" placeholder="Filtrar Código" /></th>
+                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.nombre" placeholder="Filtrar Nombre" /></th>
+                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.estado" placeholder="Filtrar Estado" /></th>
+                                <th>Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let option of (nestedSubfield2.name === 'Facultad' ? filterFacultades(nestedSubfield2) : (nestedSubfield2.name === 'Programa' ? filterProgramas(nestedSubfield2) : filterOptions(nestedSubfield2))); let k = index" (click)="
+                                nestedSubfield2.name === 'Sede' ? selectSede(option.codigo) :
+                                nestedSubfield2.name === 'Facultad' ? selectFacultad(option.codigo) : null
+                              " [class.selected]="
+                                (nestedSubfield2.name === 'Sede' && option.codigo === selectedSedeCodigo) ||
+                                (nestedSubfield2.name === 'Facultad' && option.codigo === selectedFacultadCodigo)
+                              ">
+                                <td *ngIf="nestedSubfield2.editingIndex !== k">{{ option.codigo }}</td>
+                                <td *ngIf="nestedSubfield2.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.newOption.codigo" /></td>
+                                <td *ngIf="nestedSubfield2.editingIndex !== k">{{ option.nombre }}</td>
+                                <td *ngIf="nestedSubfield2.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.newOption.nombre" /></td>
+                                <td *ngIf="nestedSubfield2.editingIndex !== k">{{ option.estado }}</td>
+                                <td *ngIf="nestedSubfield2.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.newOption.estado" /></td>
+                                <td>
+                                  <button *ngIf="nestedSubfield2.editingIndex !== k" class="btn btn-sm btn-danger me-2" (click)="deleteOption(nestedSubfield2, k)">
+                                    <i class="fas fa-times-circle"></i>
+                                  </button>
+                                  <button *ngIf="nestedSubfield2.editingIndex !== k" class="btn btn-sm btn-primary" (click)="startEdit(nestedSubfield2, k)">
+                                    Editar
+                                  </button>
+                                  <button *ngIf="nestedSubfield2.editingIndex === k" class="btn btn-sm btn-success me-2" (click)="saveEdit(nestedSubfield2)">
+                                    Guardar
+                                  </button>
+                                  <button *ngIf="nestedSubfield2.editingIndex === k" class="btn btn-sm btn-secondary" (click)="cancelEdit(nestedSubfield2)">
+                                    Cancelar
+                                  </button>
+                                </td>
+                              </tr>
+                              <tr *ngIf="nestedSubfield2.editingIndex === null">
+                                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.newOption.codigo" /></td>
+                                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.newOption.nombre" /></td>
+                                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.newOption.estado" /></td>
+                                <td><button class="btn btn-sm btn-primary" (click)="addOption(nestedSubfield2)">Agregar</button></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </div>
+          </ng-container>
+        </ng-container>
+
+        <!-- For Gestión de roles, show estados table -->
+        <ng-container *ngIf="submodule.name === 'Gestión de roles'">
+          <h6>Estados</h6>
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.codigo" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.nombre" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.estado" placeholder="Filtrar Estado" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let option of filterOptions(submodule); let k = index">
+                <td *ngIf="submodule.editingIndex !== k">{{ option.codigo }}</td>
+                <td *ngIf="submodule.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.codigo" /></td>
+                <td *ngIf="submodule.editingIndex !== k">{{ option.nombre }}</td>
+                <td *ngIf="submodule.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.nombre" /></td>
+                <td *ngIf="submodule.editingIndex !== k">{{ option.estado }}</td>
+                <td *ngIf="submodule.editingIndex === k"><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.estado" /></td>
+                <td>
+                  <button *ngIf="submodule.editingIndex !== k" class="btn btn-sm btn-danger me-2" (click)="deleteOption(submodule, k)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button *ngIf="submodule.editingIndex !== k" class="btn btn-sm btn-primary" (click)="startEdit(submodule, k)">
+                    Editar
+                  </button>
+                  <button *ngIf="submodule.editingIndex === k" class="btn btn-sm btn-success me-2" (click)="saveEdit(submodule)">
+                    Guardar
+                  </button>
+                  <button *ngIf="submodule.editingIndex === k" class="btn btn-sm btn-secondary" (click)="cancelEdit(submodule)">
+                    Cancelar
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="submodule.editingIndex === null">
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.newOption.estado" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="addOption(submodule)">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
       </div>
     </div>
   </div>

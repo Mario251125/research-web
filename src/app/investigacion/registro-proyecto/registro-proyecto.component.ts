@@ -7,13 +7,22 @@ import { ConvocatoriasComponent } from '../convocatorias/convocatorias.component
 interface Investigador {
   nroIdentificacion: string;
   nombresApellidos: string;
+  telefono?: string;
+  correoElectronico?: string;
+  facultadPrograma?: string;
+  grupoInvestigacion?: string;
   horasDedicacion: number;
   institucion?: string;
+  lineasInvestigacionGrupo?: string[];
+  lineasInvestigacionInstitucional?: string[];
 }
 
 interface Estudiante {
   nroIdentificacion: string;
   nombresApellidos: string;
+  semillero?: string;
+  facultad?: string;
+  programa?: string;
 }
 
 interface LugarEjecucion {
@@ -22,6 +31,8 @@ interface LugarEjecucion {
   ciudad: string;
   institucion: string;
   duracion: number;
+  tipoProyecto?: string;
+  entidadesExternas?: string;
 }
 
 interface ResultadoEsperado {
@@ -36,8 +47,11 @@ interface ResultadoEsperado {
 interface EvaluadorSugerido {
   nroIdentificacion: string;
   nombresApellidos: string;
+  correoElectronico?: string;
   institucion: string;
+  referencias?: string;
 }
+
 
 @Component({
   selector: 'app-registro-proyecto',
@@ -94,6 +108,16 @@ export class RegistroProyectoComponent implements OnInit {
   sedes: string[] = ['Sede 1', 'Sede 2', 'Sede 3'];
   gruposInvestigacion: string[] = ['Grupo 1', 'Grupo 2', 'Grupo 3'];
   lineas: string[] = ['Línea Institucional', 'Línea Facultad', 'Ambas'];
+
+  // New properties for multi-select and search features
+  lineasInvestigacionGrupo: string[] = ['Línea 1', 'Línea 2', 'Línea 3'];
+  lineasInvestigacionInstitucional: string[] = ['Institucional 1', 'Institucional 2', 'Institucional 3'];
+  nuevaLineaInvestigacion: string = '';
+
+  semilleros: string[] = ['Semillero 1', 'Semillero 2', 'Semillero 3'];
+  programasPorFacultad: { [key: number]: string[] } = {};
+
+  objetivosEspecificosList: string[] = [];
 
   // New properties for countries, departments, and cities
   countries: string[] = ['Colombia', 'Argentina', 'Chile'];
@@ -160,6 +184,34 @@ export class RegistroProyectoComponent implements OnInit {
     ]
   };
 
+  // New properties for Impacto section
+  listaImpactos: string[] = [
+    'Impactos sobre la productividad y competitividad',
+    'Impactos regionales',
+    'Impactos en la calidad de vida de la población',
+    'Impactos en las políticas públicas',
+    'Impactos sobre el medio ambiente y la sociedad',
+    'Impactos de Ciencia, Tecnología e Innovación',
+    'Otros impactos que los proponentes consideren pertinentes'
+  ];
+  impactosSeleccionados: string[] = [];
+
+  // New property for comité de ética approval
+  requiereComiteEtica: string = '';
+
+  // Method to handle impacto checkbox changes
+  onImpactoChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const value = input.value;
+    if (input.checked) {
+      if (!this.impactosSeleccionados.includes(value)) {
+        this.impactosSeleccionados.push(value);
+      }
+    } else {
+      this.impactosSeleccionados = this.impactosSeleccionados.filter(i => i !== value);
+    }
+  }
+
   onFileSelected: any = (event: any) => {
     const file: File = event.target.files[0];
     // Implement file handling logic here
@@ -178,6 +230,55 @@ export class RegistroProyectoComponent implements OnInit {
     const selectedDepartment = this.lugaresEjecucion[index].departamento;
     this.dynamicCities[index] = this.citiesByDepartment[selectedDepartment] || [];
     this.lugaresEjecucion[index].ciudad = '';
+  }
+
+  // Search methods for Investigador Principal, Co-investigador, Estudiante
+  searchInvestigadorPrincipal(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const query = input.value;
+    console.log('Buscar Investigador Principal:', query);
+  }
+
+  searchCoInvestigador(index: number, event: Event) {
+    const input = event.target as HTMLInputElement;
+    const query = input.value;
+    console.log(`Buscar Co-investigador ${index}:`, query);
+  }
+
+  searchEstudiante(index: number, event: Event) {
+    const input = event.target as HTMLInputElement;
+    const query = input.value;
+    console.log(`Buscar Estudiante ${index}:`, query);
+  }
+
+  // Add new line of investigation
+  agregarNuevaLineaInvestigacion() {
+    if (this.nuevaLineaInvestigacion.trim() !== '') {
+      this.lineasInvestigacionInstitucional.push(this.nuevaLineaInvestigacion.trim());
+      this.nuevaLineaInvestigacion = '';
+    }
+  }
+
+  // Add/remove objectives
+  addObjetivo() {
+    this.objetivosEspecificosList.push('');
+  }
+
+  removeObjetivo(index: number) {
+    this.objetivosEspecificosList.splice(index, 1);
+  }
+
+  // Handle facultad change for estudiantes vinculados
+  onFacultadChange(index: number) {
+    const facultad = this.estudiantesVinculados[index].facultad;
+    // Example: update programasPorFacultad dynamically
+    if (facultad === 'Facultad 1') {
+      this.programasPorFacultad[index] = ['Programa 1', 'Programa 2'];
+    } else if (facultad === 'Facultad 2') {
+      this.programasPorFacultad[index] = ['Programa 3', 'Programa 4'];
+    } else {
+      this.programasPorFacultad[index] = [];
+    }
   }
 
   onDocumentosAdicionalesSelected(event: any) {
@@ -256,7 +357,7 @@ export class RegistroProyectoComponent implements OnInit {
   }
 
   addCoInvestigador() {
-    this.coInvestigadores.push({ nroIdentificacion: '', nombresApellidos: '', horasDedicacion: 0, institucion: '' });
+    this.coInvestigadores.push({ nroIdentificacion: '', nombresApellidos: '', telefono: '', correoElectronico: '', horasDedicacion: 0, institucion: '' });
   }
 
   removeCoInvestigador(index: number) {
@@ -264,7 +365,7 @@ export class RegistroProyectoComponent implements OnInit {
   }
 
   addEstudiante() {
-    this.estudiantesVinculados.push({ nroIdentificacion: '', nombresApellidos: '' });
+    this.estudiantesVinculados.push({ nroIdentificacion: '', nombresApellidos: '', semillero: '', facultad: '', programa: '' });
   }
 
   removeEstudiante(index: number) {
@@ -272,7 +373,7 @@ export class RegistroProyectoComponent implements OnInit {
   }
 
   addLugarEjecucion() {
-    this.lugaresEjecucion.push({ pais: '', departamento: '', ciudad: '', institucion: '', duracion: 0 });
+    this.lugaresEjecucion.push({ pais: '', departamento: '', ciudad: '', institucion: '', duracion: 0, tipoProyecto: '', entidadesExternas: '' });
     const index = this.lugaresEjecucion.length - 1;
     this.dynamicDepartments[index] = [];
     this.dynamicCities[index] = [];
@@ -293,7 +394,7 @@ export class RegistroProyectoComponent implements OnInit {
   }
 
   addEvaluadorSugerido() {
-    this.evaluadoresSugeridos.push({ nroIdentificacion: '', nombresApellidos: '', institucion: '' });
+    this.evaluadoresSugeridos.push({ nroIdentificacion: '', nombresApellidos: '', correoElectronico: '', institucion: '' });
   }
 
   removeEvaluadorSugerido(index: number) {
@@ -301,11 +402,22 @@ export class RegistroProyectoComponent implements OnInit {
   }
 
   calculateValorTotal() {
+    const totalFinanciacion = this.financiacionEntidadesExternasList?.reduce((sum, item) => sum + (item.monto || 0), 0) || 0;
     this.valorTotalProyecto =
       (this.aportesInstitucion || 0) +
       (this.aportesFacultad || 0) +
-      (this.financiacionEntidadesExternas || 0) +
+      totalFinanciacion +
       (this.contrapartida || 0);
+  }
+
+  financiacionEntidadesExternasList: { entidad: string; monto: number }[] = [];
+
+  addFinanciacionEntidad() {
+    this.financiacionEntidadesExternasList.push({ entidad: '', monto: 0 });
+  }
+
+  removeFinanciacionEntidad(index: number) {
+    this.financiacionEntidadesExternasList.splice(index, 1);
   }
 
   saveProject() {
@@ -317,6 +429,10 @@ export class RegistroProyectoComponent implements OnInit {
   investigadorPrincipal: Investigador = {
     nroIdentificacion: '',
     nombresApellidos: '',
+    telefono: '',
+    correoElectronico: '',
+    facultadPrograma: '',
+    grupoInvestigacion: '',
     horasDedicacion: 0
   };
 
@@ -334,7 +450,6 @@ export class RegistroProyectoComponent implements OnInit {
   marcoTeorico: string = '';
   metodologia: string = '';
   consideracionesEticas: string = '';
-  requiereComiteEtica: string = '';
   archivoComiteEtica: File | null = null;
 
   tipoImpacto: string = '';

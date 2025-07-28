@@ -148,33 +148,116 @@ export class GestionSemillerosComponent {
     this.newSemillero.facultad = '';
   }
 
+  showDocenteSearchForm: boolean = false;
+  searchNombreApellido: string = '';
+  searchCedula: string = '';
+  searchResultsDocentes: Docente[] = [];
+
+  showEstudianteSearchForm: boolean = false;
+  searchNombreEstudiante: string = '';
+  searchCedulaEstudiante: string = '';
+  searchResultsEstudiantes: any[] = [];
+
   addDocente() {
-    this.newSemillero.docentes.push({
-      nombreCompleto: '',
-      numeroIdentificacion: null,
-      tituloProfesional: '',
-      programa: '',
-      telefonoContacto: null,
-      correoElectronico: ''
-    });
+    this.showDocenteSearchForm = true;
+    this.searchNombreApellido = '';
+    this.searchCedula = '';
+    this.searchResultsDocentes = [];
+  }
+
+  searchDocentes() {
+    // TODO: Implement actual search logic, for now mock results
+    this.searchResultsDocentes = [
+      {
+        nombreCompleto: 'Juan Pérez',
+        numeroIdentificacion: 12345678,
+        tituloProfesional: 'Ingeniero',
+        programa: 'Ingeniería Civil',
+        telefonoContacto: 3001234567,
+        correoElectronico: 'juan.perez@example.com'
+      },
+      {
+        nombreCompleto: 'María Gómez',
+        numeroIdentificacion: 87654321,
+        tituloProfesional: 'Socióloga',
+        programa: 'Sociología',
+        telefonoContacto: 3007654321,
+        correoElectronico: 'maria.gomez@example.com'
+      }
+    ];
+  }
+
+  selectDocente(docente: Docente) {
+    this.newSemillero.docentes.push({...docente});
+    this.showDocenteSearchForm = false;
+  }
+
+  cancelDocenteSearch() {
+    this.showDocenteSearchForm = false;
+  }
+
+  addEstudianteSearch() {
+    this.showEstudianteSearchForm = true;
+    this.searchNombreEstudiante = '';
+    this.searchCedulaEstudiante = '';
+    this.searchResultsEstudiantes = [];
+  }
+
+  addEstudiante() {
+    if (this.selectedSemillero) {
+      this.selectedSemillero.estudiantes.push({
+        numeroIdentificacion: null,
+        nombres: '',
+        apellidos: '',
+        programaAcademico: '',
+        semestre: null,
+        fechaIngreso: '',
+        telefonoContacto: null,
+        correoElectronico: ''
+      });
+    }
+  }
+
+  searchEstudiantes() {
+    // TODO: Implement actual search logic, for now mock results
+    this.searchResultsEstudiantes = [
+      {
+        nombres: 'Carlos',
+        apellidos: 'Ramírez',
+        numeroIdentificacion: 11223344,
+        programaAcademico: 'Ingeniería Civil',
+        semestre: 5,
+        fechaIngreso: '2022-01-10',
+        telefonoContacto: 3001234567,
+        correoElectronico: 'carlos.ramirez@example.com'
+      },
+      {
+        nombres: 'Ana',
+        apellidos: 'Martínez',
+        numeroIdentificacion: 44332211,
+        programaAcademico: 'Sociología',
+        semestre: 3,
+        fechaIngreso: '2021-08-15',
+        telefonoContacto: 3007654321,
+        correoElectronico: 'ana.martinez@example.com'
+      }
+    ];
+  }
+
+  selectEstudiante(estudiante: any) {
+    this.newSemillero.estudiantes.push({...estudiante});
+    this.showEstudianteSearchForm = false;
+  }
+
+  cancelEstudianteSearch() {
+    this.showEstudianteSearchForm = false;
   }
 
   removeDocente(index: number) {
     this.newSemillero.docentes.splice(index, 1);
   }
 
-  addEstudiante() {
-    this.newSemillero.estudiantes.push({
-      numeroIdentificacion: null,
-      nombres: '',
-      apellidos: '',
-      programaAcademico: '',
-      semestre: null,
-      fechaIngreso: '',
-      telefonoContacto: null,
-      correoElectronico: ''
-    });
-  }
+  // Removed duplicate addEstudiante method that adds blank estudiante
 
   removeEstudiante(index: number) {
     this.newSemillero.estudiantes.splice(index, 1);

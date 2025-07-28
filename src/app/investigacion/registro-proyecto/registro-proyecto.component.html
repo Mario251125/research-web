@@ -21,7 +21,6 @@
           <option *ngFor="let c of convocatorias" [value]="c">{{ c }}</option>
         </select>
       </div>
-      
     </div>
 
     <div class="row" *ngIf="tipoConvocatoria === 'Externa'">
@@ -39,100 +38,115 @@
       <!-- No convocatoria field, rest of form as is -->
     </div>
 
-    <!-- Título, Código y Estado -->
-    <div class="row">
+    <!-- Section 1: Identificación del Proyecto -->
+    <h3>1. Identificación del Proyecto</h3>
+    <div class="row mb-3">
       <div class="col-md-6 mb-3">
-        <label for="titulo" class="form-label fw-bold">Título</label>
+        <label for="fecha_presentacion" class="form-label fw-bold">Fecha de Presentación del Proyecto</label>
+        <input type="date" class="form-control" id="fecha_presentacion" [value]="fechaCreacion" name="fechaPresentacion" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="titulo" class="form-label fw-bold">Título del Proyecto</label>
         <input type="text" class="form-control" id="titulo" [(ngModel)]="titulo" name="titulo" placeholder="Ingrese el título" required>
       </div>
       <div class="col-md-6 mb-3">
-        <label for="codigo" class="form-label fw-bold">Código</label>
-        <input type="text" class="form-control" id="codigo" [value]="codigo" readonly>
+        <label for="codigo" class="form-label fw-bold">Código del Proyecto</label>
+        <input type="text" class="form-control" id="codigo" [value]="codigo" name="codigo" readonly>
       </div>
-    </div>
-
-    <div class="row">
       <div class="col-md-6 mb-3">
-        <label for="duracion" class="form-label fw-bold">Duración Prevista (Meses)</label>
-        <input type="number" class="form-control" id="duracion" [(ngModel)]="duracionPrevista" name="duracionPrevista" placeholder="Ingrese la duración prevista" required>
+        <label for="duracion_prevista" class="form-label fw-bold">Duración Prevista (Meses)</label>
+        <input type="number" class="form-control" id="duracion_prevista" [(ngModel)]="duracionPrevista" name="duracionPrevista" placeholder="Ingrese la duración prevista" required>
       </div>
-    
-
-    <!-- Área del Conocimiento -->
-
       <div class="col-md-6 mb-3">
-        <label for="area_conocimiento" class="form-label fw-bold">Área del Conocimiento</label>
+        <label for="area_conocimiento" class="form-label fw-bold">Área de Conocimiento</label>
         <select class="form-select" id="area_conocimiento" [(ngModel)]="areaConocimiento" name="areaConocimiento" required>
+          <option value="" disabled>Seleccione un área</option>
           <option *ngFor="let area of areasConocimiento" [value]="area">{{ area }}</option>
         </select>
       </div>
     </div>
 
-    <!-- Características del Proyecto -->
+    <!-- Section 2: Integrantes del Proyecto -->
+    <h3>2. Integrantes del Proyecto</h3>
+    <!-- Investigador Principal with search input -->
     <div class="row mb-3">
-      <div class="col-12">
-        <label for="caracteristicas" class="form-label fw-bold">Características</label>
-        <textarea class="form-control" id="caracteristicas" [(ngModel)]="caracteristicas" name="caracteristicas" rows="5" placeholder="Escriba las características del proyecto" required></textarea>
-      </div>
-    </div>
-
-    <!-- Objetivos -->
-    <div class="row">
+      <h4>Investigador Principal (IP)</h4>
       <div class="col-md-6 mb-3">
-        <label for="objetivo_general" class="form-label fw-bold">Objetivo General</label>
-        <textarea class="form-control" id="objetivo_general" [(ngModel)]="objetivoGeneral" name="objetivoGeneral" rows="3" placeholder="Escriba el objetivo general" required></textarea>
+        <label for="ip_search" class="form-label fw-bold">Buscar Investigador Principal</label>
+<input type="text" class="form-control" id="ip_search" placeholder="Buscar por nombre, cédula o correo" (input)="searchInvestigadorPrincipal($event)">
+        <!-- Suggestion list could be added here -->
       </div>
       <div class="col-md-6 mb-3">
-        <label for="objetivos_especificos" class="form-label fw-bold">Objetivos Específicos</label>
-        <textarea class="form-control" id="objetivos_especificos" [(ngModel)]="objetivosEspecificos" name="objetivosEspecificos" rows="3" placeholder="Escriba los objetivos específicos" required></textarea>
-      </div>
-    </div>
-
-    <!-- Resumen del Proyecto -->
-    <div class="row mb-3">
-      <div class="col-12">
-        <label for="resumen" class="form-label fw-bold">Resumen</label>
-        <textarea class="form-control" id="resumen" [(ngModel)]="resumen" name="resumen" rows="5" placeholder="Escriba el resumen del proyecto" required></textarea>
-      </div>
-    </div>
-
-    <!-- Investigador Principal -->
-    <div class="row mb-3">
-      <h4>Investigador Principal</h4>
-      <div class="col-md-4 mb-3">
         <label for="ip_nroIdentificacion" class="form-label fw-bold">Nro. Identificación</label>
-        <input type="text" class="form-control" id="ip_nroIdentificacion" [(ngModel)]="investigadorPrincipal.nroIdentificacion" name="ip_nroIdentificacion" required>
+        <input type="text" class="form-control" id="ip_nroIdentificacion" [(ngModel)]="investigadorPrincipal.nroIdentificacion" name="ip_nroIdentificacion" readonly>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-md-6 mb-3">
         <label for="ip_nombresApellidos" class="form-label fw-bold">Nombres y Apellidos</label>
-        <input type="text" class="form-control" id="ip_nombresApellidos" [(ngModel)]="investigadorPrincipal.nombresApellidos" name="ip_nombresApellidos" required>
+        <input type="text" class="form-control" id="ip_nombresApellidos" [(ngModel)]="investigadorPrincipal.nombresApellidos" name="ip_nombresApellidos" readonly>
       </div>
-      <div class="col-md-4 mb-3">
-        <label for="ip_horasDedicacion" class="form-label fw-bold">Horas de Dedicación</label>
-        <input type="number" class="form-control" id="ip_horasDedicacion" [(ngModel)]="investigadorPrincipal.horasDedicacion" name="ip_horasDedicacion" required>
+      <div class="col-md-6 mb-3">
+        <label for="ip_correoElectronico" class="form-label fw-bold">Correo Electrónico</label>
+        <input type="email" class="form-control" id="ip_correoElectronico" [(ngModel)]="investigadorPrincipal.correoElectronico" name="ip_correoElectronico" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="ip_grupoInvestigacion" class="form-label fw-bold">Grupo de Investigación</label>
+        <select class="form-select" id="ip_grupoInvestigacion" [(ngModel)]="investigadorPrincipal.grupoInvestigacion" name="ip_grupoInvestigacion" required>
+          <option value="" disabled>Seleccione un grupo</option>
+          <option *ngFor="let grupo of gruposInvestigacion" [value]="grupo">{{ grupo }}</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="ip_lineaInvestigacionGrupo" class="form-label fw-bold">Línea de Investigación del Grupo</label>
+        <select multiple class="form-select" id="ip_lineaInvestigacionGrupo" [(ngModel)]="investigadorPrincipal.lineasInvestigacionGrupo" name="ip_lineaInvestigacionGrupo" required>
+          <option *ngFor="let linea of lineasInvestigacionGrupo" [value]="linea">{{ linea }}</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="ip_lineaInvestigacionInstitucional" class="form-label fw-bold">Línea de Investigación Institucional</label>
+        <select multiple class="form-select" id="ip_lineaInvestigacionInstitucional" [(ngModel)]="investigadorPrincipal.lineasInvestigacionInstitucional" name="ip_lineaInvestigacionInstitucional" required>
+          <option *ngFor="let linea of lineasInvestigacionInstitucional" [value]="linea">{{ linea }}</option>
+        </select>
+        <input type="text" class="form-control mt-2" placeholder="Agregar nueva línea de investigación" [(ngModel)]="nuevaLineaInvestigacion" name="nuevaLineaInvestigacion">
+<button type="button" class="btn btn-secondary-custom mt-1" (click)="agregarNuevaLineaInvestigacion()">Agregar Línea</button>
       </div>
     </div>
 
     <!-- Co-investigadores -->
     <div class="row mb-3">
       <h4>Co-investigadores</h4>
-      <button type="button" class="btn btn-secondary mb-2" (click)="addCoInvestigador()">Agregar Co-investigador</button>
+<button type="button" class="btn btn-secondary-custom mb-2" (click)="addCoInvestigador()">Añadir Co-investigador</button>
       <div *ngFor="let co of coInvestigadores; let i = index" class="border p-3 mb-2">
         <div class="row">
-          <div class="col-md-3 mb-3">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Buscar Co-investigador</label>
+<input type="text" class="form-control" placeholder="Buscar por nombre, cédula o correo" (input)="searchCoInvestigador(i, $event)">
+          </div>
+          <div class="col-md-6 mb-3">
             <label class="form-label fw-bold">Nro. Identificación</label>
-            <input type="text" class="form-control" [(ngModel)]="co.nroIdentificacion" name="co_nroIdentificacion_{{i}}" required>
+            <input type="text" class="form-control" [(ngModel)]="co.nroIdentificacion" name="co_nroIdentificacion_{{i}}" readonly>
           </div>
-          <div class="col-md-4 mb-3">
+          <div class="col-md-6 mb-3">
             <label class="form-label fw-bold">Nombres y Apellidos</label>
-            <input type="text" class="form-control" [(ngModel)]="co.nombresApellidos" name="co_nombresApellidos_{{i}}" required>
+            <input type="text" class="form-control" [(ngModel)]="co.nombresApellidos" name="co_nombresApellidos_{{i}}" readonly>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Correo Electrónico</label>
+            <input type="email" class="form-control" [(ngModel)]="co.correoElectronico" name="co_correoElectronico_{{i}}" readonly>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Grupo de Investigación</label>
+            <input type="text" class="form-control" [(ngModel)]="co.grupoInvestigacion" name="co_grupoInvestigacion_{{i}}" readonly>
           </div>
           <div class="col-md-3 mb-3">
-            <label class="form-label fw-bold">Horas de Dedicación</label>
+            <label class="form-label fw-bold">Institución</label>
+            <input type="text" class="form-control" [(ngModel)]="co.institucion" name="co_institucion_{{i}}" required>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label fw-bold">Horas Dedicadas</label>
             <input type="number" class="form-control" [(ngModel)]="co.horasDedicacion" name="co_horasDedicacion_{{i}}" required>
           </div>
-          <div class="col-md-2 mb-3 d-flex align-items-end">
-            <button type="button" class="btn btn-danger" (click)="removeCoInvestigador(i)">Eliminar</button>
+          <div class="col-md-12 d-flex justify-content-end">
+<button type="button" class="btn btn-danger-custom" (click)="removeCoInvestigador(i)">Eliminar</button>
           </div>
         </div>
       </div>
@@ -141,48 +155,73 @@
     <!-- Estudiantes Vinculados -->
     <div class="row mb-3">
       <h4>Estudiantes Vinculados</h4>
-      <button type="button" class="btn btn-secondary mb-2" (click)="addEstudiante()">Agregar Estudiante</button>
+<button type="button" class="btn btn-secondary-custom mb-2" (click)="addEstudiante()">Añadir Estudiante</button>
       <div *ngFor="let est of estudiantesVinculados; let i = index" class="border p-3 mb-2">
         <div class="row">
-          <div class="col-md-4 mb-3">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Buscar Estudiante</label>
+<input type="text" class="form-control" placeholder="Buscar por nombre, cédula o correo" (input)="searchEstudiante(i, $event)">
+          </div>
+          <div class="col-md-6 mb-3">
             <label class="form-label fw-bold">Nro. Identificación</label>
-            <input type="text" class="form-control" [(ngModel)]="est.nroIdentificacion" name="est_nroIdentificacion_{{i}}" required>
+            <input type="text" class="form-control" [(ngModel)]="est.nroIdentificacion" name="est_nroIdentificacion_{{i}}" readonly>
           </div>
           <div class="col-md-6 mb-3">
             <label class="form-label fw-bold">Nombres y Apellidos</label>
-            <input type="text" class="form-control" [(ngModel)]="est.nombresApellidos" name="est_nombresApellidos_{{i}}" required>
+            <input type="text" class="form-control" [(ngModel)]="est.nombresApellidos" name="est_nombresApellidos_{{i}}" readonly>
           </div>
-          <div class="col-md-2 mb-3 d-flex align-items-end">
-            <button type="button" class="btn btn-danger" (click)="removeEstudiante(i)">Eliminar</button>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Semillero</label>
+            <select class="form-select" [(ngModel)]="est.semillero" name="est_semillero_{{i}}" required>
+              <option value="" disabled>Seleccione un semillero</option>
+              <option *ngFor="let semillero of semilleros" [value]="semillero">{{ semillero }}</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Facultad</label>
+            <select class="form-select" [(ngModel)]="est.facultad" name="est_facultad_{{i}}" (change)="onFacultadChange(i)" required>
+              <option value="" disabled>Seleccione una facultad</option>
+              <option *ngFor="let facultad of facultades" [value]="facultad">{{ facultad }}</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Programa</label>
+            <select class="form-select" [(ngModel)]="est.programa" name="est_programa_{{i}}" required>
+              <option value="" disabled>Seleccione un programa</option>
+              <option *ngFor="let programa of programasPorFacultad[i]" [value]="programa">{{ programa }}</option>
+            </select>
+          </div>
+          <div class="col-md-12 d-flex justify-content-end">
+<button type="button" class="btn btn-danger-custom" (click)="removeEstudiante(i)">Eliminar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Lugares / Institución de Ejecución -->
+    <!-- Lugares y/o Instituciones -->
     <div class="row mb-3">
-      <h4>Lugares / Institución de Ejecución</h4>
-      <button type="button" class="btn btn-secondary mb-2" (click)="addLugarEjecucion()">Agregar Lugar</button>
+      <h3>3. Lugares y/o Instituciones</h3>
+<button type="button" class="btn btn-secondary-custom mb-2" (click)="addLugarEjecucion()">Agregar Lugar</button>
       <div *ngFor="let lugar of lugaresEjecucion; let i = index" class="border p-3 mb-2">
         <div class="row">
-          <div class="col-md-3 mb-3">
+          <div class="col-md-2 mb-3">
             <label class="form-label fw-bold">País</label>
             <select class="form-select" [(ngModel)]="lugar.pais" name="lugar_pais_{{i}}" (change)="onCountryChange(i)" required>
-              <option value="" disabled selected>Seleccione un país</option>
+              <option value="" disabled>Seleccione un país</option>
               <option *ngFor="let pais of countries" [value]="pais">{{ pais }}</option>
             </select>
           </div>
-          <div class="col-md-3 mb-3">
+          <div class="col-md-2 mb-3">
             <label class="form-label fw-bold">Departamento</label>
             <select class="form-select" [(ngModel)]="lugar.departamento" name="lugar_departamento_{{i}}" (change)="onDepartmentChange(i)" required>
-              <option value="" disabled selected>Seleccione un departamento</option>
+              <option value="" disabled>Seleccione un departamento</option>
               <option *ngFor="let dept of dynamicDepartments[i]" [value]="dept">{{ dept }}</option>
             </select>
           </div>
-          <div class="col-md-3 mb-3">
+          <div class="col-md-2 mb-3">
             <label class="form-label fw-bold">Ciudad</label>
             <select class="form-select" [(ngModel)]="lugar.ciudad" name="lugar_ciudad_{{i}}" required>
-              <option value="" disabled selected>Seleccione una ciudad</option>
+              <option value="" disabled>Seleccione una ciudad</option>
               <option *ngFor="let city of dynamicCities[i]" [value]="city">{{ city }}</option>
             </select>
           </div>
@@ -194,58 +233,74 @@
             <label class="form-label fw-bold">Duración (Meses)</label>
             <input type="number" class="form-control" [(ngModel)]="lugar.duracion" name="lugar_duracion_{{i}}" required>
           </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label fw-bold">Tipo de Proyecto</label>
+            <select class="form-select" [(ngModel)]="lugar.tipoProyecto" name="lugar_tipoProyecto_{{i}}" required>
+              <option value="" disabled>Seleccione un tipo de proyecto</option>
+              <option>Investigación básica</option>
+              <option>Investigación aplicada</option>
+              <option>Innovación</option>
+              <option>Desarrollo tecnológico o experimental</option>
+              <option>Creación artística</option>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label fw-bold">Entidades Externas</label>
+            <input type="text" class="form-control" [(ngModel)]="lugar.entidadesExternas" name="lugar_entidadesExternas_{{i}}">
+          </div>
           <div class="col-md-12 d-flex justify-content-end">
-            <button type="button" class="btn btn-danger" (click)="removeLugarEjecucion(i)">Eliminar</button>
+<button type="button" class="btn btn-danger-custom" (click)="removeLugarEjecucion(i)">Eliminar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Descripción de la Propuesta -->
+    <!-- Section 3: Descripción de la Propuesta -->
+    <h3>3. Descripción de la Propuesta</h3>
     <div class="row mb-3">
-      <h4>Descripción de la Propuesta</h4>
       <div class="col-12 mb-3">
         <label for="planteamiento_problema" class="form-label fw-bold">Planteamiento del Problema</label>
-        <textarea class="form-control" id="planteamiento_problema" [(ngModel)]="planteamientoProblema" name="planteamientoProblema" rows="4" required></textarea>
+        <textarea class="form-control" id="planteamiento_problema" [(ngModel)]="planteamientoProblema" name="planteamientoProblema" rows="5" placeholder="Debe ir de lo general a lo particular, mostrar el sector problemático inicialmente e ir delimitando hasta elegir concretamente sobre lo que se va a trabajar. Contiene el contexto y la descripción de la situación conflictiva que se genera dentro de un sector poblacional o económico, institución o campo del conocimiento, por la carencia de la solución que se propone. Debe presentar una delimitación conceptual, espacial o temporal del objeto de estudio (según el tipo de problema), que permita identificar el alcance deseado del proyecto. Debe terminar con un párrafo, frase o pregunta que motive el desarrollo del trabajo e indique cuál es la necesidad, inquietud o requerimiento que se quiere resolver." required></textarea>
       </div>
       <div class="col-12 mb-3">
         <label for="justificacion" class="form-label fw-bold">Justificación</label>
-        <textarea class="form-control" id="justificacion" [(ngModel)]="justificacion" name="justificacion" rows="4" required></textarea>
+        <textarea class="form-control" id="justificacion" [(ngModel)]="justificacion" name="justificacion" rows="5" placeholder="En este ítem se debe evidenciar ¿Por qué es importante la investigación? desde los argumentos que demuestran su pertinencia, actualidad, impacto y aplicabilidad de los resultados en la teoría o la práctica. Deben exponerse las razones por las cuales conviene hacer la investigación, desde el punto de vista académico, profesional, institucional o social. Debe mostrar las ventajas de hacer el proyecto y cómo los autores hacen un aporte al problema." required></textarea>
       </div>
       <div class="col-12 mb-3">
         <label for="pregunta_investigacion" class="form-label fw-bold">Pregunta de Investigación</label>
-        <textarea class="form-control" id="pregunta_investigacion" [(ngModel)]="preguntaInvestigacion" name="preguntaInvestigacion" rows="3" required></textarea>
+        <input type="text" class="form-control" id="pregunta_investigacion" [(ngModel)]="preguntaInvestigacion" name="preguntaInvestigacion" placeholder="En este ítem se debe presentar la pregunta que busca resolver con el desarrollo de la investigación" required>
       </div>
       <div class="col-12 mb-3">
         <label for="marco_teorico" class="form-label fw-bold">Marco Teórico</label>
-        <textarea class="form-control" id="marco_teorico" [(ngModel)]="marcoTeorico" name="marcoTeorico" rows="4" required></textarea>
+        <textarea class="form-control" id="marco_teorico" [(ngModel)]="marcoTeorico" name="marcoTeorico" rows="5" placeholder="Incluir una síntesis del contexto general (mundial, nacional y local) en el cual se ubica el tema de la propuesta de investigación y del estado actual del conocimiento del problema, así como los elementos teóricos que permitan comprenderlo y abordarlo. Incluye una compilación de trabajos, ideas y conclusiones obtenidas por otros autores que hayan trabajado sobre problemas similares al que se tratará en el proyecto. Debe ser el resultado de un análisis de las publicaciones más relevantes, fruto de una búsqueda bibliográfica sobre el problema planteado." required></textarea>
+      </div>
+      <div class="col-12 mb-3">
+        <label for="objetivos" class="form-label fw-bold">Objetivos</label>
+<button type="button" class="btn btn-secondary btn-text-padding mb-2" (click)="addObjetivo()">Añadir Objetivo Específico</button>
+        <div *ngFor="let objetivo of objetivosEspecificosList; let i = index" class="mb-2">
+          <input type="text" class="form-control" [(ngModel)]="objetivosEspecificosList[i]" name="objetivo_especifico_{{i}}" placeholder="¿Qué logros intermedios se pretenden alcanzar para lograr el objetivo general?" required>
+          <button type="button" class="btn btn-danger mt-1" (click)="removeObjetivo(i)">Eliminar</button>
+        </div>
+      </div>
+      <div class="col-12 mb-3">
+        <label for="objetivo_general" class="form-label fw-bold">Objetivo General</label>
+        <textarea class="form-control" id="objetivo_general" [(ngModel)]="objetivoGeneral" name="objetivoGeneral" rows="3" placeholder="¿Qué se propone alcanzar con la investigación? Es la meta que se espera cumplir con la realización del trabajo y debe dar respuesta al problema presentado anteriormente. Debe comenzar con un verbo en infinitivo que sea alcanzable y evaluable y según el problema debe presentar la delimitación conceptual, espacial o temporal acorde con la formulación del problema. Debe guardar correspondencia con el título del proyecto." required></textarea>
       </div>
       <div class="col-12 mb-3">
         <label for="metodologia" class="form-label fw-bold">Metodología</label>
-        <textarea class="form-control" id="metodologia" [(ngModel)]="metodologia" name="metodologia" rows="4" required></textarea>
+        <textarea class="form-control" id="metodologia" [(ngModel)]="metodologia" name="metodologia" rows="5" placeholder="¿Cómo lo va a hacer? ¿Qué hay que hacer para poder cumplir con los objetivos? Se debe presentar una descripción del proceso de investigación, donde se describen los pasos, métodos, técnicas, procedimientos e instrumentos que serán utilizados para observar, medir y obtener la información necesaria para el desarrollo de las principales actividades del proyecto (diseño experimental, técnicas de laboratorio, información secundaria, determinación de las muestras, entrevistas, etc.). Debe cubrir el logro de todos los objetivos específicos e idealmente debe estructurarse siguiendo su misma secuencia. Se indican los métodos cualitativos o cuantitativos mediante los cuales se hará el análisis de la información recolectada y el diseño experimental, si es del caso, explicando su conveniencia, es decir, las técnicas para hacer el análisis de resultados y el software o hardware de apoyo requerido si aplica. Es necesario hacer claridad sobre las variables por estudiar (dependientes e independientes) y sus características (tipo, descripción e indicador), la población objeto de estudio y, si es necesario, el tamaño de muestra y el diseño muestral a utilizar." required></textarea>
       </div>
       <div class="col-12 mb-3">
         <label for="consideraciones_eticas" class="form-label fw-bold">Consideraciones Éticas</label>
-        <textarea class="form-control" id="consideraciones_eticas" [(ngModel)]="consideracionesEticas" name="consideracionesEticas" rows="3" required></textarea>
-      </div>
-      <div class="col-md-6 mb-3">
-        <label for="requiere_comite_etica" class="form-label fw-bold">¿Requiere Comité de Ética?</label>
-        <select class="form-select" id="requiere_comite_etica" [(ngModel)]="requiereComiteEtica" name="requiereComiteEtica" required>
-          <option value="" disabled>Seleccione una opción</option>
-          <option value="si">Sí</option>
-          <option value="no">No</option>
-        </select>
-      </div>
-      <div class="col-md-6 mb-3" *ngIf="requiereComiteEtica === 'si'">
-        <label for="archivo_comite_etica" class="form-label fw-bold">Archivo Comité de Ética</label>
-        <input type="file" class="form-control" id="archivo_comite_etica" (change)="onFileSelected($event)" accept="application/pdf">
+        <textarea class="form-control" id="consideraciones_eticas" [(ngModel)]="consideracionesEticas" name="consideracionesEticas" rows="4" placeholder="Incluir la clasificación del estudio de acuerdo con el Artículo 12 de la Resolución 8430 de 1993. Además, debe indicarse cómo se garantizará el cumplimiento de los principios de beneficencia, no maleficencia, autonomía y justicia específicamente para su proyecto. Guiarse por la normatividad de ética en la experimentación con humanos y con animales; según aplique. Si incluye la recolección de especímenes de la diversidad biológica, deberá indicar cómo se cumplen las obligaciones del permiso marco de recolección de especímenes (resolución 0790 de 2014), relacionados con el Decreto 1076 de 2015, en términos de: procedimientos de recolección, número de individuos, depósito de especímenes e informes a la ANLA, al Ministerio de Medio Ambiente o al Nivel Central de Parques Nacionales Naturales." required></textarea>
       </div>
     </div>
 
     <!-- Resultados Esperados -->
     <div class="row mb-3">
       <h4>Resultados Esperados</h4>
-      <button type="button" class="btn btn-secondary mb-2" (click)="addResultadoEsperado()">Agregar Resultado</button>
+      <p>Registre los productos que se generarán con la ejecución del proyecto de acuerdo con las tipologías definidas por el Ministerio De Ciencia, Tecnología e Innovación. Los tipos y subtipos de productos puede consultarse en las páginas 57 y 58 del documento que se encuentra disponible en el siguiente enlace: <a href="https://minciencias.gov.co/sites/default/files/upload/convocatoria/anexo_1_-_documento_conceptual_2021.pdf" target="_blank" rel="noopener noreferrer">Documento Conceptual 2021</a>.</p>
+<button type="button" class="btn btn-secondary-custom mb-2" (click)="addResultadoEsperado()">Agregar Resultado</button>
       <div *ngFor="let resultado of resultadosEsperados; let i = index" class="border p-3 mb-2">
         <div class="row">
           <div class="col-md-3 mb-3">
@@ -275,7 +330,7 @@
             <input type="text" class="form-control" [(ngModel)]="resultado.beneficiario" name="resultado_beneficiario_{{i}}" required>
           </div>
           <div class="col-md-6 d-flex align-items-end">
-            <button type="button" class="btn btn-danger" (click)="removeResultadoEsperado(i)">Eliminar</button>
+<button type="button" class="btn btn-danger-custom" (click)="removeResultadoEsperado(i)">Eliminar</button>
           </div>
         </div>
       </div>
@@ -284,31 +339,48 @@
     <!-- Impacto -->
     <div class="row mb-3">
       <h4>Impacto</h4>
-      <div class="col-md-6 mb-3">
-        <label for="tipo_impacto" class="form-label fw-bold">Tipo de Impacto</label>
-        <select class="form-select" id="tipo_impacto" [(ngModel)]="tipoImpacto" name="tipoImpacto" required>
-          <option value="" disabled selected>Seleccione un tipo de impacto</option>
-          <option value="tecnológicos">Tecnológicos</option>
-          <option value="institucionales">Institucionales</option>
-          <option value="económicos">Económicos</option>
-          <option value="políticos">Políticos</option>
-          <option value="socioculturales">Socioculturales</option>
-          <option value="ambientales">Ambientales</option>
-        </select>
+      <div class="col-12 mb-3">
+        <label for="descripcion_impacto" class="form-label fw-bold">Describa los cambios que espera lograr a partir de los resultados obtenidos con la ejecución del proyecto</label>
+        <textarea class="form-control" id="descripcion_impacto" [(ngModel)]="descripcionImpacto" name="descripcionImpacto" rows="4" placeholder="Describa los cambios que espera lograr a partir de los resultados obtenidos con la ejecución del proyecto, especifique el año en el que espera obtener dichos resultados e impactos. Éstos pueden ser científicos, sociales, económicos, ambientales, culturales, entre otros." required></textarea>
       </div>
       <div class="col-md-6 mb-3">
-        <label for="descripcion_impacto" class="form-label fw-bold">Descripción del Impacto</label>
-        <input type="text" class="form-control" id="descripcion_impacto" [(ngModel)]="descripcionImpacto" name="descripcionImpacto" required>
-      </div>
-      <div class="col-md-6 mb-3">
-        <label for="anio_esperado" class="form-label fw-bold">Año Esperado</label>
-        <select class="form-select" id="anio_esperado" [(ngModel)]="anioEsperado" name="anioEsperado" required>
+        <label for="anio_impacto" class="form-label fw-bold">Año esperado</label>
+        <select class="form-select" id="anio_impacto" [(ngModel)]="anioEsperado" name="anioEsperado" required>
           <option value="" disabled selected>Seleccione un año</option>
           <option *ngFor="let year of expectedYears" [value]="year">{{ year }}</option>
         </select>
       </div>
+      <div class="col-12 mb-3">
+        <label class="form-label fw-bold">Seleccione los impactos que considere pertinentes para su proyecto</label>
+        <div class="form-check" *ngFor="let impacto of listaImpactos; let i = index">
+          <input class="form-check-input" type="checkbox" [id]="'impacto_' + i" [value]="impacto" (change)="onImpactoChange($event)">
+          <label class="form-check-label" [for]="'impacto_' + i">{{ impacto }}</label>
+        </div>
+      </div>
     </div>
 
+    <!-- Impacto -->
+    <div class="row mb-3">
+      <h4>Impacto</h4>
+      <div class="col-12 mb-3">
+        <label for="descripcion_impacto" class="form-label fw-bold">Describa los cambios que espera lograr a partir de los resultados obtenidos con la ejecución del proyecto</label>
+        <textarea class="form-control" id="descripcion_impacto" [(ngModel)]="descripcionImpacto" name="descripcionImpacto" rows="4" placeholder="Describa los cambios que espera lograr a partir de los resultados obtenidos con la ejecución del proyecto, especifique el año en el que espera obtener dichos resultados e impactos. Éstos pueden ser científicos, sociales, económicos, ambientales, culturales, entre otros." required></textarea>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="anio_impacto" class="form-label fw-bold">Año esperado</label>
+        <select class="form-select" id="anio_impacto" [(ngModel)]="anioEsperado" name="anioEsperado" required>
+          <option value="" disabled selected>Seleccione un año</option>
+          <option *ngFor="let year of expectedYears" [value]="year">{{ year }}</option>
+        </select>
+      </div>
+      <div class="col-12 mb-3">
+        <label class="form-label fw-bold">Seleccione los impactos que considere pertinentes para su proyecto</label>
+        <div class="form-check" *ngFor="let impacto of listaImpactos; let i = index">
+          <input class="form-check-input" type="checkbox" [id]="'impacto_' + i" [value]="impacto" (change)="onImpactoChange($event)">
+          <label class="form-check-label" [for]="'impacto_' + i">{{ impacto }}</label>
+        </div>
+      </div>
+    </div>
     <!-- Permisos y Licencias -->
     <div class="row mb-3">
       <h4>Permisos y Licencias</h4>
@@ -321,26 +393,35 @@
         <input type="file" class="form-control" id="propiedad_intelectual" (change)="onFileSelected($event)" accept="application/pdf">
       </div>
       <div class="col-md-6 mb-3">
-        <label for="recoleccion_especimenes" class="form-label fw-bold">Recolección de Especímenes</label>
-        <input type="text" class="form-control" id="recoleccion_especimenes" [(ngModel)]="recoleccionEspecimenes" name="recoleccionEspecimenes" required>
+        <label for="recoleccion_especimenes" class="form-label fw-bold">¿El proyecto realizará recolección de especímenes silvestres?</label>
+        <select class="form-select" id="recoleccion_especimenes" [(ngModel)]="recoleccionEspecimenes" name="recoleccionEspecimenes" required>
+          <option value="" disabled>Seleccione una opción</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
       </div>
-      <div class="col-md-6 mb-3">
+      <div class="col-md-6 mb-3" *ngIf="recoleccionEspecimenes === 'si'">
         <label for="tipo_especimen" class="form-label fw-bold">Tipo de Especímen</label>
-        <input type="text" class="form-control" id="tipo_especimen" [(ngModel)]="tipoEspecimen" name="tipoEspecimen" required>
+        <select class="form-select" id="tipo_especimen" [(ngModel)]="tipoEspecimen" name="tipoEspecimen" required>
+          <option value="" disabled>Seleccione un tipo</option>
+          <option value="planta">Planta</option>
+          <option value="animal">Animal</option>
+          <option value="microorganismo">Microorganismo</option>
+        </select>
       </div>
     </div>
 
     <!-- Evaluadores Sugeridos -->
     <div class="row mb-3">
       <h4>Evaluadores Sugeridos</h4>
-      <button type="button" class="btn btn-secondary mb-2" (click)="addEvaluadorSugerido()">Agregar Evaluador</button>
+<button type="button" class="btn btn-secondary-custom mb-2" (click)="addEvaluadorSugerido()">Agregar Evaluador</button>
       <div *ngFor="let eval of evaluadoresSugeridos; let i = index" class="border p-3 mb-2">
         <div class="row">
-          <div class="col-md-4 mb-3">
+          <div class="col-md-3 mb-3">
             <label class="form-label fw-bold">Nro. Identificación</label>
             <input type="text" class="form-control" [(ngModel)]="eval.nroIdentificacion" name="eval_nroIdentificacion_{{i}}" required>
           </div>
-          <div class="col-md-5 mb-3">
+          <div class="col-md-4 mb-3">
             <label class="form-label fw-bold">Nombres y Apellidos</label>
             <input type="text" class="form-control" [(ngModel)]="eval.nombresApellidos" name="eval_nombresApellidos_{{i}}" required>
           </div>
@@ -348,8 +429,16 @@
             <label class="form-label fw-bold">Institución</label>
             <input type="text" class="form-control" [(ngModel)]="eval.institucion" name="eval_institucion_{{i}}" required>
           </div>
+          <div class="col-md-2 mb-3">
+            <label class="form-label fw-bold">Referencias</label>
+            <input type="text" class="form-control" [(ngModel)]="eval.referencias" name="eval_referencias_{{i}}">
+          </div>
+          <div class="col-md-12 mb-3">
+            <label class="form-label fw-bold">Anexos</label>
+            <input type="file" class="form-control" (change)="onFileSelected($event)" multiple>
+          </div>
           <div class="col-md-12 d-flex justify-content-end">
-            <button type="button" class="btn btn-danger" (click)="removeEvaluadorSugerido(i)">Eliminar</button>
+<button type="button" class="btn btn-danger-custom" (click)="removeEvaluadorSugerido(i)">Eliminar</button>
           </div>
         </div>
       </div>
@@ -359,10 +448,11 @@
     <div class="row mb-3">
       <h4>Administración del Proyecto</h4>
       <div class="col-12 mb-3">
-        <button type="button" class="btn btn-primary" (click)="openCronogramaModal()">Cronograma</button>
+<button type="button" class="btn btn-primary-custom" (click)="openCronogramaModal()">Cronograma</button>
       </div>
+     
       <div class="col-md-6 mb-3">
-        <label for="presupuesto_archivo" class="form-label fw-bold">Archivo Presupuesto</label>
+        <label for="presupuesto_archivo" class="form-label fw-bold">Archivo Presupuesto (PDF)</label>
         <input type="file" class="form-control" id="presupuesto_archivo" (change)="onFileSelected($event)" accept="application/pdf">
       </div>
       <div class="col-md-6 mb-3">
@@ -370,23 +460,38 @@
         <input type="text" class="form-control" id="centro_costo" [(ngModel)]="centroCosto" name="centroCosto" required>
       </div>
       <div class="col-md-6 mb-3">
-        <label for="aportes_institucion" class="form-label fw-bold">Aportes Institución</label>
+        <label for="aportes_institucion" class="form-label fw-bold">Aportes de la Institución</label>
         <input type="number" class="form-control" id="aportes_institucion" [(ngModel)]="aportesInstitucion" name="aportesInstitucion" required>
       </div>
       <div class="col-md-6 mb-3">
-        <label for="aportes_facultad" class="form-label fw-bold">Aportes Facultad</label>
+        <label for="aportes_facultad" class="form-label fw-bold">Aportes de la Facultad</label>
         <input type="number" class="form-control" id="aportes_facultad" [(ngModel)]="aportesFacultad" name="aportesFacultad" required>
       </div>
       <div class="col-md-6 mb-3">
         <label for="financiacion_entidades_externas" class="form-label fw-bold">Financiación Entidades Externas</label>
-        <input type="number" class="form-control" id="financiacion_entidades_externas" [(ngModel)]="financiacionEntidadesExternas" name="financiacionEntidadesExternas" required>
+<button type="button" class="btn btn-secondary-custom btn-text-padding mb-2" (click)="addFinanciacionEntidad()">Agregar Financiación</button>
+        <div *ngFor="let financiamiento of financiacionEntidadesExternasList; let i = index" class="border p-3 mb-2">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Entidad</label>
+              <input type="text" class="form-control" [(ngModel)]="financiamiento.entidad" name="financiacion_entidad_{{i}}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-bold">Monto</label>
+              <input type="number" class="form-control" [(ngModel)]="financiamiento.monto" name="financiacion_monto_{{i}}" required>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+<button type="button" class="btn btn-danger-custom" (click)="removeFinanciacionEntidad(i)">Eliminar</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="col-md-6 mb-3">
         <label for="contrapartida" class="form-label fw-bold">Contrapartida</label>
         <input type="number" class="form-control" id="contrapartida" [(ngModel)]="contrapartida" name="contrapartida" required>
       </div>
       <div class="col-md-6 mb-3">
-        <label for="valor_total_proyecto" class="form-label fw-bold">Valor Total Proyecto</label>
+        <label for="valor_total_proyecto" class="form-label fw-bold">Valor Total del Proyecto</label>
         <input type="number" class="form-control" id="valor_total_proyecto" [value]="valorTotalProyecto" readonly>
       </div>
     </div>
@@ -415,7 +520,7 @@
                   <input type="date" class="form-control" [(ngModel)]="actividad.fechaFin" name="actividad_fechaFin_{{i}}" required (change)="updateDefaultDate(i)">
                 </div>
                 <div class="col-md-1 d-flex align-items-center justify-content-center" style="padding-left: 20px; padding-right: 20px; padding-top: 30px;">
-                  <button type="button" class="btn btn-danger btn-sm" (click)="removeActividad(i)">Eliminar</button>
+<button type="button" class="btn btn-danger-custom btn-sm btn-modal-eliminar" (click)="removeActividad(i)">Eliminar</button>
                 </div>
               </div>
               <div class="mt-2">
@@ -423,8 +528,8 @@
               </div>
             </div>
             <div class="d-flex justify-content-between">
-              <button type="button" class="btn btn-secondary" (click)="addActividad()">Agregar actividad</button>
-              <button type="button" class="btn btn-primary" (click)="guardarCronograma()">Guardar cronograma</button>
+<button type="button" class="btn btn-secondary-custom" (click)="addActividad()">Agregar actividad</button>
+<button type="button" class="btn btn-primary-custom" (click)="guardarCronograma()">Guardar cronograma</button>
             </div>
           </div>
         </div>
@@ -434,10 +539,10 @@
     <!-- Botones -->
     <div class="row">
       <div class="col-6 text-center">
-        <button type="submit" class="btn btn-primary px-4 mt-3">Guardar Parcial</button>
+<button type="submit" class="btn btn-primary-custom px-4 mt-3">Guardar Parcial</button>
       </div>
       <div class="col-6 text-center">
-        <button type="submit" class="btn btn-success px-4 mt-3">Guardar y Enviar</button>
+<button type="submit" class="btn btn-primary-custom px-4 mt-3">Guardar y Enviar</button>
       </div>
     </div>
   </form>

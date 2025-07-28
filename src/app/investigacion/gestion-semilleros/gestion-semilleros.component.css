@@ -1,6 +1,127 @@
 .gestion-semilleros-container {
   padding: 20px;
-  font-family: Arial, sans-serif;
+  font-family: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  margin-bottom: 20px; /* Added spacing below table */
+}
+
+.tabs-container {
+  margin-top: 20px; /* Added spacing above tabs container */
+}
+
+/* Remove previous custom tabs styles */
+.tabs-nav,
+.tabs-nav button,
+.tabs-nav button.active,
+.tabs-nav button:hover:not(.active) {
+  all: unset;
+}
+
+.nav-tabs .nav-link {
+  color: #ffb90b;
+  background-color: #0a2e4c;
+  border: 1px solid #ffb90b;
+  margin-right: 2px;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 12px 12px 0 0; /* Rounded top corners only */
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.nav-tabs .nav-link.active {
+  color: #0a2e4c;
+  background-color: #ffb90b;
+  border-color: #ffb90b #ffb90b #fff;
+  border-radius: 12px 12px 0 0; /* Rounded top corners only */
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+  background-color: #ffb90b;
+  color: #0a2e4c;
+  border-color: #ffb90b;
+}
+
+.tab-content {
+  background-color: #eee;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.tab-content {
+  background-color: #eee;
+  padding: 25px; /* Increased padding for bigger box */
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 12px 12px; /* More rounded bottom corners */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* Subtle shadow for box effect */
+}
+
+.tabs-nav button {
+  background-color: #0a2e4c;
+  color: #ffb90b;
+  border: 1px solid #0a2e4c;
+  padding: 8px 16px;
+  margin-right: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 0; /* sharp edges */
+  outline: none;
+}
+
+.tabs-nav button.active {
+  background-color: #ffb90b;
+  color: #0a2e4c;
+  border: 1px solid #ffb90b;
+  font-weight: 700;
+}
+
+.tabs-nav button:hover:not(.active) {
+  background-color: #ffb90b;
+  color: #0a2e4c;
+  border: 1px solid #ffb90b;
+}
+
+.tab-content {
+  background-color: #eee;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+
+button {
+  cursor: pointer;
+  background-color: #0a2e4c;
+  color: #ffb90b;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-top: 15px; /* Added spacing above buttons */
+}
+
+button:hover {
+  background-color: #ffb90b;
+  color: #0a2e4c;
+}
+
+button:focus {
+  outline: none;
+  background-color: #ffb90b;
+  color: #0a2e4c;
 }
 
 .create-form {

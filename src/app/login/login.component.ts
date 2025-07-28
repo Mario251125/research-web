@@ -1,5 +1,5 @@
 import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 
@@ -10,7 +10,7 @@ declare var grecaptcha: any;
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
@@ -19,6 +19,8 @@ export class LoginComponent implements OnInit {
   password: string = '';
   captchaToken: string | null = null;
   recaptchaWidgetId: any;
+  showRecovery: boolean = false;
+  recoveryEmail: string = '';
 
   constructor(
     private authService: AuthService,
@@ -63,6 +65,15 @@ export class LoginComponent implements OnInit {
   }
 
   forgotPassword(): void {
-    alert('Funcionalidad de recuperación de contraseña no implementada.');
+    this.showRecovery = true;
+  }
+
+  closeRecovery(): void {
+    this.showRecovery = false;
+    this.recoveryEmail = '';
+  }
+
+  submitRecovery(): void {
+    alert('Funcionalidad de recuperación de contraseña no implementada. Email: ' + this.recoveryEmail);
   }
 }

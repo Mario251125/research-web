@@ -12,6 +12,36 @@
   color: #0a2e4c;
 }
 
+/* Title and arrow box style */
+.submodule-header {
+  background-color: #0a2e4c;
+  color: #ffb90b;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0.5rem;
+}
+
+/* Arrow icon style */
+.submodule-header i.fas {
+  background-color: #0a2e4c;
+  color: #ffb90b;
+  border-radius: 50%;
+  padding: 6px;
+  margin-right: 10px;
+  font-size: 1rem;
+  border: 2px solid #ffb90b;
+  transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when expanded */
+.submodule-header.expanded i.fas.fa-chevron-right {
+  transform: rotate(90deg);
+}
+
 /* Smooth hover transition for buttons */
 button.btn, button.btn-primary, button.btn-danger, button.btn-outline-primary, button.btn-link {
   transition: background 0.3s ease, color 0.3s ease;
@@ -41,18 +71,27 @@ button.btn:hover, button.btn-primary:hover, button.btn-danger:hover, button.btn-
 .custom-btn {
   background-color: #0a2e4c;
   color: #ffb90b;
+  border: 2px solid #ffb90b;
   border-radius: 6px;
   padding: 0.5rem 1rem;
   font-weight: 700;
-  border: none;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  user-select: none;
 }
 
 .custom-btn:hover {
-  background-color: #0a2e4c;
-  color: #ffb84d;
+  background-color: #ffb90b;
+  color: #0a2e4c;
+  border-color: #0a2e4c;
+}
+
+/* Active state for custom buttons */
+.custom-btn.active {
+  background-color: #ffb90b;
+  color: #0a2e4c;
+  border-color: #0a2e4c;
 }
 
 /* Update btn-primary to use #0a2e4c */
@@ -74,4 +113,62 @@ button.btn:hover, button.btn-primary:hover, button.btn-danger:hover, button.btn-
 .fa-pencil-alt {
   color: #0a2e4c !important;
   cursor: pointer;
+}
+
+/* Table header styles with given colors */
+table.table thead th {
+  background-color: #0a2e4c;
+  color: #ffb90b;
+  font-weight: 700;
+  border-color: #0a2e4c;
+}
+
+/* Buttons in table headers */
+table.table thead th button {
+  background-color: #ffb90b;
+  color: #0a2e4c;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+table.table thead th button:hover {
+  background-color: #e6a800;
+  color: #0a2e4c;
+}
+
+/* Input filters in table headers */
+table.table thead th input.form-control-sm {
+  border: 1px solid #ffb90b;
+  border-radius: 4px;
+  color: #0a2e4c;
+  font-weight: 600;
+}
+
+/* Action buttons */
+.btn-danger {
+  background-color: #ffb90b !important;
+  border-color: #ffb90b !important;
+  color: #0a2e4c !important;
+}
+
+.btn-danger:hover {
+  background-color: #e6a800 !important;
+  border-color: #e6a800 !important;
+  color: #0a2e4c !important;
+}
+
+.btn-success {
+  background-color: #0a2e4c !important;
+  border-color: #0a2e4c !important;
+  color: #ffb90b !important;
+}
+
+.btn-success:hover {
+  background-color: #07304a !important;
+  border-color: #07304a !important;
+  color: #ffb90b !important;
 }
