@@ -17,8 +17,7 @@ declare var grecaptcha: any;
 export class LoginComponent implements OnInit {
   cedula: string = '';
   password: string = '';
-  captchaToken: string | null = null;
-  recaptchaWidgetId: any;
+  // Removed captchaToken and recaptchaWidgetId as reCaptcha is removed
   showRecovery: boolean = false;
   recoveryEmail: string = '';
 
@@ -34,24 +33,12 @@ export class LoginComponent implements OnInit {
       localStorage.removeItem('user');
       localStorage.removeItem('isAdmin');
 
-      // Render the reCAPTCHA widget
-      this.recaptchaWidgetId = grecaptcha.render('recaptcha-container', {
-        sitekey: '6LdC3YUrAAAAAO2XFurbg6qAmJ1Bz1fGOcH59nzU',
-        callback: (response: string) => {
-          this.captchaToken = response;
-        },
-        'expired-callback': () => {
-          this.captchaToken = null;
-        }
-      });
+      // Removed reCAPTCHA rendering as per request
     }
   }
 
   onSubmit(): void {
-    if (!this.captchaToken) {
-      alert('Por favor, complete el captcha antes de iniciar sesión.');
-      return;
-    }
+    // Removed captchaToken check as reCaptcha is removed
     const success = this.authService.loginManual(this.cedula, this.password);
     if (!success) {
       alert('Cédula o contraseña inválidos');

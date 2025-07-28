@@ -24,10 +24,8 @@
         <label for="password">Contraseña</label>
         <input type="password" id="password" name="password" [(ngModel)]="password" required />
       </div>
-      <div class="form-group">
-        <div id="recaptcha-container"></div>
-      </div>
-      <button type="submit" [disabled]="!loginForm.form.valid || !captchaToken">Ingresar</button>
+      <!-- Removed reCaptcha container as per request -->
+      <button type="submit" [disabled]="!loginForm.form.valid">Ingresar</button>
       <button type="button" class="forgot-password-btn" (click)="forgotPassword()">Olvidé mi contraseña</button>
     </form>
     <form *ngIf="showRecovery" (ngSubmit)="submitRecovery()" #recoveryForm="ngForm" class="recovery-form">
