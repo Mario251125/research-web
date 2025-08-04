@@ -1,0 +1,114 @@
+/* Styles for AsignacionPresupuestalComponent table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border: 1px solid #dee2e6;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  max-width: none;
+}
+
+th {
+  background-color: #0a2e4c;
+  color: white;
+}
+
+button {
+  min-width: 80px;
+  background-color: #003366; /* Dark blue */
+  color: #ffc107; /* Yellow */
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #002244; /* Darker blue on hover */
+  color: #ffca28; /* Slightly lighter yellow */
+}
+
+.filter-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #495057;
+}
+
+.table thead th {
+  vertical-align: middle;
+  text-align: center;
+  background-color: #0a2e4c;
+  color: white;
+}
+
+.table thead input,
+.table thead select {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  border: 1px solid #ced4da;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f8f9fa;
+}
+
+.table-bordered {
+  border: 1px solid #dee2e6;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid #dee2e6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+  }
+  
+  .filter-group {
+    min-width: 100%;
+  }
+}
+
+/* New styles for tab hover */
+.nav-tabs .nav-link:hover {
+  background-color: #ffc107 !important; /* Yellow background */
+  color: #0a2e4c !important; /* Blue text */
+  font-weight: bold;
+}
+
+/* New styles for active tab */
+.nav-tabs .nav-link.active {
+  background-color: #ffc107 !important; /* Yellow background */
+  color: #0a2e4c !important; /* Blue text */
+  font-weight: bold;
+}

@@ -1,0 +1,48 @@
+<div class="modal" tabindex="-1" role="dialog" style="display: block; background-color: rgba(0,0,0,0.5); position: fixed; top: 0; left: 0; width: 100%; height: 100%;">
+  <div class="modal-dialog" role="document" style="max-width: 700px; margin: 10% auto; background: white; padding: 1rem; border-radius: 8px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Evaluar proyecto - Detalles</h5>
+        <button type="button" class="close" aria-label="Close" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" *ngIf="evaluacion">
+        <form>
+          <table class="evaluacion-criterios-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>TÍTULO</th>
+                <th>PUNTAJE</th>
+                <th>OBSERVACIONES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let criterio of criteriosEvaluacion; let i = index">
+                <td>{{ criterio.factor }}</td>
+                <td>
+                  <input type="number" [ngModel]="getCriterioPuntaje(i)" (ngModelChange)="evaluacion!.criterios[i].puntaje = $event" name="puntaje{{i}}" min="0" [max]="criterio.puntajeMaximo" class="input-puntaje" />
+                  /{{ criterio.puntajeMaximo }}
+                </td>
+                <td>
+                  <textarea [ngModel]="getCriterioObservacion(i)" (ngModelChange)="evaluacion!.criterios[i].observacion = $event" name="obs{{i}}" class="input-observaciones"></textarea>
+                </td>
+              </tr>
+                <tr>
+                  <td><strong>Puntaje Global</strong></td>
+                  <td>
+                    <input type="number" [ngModel]="evaluacion?.puntajeTotal" name="puntajeGlobal" min="0" max="100" class="input-puntaje-global" readonly />
+                    /100
+                  </td>
+                  <td></td>
+                </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="close()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

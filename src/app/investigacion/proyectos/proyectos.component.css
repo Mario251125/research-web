@@ -1,3 +1,139 @@
+/* Styles for ProyectosComponent table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border: 1px solid #dee2e6;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  max-width: none;
+}
+
+th {
+  background-color: #0a2e4c;
+  color: white;
+}
+
+/* Reduce width of Código column */
+th:first-child, td:first-child {
+  width: 120px;
+  max-width: 120px;
+  white-space: normal;
+}
+
+th:nth-child(3), td:nth-child(3) {
+  width: 100px;
+  max-width: 100px;
+  white-space: nowrap;
+}
+
+th:nth-child(6), td:nth-child(6) {
+  width: 140px;
+  max-width: 140px;
+  white-space: normal;
+}
+
+th:nth-child(6), td:nth-child(6) {
+  width: 110px;
+  max-width: 110px;
+  white-space: normal;
+}
+
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5) {
+  width: 130px;
+  max-width: 130px;
+}
+
+button {
+  min-width: 80px;
+  background-color: #003366; /* Dark blue */
+  color: #ffc107; /* Yellow */
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #002244; /* Darker blue on hover */
+  color: #ffca28; /* Slightly lighter yellow */
+}
+
+/* Custom styles for active nav tabs */
+.nav-tabs .nav-link.active {
+  background-color: #ffca28 !important; /* Yellow background */
+  border: 2px solid #002244 !important; /* Blue border */
+  color: #002244 !important; /* Black text for contrast */
+  font-weight: bold;
+}
+
+.tab-content {
+  padding: 2rem;
+  border: 2px solid #002244;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  background-color: transparent;
+  color: #002244;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tab-content > div {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.tab-content p, .tab-content ul {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.tab-content ul {
+  padding-left: 1.25rem;
+}
+
+.tab-content ul li {
+  margin-bottom: 0.5rem;
+}
+
+.filter-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+}
+
+.filter-group {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .tab-content {
+    padding: 1rem;
+    min-height: auto;
+  }
+}
+
 .gantt-container {
   display: flex;
   flex-direction: column;
@@ -86,15 +222,4 @@
 .table-bordered th,
 .table-bordered td {
   border: 1px solid #dee2e6;
-}
-
-.btn-primary.btn-sm {
-  background-color: #003366;
-  border-color: #003366;
-  font-weight: 700;
-}
-
-.btn-primary.btn-sm:hover {
-  background-color: #002244;
-  border-color: #002244;
 }

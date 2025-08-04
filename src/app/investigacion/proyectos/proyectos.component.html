@@ -65,37 +65,70 @@
     </tbody>
   </table>
 
-  <!-- Modal -->
-  <div #projectModal class="modal fade" tabindex="-1" aria-hidden="true" style="background: rgba(0,0,0,0.5);">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Detalles del Proyecto</h5>
-          <button type="button" class="btn-close" (click)="closeModal()"></button>
-        </div>
-        <div class="modal-body" *ngIf="selectedProyecto">
-          <p><strong>Código:</strong> {{ selectedProyecto.codigo }}</p>
-          <p><strong>Nombre:</strong> {{ selectedProyecto.titulo }}</p>
-          <p><strong>Estado:</strong> {{ selectedProyecto.estado }}</p>
-          <p><strong>Área de Conocimiento:</strong> {{ selectedProyecto.areaConocimiento }}</p>
-          <p><strong>Características:</strong> {{ selectedProyecto.caracteristicas }}</p>
-          <p><strong>Objetivo General:</strong> {{ selectedProyecto.objetivoGeneral }}</p>
-          <p><strong>Objetivos Específicos:</strong> {{ selectedProyecto.objetivosEspecificos }}</p>
-          <p><strong>Resumen:</strong> {{ selectedProyecto.resumen }}</p>
-          <p><strong>Fecha Inicio:</strong> {{ selectedProyecto.fechaInicio }}</p>
-          <p><strong>Fecha Fin:</strong> {{ selectedProyecto.fechaFin }}</p>
-          <p><strong>Investigador Principal:</strong> {{ selectedProyecto.investigadorPrincipal.nombresApellidos }} (ID: {{ selectedProyecto.investigadorPrincipal.nroIdentificacion }})</p>
-          <h6>Cronograma:</h6>
-          <ul>
-            <li *ngFor="let tarea of selectedProyecto.cronograma">
-              {{ tarea.nombre }}: {{ tarea.fechaInicio }} - {{ tarea.fechaFin }}
-            </li>
-          </ul>
-          <button class="btn btn-info btn-sm" (click)="openGanttModal()">Ver Cronograma</button>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cerrar</button>
-        </div>
+  <div *ngIf="selectedProyecto" class="p-4 border rounded shadow-sm bg-white mt-3">
+    <h3>Detalles del Proyecto</h3>
+
+    <ul class="nav nav-tabs justify-content-center" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'identificacion'" (click)="selectedTab = 'identificacion'" type="button" role="tab">Identificación del Proyecto</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'integrantes'" (click)="selectedTab = 'integrantes'" type="button" role="tab">Integrantes del Proyecto</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'descripcion'" (click)="selectedTab = 'descripcion'" type="button" role="tab">Descripción de la Propuesta</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'resultados'" (click)="selectedTab = 'resultados'" type="button" role="tab">Resultados Esperados</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'impacto'" (click)="selectedTab = 'impacto'" type="button" role="tab">Impacto</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'permisos'" (click)="selectedTab = 'permisos'" type="button" role="tab">Permisos y Licencias</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" [class.active]="selectedTab === 'administracion'" (click)="selectedTab = 'administracion'" type="button" role="tab">Administración del Proyecto</button>
+      </li>
+    </ul>
+
+    <div class="tab-content mt-3">
+      <div *ngIf="selectedTab === 'identificacion'">
+        <p><strong>Código:</strong> {{ selectedProyecto.codigo }}</p>
+        <p><strong>Nombre:</strong> {{ selectedProyecto.titulo }}</p>
+        <p><strong>Estado:</strong> {{ selectedProyecto.estado }}</p>
+        <p><strong>Área de Conocimiento:</strong> {{ selectedProyecto.areaConocimiento }}</p>
+        <p><strong>Características:</strong> {{ selectedProyecto.caracteristicas }}</p>
+        <p><strong>Objetivo General:</strong> {{ selectedProyecto.objetivoGeneral }}</p>
+        <p><strong>Objetivos Específicos:</strong> {{ selectedProyecto.objetivosEspecificos }}</p>
+        <p><strong>Resumen:</strong> {{ selectedProyecto.resumen }}</p>
+        <p><strong>Fecha Inicio:</strong> {{ selectedProyecto.fechaInicio }}</p>
+        <p><strong>Fecha Fin:</strong> {{ selectedProyecto.fechaFin }}</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'integrantes'">
+        <p><strong>Investigador Principal:</strong> {{ selectedProyecto.investigadorPrincipal.nombresApellidos }} (ID: {{ selectedProyecto.investigadorPrincipal.nroIdentificacion }})</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'descripcion'">
+        <p>Descripción detallada de la propuesta aquí.</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'resultados'">
+        <p>Resultados esperados aquí.</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'impacto'">
+        <p>Impacto del proyecto aquí.</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'permisos'">
+        <p>Permisos y licencias aquí.</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'administracion'">
+        <button class="btn btn-info btn-sm mb-3" (click)="openGanttModal()">Ver Cronograma</button>
+        <p><strong>Presupuesto:</strong> {{ selectedProyecto.presupuesto || 'No disponible' }}</p>
       </div>
     </div>
   </div>

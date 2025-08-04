@@ -15,6 +15,7 @@ interface Investigador {
   institucion?: string;
   lineasInvestigacionGrupo?: string[];
   lineasInvestigacionInstitucional?: string[];
+  archivoComiteEtica?: File | null;
 }
 
 interface Estudiante {
@@ -68,6 +69,34 @@ export class RegistroProyectoComponent implements OnInit {
   convocatoria: string = '';
   convocatoriaText: string = '';
   documentosAdicionales: File | null = null;
+
+  impactoTipos: string[] = [
+    'Impactos sobre la productividad y competitividad',
+    'Impactos regionales',
+    'Impactos en la calidad de vida de la población',
+    'Impactos en las políticas públicas',
+    'Impactos sobre el medio ambiente y la sociedad',
+    'Impactos de Ciencia, Tecnología e Innovación',
+    'Otros impactos que los proponentes consideren pertinentes'
+  ];
+
+  listaImpactos: string[] = [
+    'Impactos sobre la productividad y competitividad',
+    'Impactos regionales',
+    'Impactos en la calidad de vida de la población',
+    'Impactos en las políticas públicas',
+    'Impactos sobre el medio ambiente y la sociedad',
+    'Impactos de Ciencia, Tecnología e Innovación',
+    'Otros impactos que los proponentes consideren pertinentes'
+  ];
+
+  impactosList: { tipo: string; descripcion: string; anio: number | null }[] = [];
+
+  referencias: string = '';
+
+  anexos: File[] = [];
+
+  requiereComiteEtica: string | boolean = '';
 
   codigo: string = '';
   fechaCreacion: string = new Date().toISOString().split('T')[0];
@@ -184,32 +213,10 @@ export class RegistroProyectoComponent implements OnInit {
     ]
   };
 
-  // New properties for Impacto section
-  listaImpactos: string[] = [
-    'Impactos sobre la productividad y competitividad',
-    'Impactos regionales',
-    'Impactos en la calidad de vida de la población',
-    'Impactos en las políticas públicas',
-    'Impactos sobre el medio ambiente y la sociedad',
-    'Impactos de Ciencia, Tecnología e Innovación',
-    'Otros impactos que los proponentes consideren pertinentes'
-  ];
-  impactosSeleccionados: string[] = [];
-
-  // New property for comité de ética approval
-  requiereComiteEtica: string = '';
 
   // Method to handle impacto checkbox changes
   onImpactoChange(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const value = input.value;
-    if (input.checked) {
-      if (!this.impactosSeleccionados.includes(value)) {
-        this.impactosSeleccionados.push(value);
-      }
-    } else {
-      this.impactosSeleccionados = this.impactosSeleccionados.filter(i => i !== value);
-    }
+    // This method may no longer be needed or should be updated to work with impactosList
   }
 
   onFileSelected: any = (event: any) => {
@@ -217,6 +224,17 @@ export class RegistroProyectoComponent implements OnInit {
     // Implement file handling logic here
     console.log('Archivo seleccionado:', file);
   };
+
+  onAnexosSelected(event: any) {
+    const files: FileList = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      this.anexos.push(files[i]);
+    }
+  }
+
+  removeAnexo(index: number) {
+    this.anexos.splice(index, 1);
+  }
 
   onCountryChange(index: number) {
     const selectedCountry = this.lugaresEjecucion[index].pais;
@@ -295,7 +313,7 @@ export class RegistroProyectoComponent implements OnInit {
   showCronogramaModal: boolean = false;
   actividades: { nombre: string; fechaInicio: string; fechaFin: string; fechaPorDefecto: string }[] = [];
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit() {
     this.generarCodigo();
@@ -374,9 +392,8 @@ export class RegistroProyectoComponent implements OnInit {
 
   addLugarEjecucion() {
     this.lugaresEjecucion.push({ pais: '', departamento: '', ciudad: '', institucion: '', duracion: 0, tipoProyecto: '', entidadesExternas: '' });
-    const index = this.lugaresEjecucion.length - 1;
-    this.dynamicDepartments[index] = [];
-    this.dynamicCities[index] = [];
+    this.dynamicDepartments[this.lugaresEjecucion.length - 1] = [];
+    this.dynamicCities[this.lugaresEjecucion.length - 1] = [];
   }
 
   removeLugarEjecucion(index: number) {
@@ -451,10 +468,20 @@ export class RegistroProyectoComponent implements OnInit {
   metodologia: string = '';
   consideracionesEticas: string = '';
   archivoComiteEtica: File | null = null;
-
+  comiteEtica: boolean = false;
   tipoImpacto: string = '';
   descripcionImpacto: string = '';
   anioEsperado: number | null = null;
+
+  customImpacts: { tipo: string; descripcion: string; anioEsperado: number | null }[] = [];
+
+  addImpacto() {
+    this.impactosList.push({ tipo: '', descripcion: '', anio: null });
+  }
+
+  removeImpacto(index: number) {
+    this.impactosList.splice(index, 1);
+  }
 
   expectedYears: number[] = [];
 

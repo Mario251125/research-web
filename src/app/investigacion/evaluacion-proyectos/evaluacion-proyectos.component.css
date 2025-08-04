@@ -144,3 +144,189 @@ select.form-control {
   font-style: italic;
   color: #6c757d;
 }
+
+/* Tabs styles */
+.tabs-container {
+  margin-top: 1rem;
+}
+
+.tabs-header {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  border-bottom: 2px solid #0a2e4c;
+  margin-bottom: 1rem;
+}
+
+.tabs-header li {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background-color: #fbbf24; /* Amber 400 */
+  color: #0a2e4c;
+  user-select: none;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease;
+  margin-right: 4px;
+}
+
+.tabs-header li:hover {
+  background-color: #f59e0b; /* Amber 500 */
+  color: #0a2e4c;
+}
+
+.tabs-header li.active {
+  background-color: #0a2e4c;
+  color: #fbbf24; /* Amber 400 */
+  border-color: #0a2e4c #0a2e4c white #0a2e4c;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.tab-content {
+  padding: 1rem;
+  border: 1px solid #0a2e4c;
+  border-top: none;
+  border-radius: 6px; /* Rounded corners all around */
+  /* Remove background color */
+  background-color: transparent;
+  min-height: 200px; /* Ensure visible height */
+  display: block !important; /* Force display */
+  overflow: visible !important; /* Ensure content is visible */
+}
+
+/* Projects table styles */
+.projects-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  color: #0a2e4c;
+  margin-bottom: 1rem;
+}
+
+/* Evaluadores sugeridos table */
+.evaluadores-table {
+  width: auto; /* Adjust width to content */
+  max-width: 100%;
+  border-collapse: collapse;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  color: #0a2e4c;
+  margin-top: 1rem;
+}
+
+.btn-guardar {
+  margin-top: 1rem;
+  background-color: #0a2e4c; /* Dark blue */
+  color: #fbbf24; /* Amber yellow */
+  font-weight: 700;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn-guardar:hover {
+  background-color: #08406a; /* Darker blue on hover */
+}
+
+.btn-guardar .icon-save {
+  width: 16px;
+  height: 16px;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="none" stroke="%23fbbf24" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.evaluadores-table th,
+.evaluadores-table td {
+  border: 1px solid #0a2e4c;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.evaluadores-table th {
+  background-color: #0a2e4c;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.evaluadores-table td:nth-child(3) {
+  text-align: center;
+}
+
+.evaluadores-table input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.projects-table thead tr:first-child {
+  background-color: #0a2e4c;
+  color: white;
+  font-weight: 700;
+}
+
+.projects-table thead tr:nth-child(2) {
+  background-color: #0a2e4c;
+}
+
+.projects-table thead tr:nth-child(2) input,
+.projects-table thead tr:nth-child(2) select {
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #0a2e4c;
+  background-color: #f8f9fa;
+}
+
+.projects-table thead tr:nth-child(2) input::placeholder {
+  color: #0a2e4c;
+  opacity: 0.7;
+}
+
+.projects-table tbody tr:nth-child(odd) {
+  background-color: #f8f9fa;
+}
+
+.projects-table tbody tr:hover {
+  background-color: #d1e1e6;
+  cursor: pointer;
+}
+
+.projects-table th,
+.projects-table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #dee2e6;
+  text-align: left;
+}
+
+.btn-confirmar {
+  background-color: #0a2e4c; /* blue background */
+  color: #fbbf24; /* yellow text */
+  border: 2px solid #fbbf24; /* yellow border */
+  font-weight: 700;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-confirmar:hover {
+  background-color: #fbbf24; /* yellow background */
+  color: #0a2e4c; /* blue text */
+  border: 2px solid #0a2e4c; /* blue border */
+}

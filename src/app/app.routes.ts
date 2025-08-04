@@ -26,6 +26,7 @@ import { ConsultaTablasComponent } from './investigacion/consulta-tablas/consult
 import { ProyectosComponent } from './investigacion/proyectos/proyectos.component';
 import { EvaluacionProyectosComponent } from './investigacion/evaluacion-proyectos/evaluacion-proyectos.component';
 import { ModuloExtensionComponent } from './extension/modulo-extension/modulo-extension.component';
+import { AsignacionPresupuestalComponent } from './investigacion/asignacion-presupuestal/asignacion-presupuestal.component';
 
 import { ParametrizacionComponent } from './administracion/parametrizacion/parametrizacion.component';
 import { SemillerosInvestigacionComponent } from './semilleros-investigacion/semilleros-investigacion.component';
@@ -108,5 +109,6 @@ export const routes: Routes = [
     { path: 'tablero-indicadores/investigacion', component: InvestigacionDashboardComponent, canActivate: [AuthGuard] },
     { path: 'investigacion/reportes-notificaciones', loadChildren: () => import('./investigacion/reportes-notificaciones/reportes-notificaciones.module').then(m => m.ReportesNotificacionesModule), canActivate: [AuthGuard] },
     { path: 'evaluacion-proyectos', component: EvaluacionProyectosComponent, canActivate: [AuthGuard] },
-    { path: 'administracion/parametrizacion', component: ParametrizacionComponent, canActivate: [AuthGuard] }
+    { path: 'administracion/parametrizacion', component: ParametrizacionComponent, canActivate: [AuthGuard] },
+    { path: 'asignacion-presupuestal', component: AsignacionPresupuestalComponent, canActivate: [AuthGuard] }
 ];

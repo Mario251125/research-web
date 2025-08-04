@@ -13,6 +13,7 @@ interface Proyecto {
   resumen: string;
   fechaInicio: string;
   fechaFin: string;
+  presupuesto?: number;
   investigadorPrincipal: {
     nroIdentificacion: string;
     nombresApellidos: string;
@@ -38,6 +39,7 @@ interface Tarea {
 export class ProyectosComponent implements OnInit, AfterViewInit {
   proyectos: Proyecto[] = [];
   selectedProyecto: Proyecto | null = null;
+  selectedTab: string = 'identificacion';
 
   filterSede: string = '';
   filterFacultad: string = '';
@@ -55,10 +57,10 @@ export class ProyectosComponent implements OnInit, AfterViewInit {
 
   filteredProyectos: Proyecto[] = [];
 
-  @ViewChild('projectModal') projectModalRef!: ElementRef;
+  @ViewChild('projectModal', { static: true }) projectModalRef!: ElementRef;
   private projectModalInstance: any;
 
-  @ViewChild('ganttModal') ganttModalRef!: ElementRef;
+  @ViewChild('ganttModal', { static: true }) ganttModalRef!: ElementRef;
   private ganttModalInstance: any;
 
   private isBrowser: boolean;
@@ -124,10 +126,40 @@ export class ProyectosComponent implements OnInit, AfterViewInit {
   }
 
   async ngAfterViewInit() {
+    console.log('ngAfterViewInit called, isBrowser:', this.isBrowser);
+    console.log('projectModalRef:', this.projectModalRef);
+    console.log('ganttModalRef:', this.ganttModalRef);
+    console.log('document.getElementById("projectModal"):', document.getElementById('projectModal'));
+    console.log('document.querySelector("#ganttModal"):', document.querySelector('#ganttModal'));
+    
     if (this.isBrowser) {
-      const { Modal } = await import('bootstrap');
-      this.projectModalInstance = new Modal(this.projectModalRef.nativeElement);
-      this.ganttModalInstance = new Modal(this.ganttModalRef.nativeElement);
+      try {
+        const { Modal } = await import('bootstrap');
+        console.log('Bootstrap Modal imported successfully');
+        
+        if (this.projectModalRef) {
+          console.log('projectModalRef.nativeElement:', this.projectModalRef.nativeElement);
+          this.projectModalInstance = new Modal(this.projectModalRef.nativeElement);
+        } else {
+          console.error('projectModalRef is undefined');
+        }
+        
+        if (this.ganttModalRef) {
+          console.log('ganttModalRef.nativeElement:', this.ganttModalRef.nativeElement);
+          this.ganttModalInstance = new Modal(this.ganttModalRef.nativeElement);
+        } else {
+          console.error('ganttModalRef is undefined');
+        }
+        
+        console.log('Modal instances initialized:', {
+          projectModalInstance: this.projectModalInstance,
+          ganttModalInstance: this.ganttModalInstance
+        });
+      } catch (error) {
+        console.error('Error initializing modals:', error);
+      }
+    } else {
+      console.log('Not in browser, skipping modal initialization');
     }
   }
 
@@ -146,8 +178,12 @@ export class ProyectosComponent implements OnInit, AfterViewInit {
   }
 
   openGanttModal() {
+    console.log('openGanttModal called, isBrowser:', this.isBrowser);
     if (this.isBrowser) {
+      console.log('openGanttModal called, ganttModalInstance:', this.ganttModalInstance);
       this.ganttModalInstance.show();
+    } else {
+      console.log('Not in browser, skipping modal show');
     }
   }
 

@@ -8,7 +8,58 @@ import { ConceptoConsolidado } from '../models/concepto-consolidado.model';
 })
 export class EvaluacionProyectosService {
   private evaluadores: Evaluador[] = [];
-  private evaluaciones: Evaluacion[] = [];
+  private evaluaciones: Evaluacion[] = [
+    {
+      id: 1,
+      propuestaId: 1,
+      evaluadorId: 1,
+      criterios: [
+        { criterio: 'Título', puntaje: 4, observacion: 'Buen título' },
+        { criterio: 'Problema de investigación', puntaje: 8, observacion: 'Bien definido' },
+        { criterio: 'Estado del arte', puntaje: 7, observacion: 'Actualizado' },
+        { criterio: 'Objetivos', puntaje: 20, observacion: 'Claramente definidos' },
+        { criterio: 'Materiales y métodos', puntaje: 18, observacion: 'Adecuados' },
+        { criterio: 'Interdisciplinariedad', puntaje: 4, observacion: 'Participación adecuada' },
+        { criterio: 'Resultados esperados', puntaje: 5, observacion: 'Relevantes' },
+        { criterio: 'Resultados multidisciplinares', puntaje: 2, observacion: 'Presentes' },
+        { criterio: 'Formación investigativa', puntaje: 2, observacion: 'Incluida' },
+        { criterio: 'Concordancia presupuesto', puntaje: 4, observacion: 'Coherente' },
+        { criterio: 'Usos resultados', puntaje: 3, observacion: 'Aplicables' },
+        { criterio: 'Cronograma', puntaje: 3, observacion: 'Realista' }
+      ],
+      estado: 'evaluada',
+      fechaEvaluacion: new Date('2025-07-25'),
+      veredicto: 'aceptar_sin_modificaciones',
+      razonesVeredicto: '',
+      puntajeTotal: 70,
+      seleccionado: true
+    },
+    {
+      id: 2,
+      propuestaId: 1,
+      evaluadorId: 2,
+      criterios: [
+        { criterio: 'Título', puntaje: 2, observacion: 'Título débil' },
+        { criterio: 'Problema de investigación', puntaje: 5, observacion: 'Poco claro' },
+        { criterio: 'Estado del arte', puntaje: 4, observacion: 'Desactualizado' },
+        { criterio: 'Objetivos', puntaje: 10, observacion: 'Poco definidos' },
+        { criterio: 'Materiales y métodos', puntaje: 8, observacion: 'Insuficientes' },
+        { criterio: 'Interdisciplinariedad', puntaje: 2, observacion: 'Limitada' },
+        { criterio: 'Resultados esperados', puntaje: 3, observacion: 'Poco claros' },
+        { criterio: 'Resultados multidisciplinares', puntaje: 1, observacion: 'Ausentes' },
+        { criterio: 'Formación investigativa', puntaje: 1, observacion: 'No incluida' },
+        { criterio: 'Concordancia presupuesto', puntaje: 2, observacion: 'Incoherente' },
+        { criterio: 'Usos resultados', puntaje: 1, observacion: 'Limitados' },
+        { criterio: 'Cronograma', puntaje: 1, observacion: 'Irrealista' }
+      ],
+      estado: 'evaluada',
+      fechaEvaluacion: new Date('2025-07-25'),
+      veredicto: 'rechazar',
+      razonesVeredicto: '',
+      puntajeTotal: 0,
+      seleccionado: false
+    }
+  ];
   private conceptosConsolidados: ConceptoConsolidado[] = [];
 
   constructor() { }

@@ -1,134 +1,161 @@
 <div class="container mt-5">
   <h2 class="mb-4">Generación y Aprobación del Acta de Inicio</h2>
   <form class="p-4 border rounded shadow-sm bg-white" (ngSubmit)="onSubmit()" #actaForm="ngForm">
-    <!-- Convocatoria y Título -->
+
+    <!-- INFORMACIÓN BÁSICA DEL PROYECTO -->
+    <h4>Información Básica del Proyecto</h4>
     <div class="row">
       <div class="col-md-6 mb-3">
         <label for="convocatoria" class="form-label fw-bold">Convocatoria</label>
-        <input type="text" class="form-control" id="convocatoria" name="convocatoria" [(ngModel)]="acta.convocatoria" required>
+        <input type="text" class="form-control" id="convocatoria" name="convocatoria" [(ngModel)]="acta.convocatoria" readonly>
       </div>
       <div class="col-md-6 mb-3">
-        <label for="titulo" class="form-label fw-bold">Título</label>
-        <input type="text" class="form-control" id="titulo" name="titulo" [(ngModel)]="acta.titulo" required>
+        <label for="codigo" class="form-label fw-bold">Código del Proyecto</label>
+        <input type="text" class="form-control" id="codigo" name="codigo" [(ngModel)]="acta.codigo" readonly>
       </div>
     </div>
 
-    <!-- Código y Estado -->
     <div class="row">
-      <div class="col-md-6 mb-3">
-        <label for="codigo" class="form-label fw-bold">Código</label>
-        <input type="text" class="form-control" id="codigo" name="codigo" [(ngModel)]="acta.codigo" required>
-      </div>
-      <div class="col-md-6 mb-3">
-        <label for="estado" class="form-label fw-bold">Estado</label>
-        <select class="form-select" id="estado" name="estado" [(ngModel)]="acta.estado" required>
-          <option value="pendiente">Pendiente</option>
-          <option value="aprobado">Aprobado</option>
-          <option value="rechazado">Rechazado</option>
-        </select>
+      <div class="col-md-12 mb-3">
+        <label for="titulo" class="form-label fw-bold">Título del Proyecto</label>
+        <input type="text" class="form-control" id="titulo" name="titulo" [(ngModel)]="acta.titulo" readonly>
       </div>
     </div>
 
-    <!-- Duración prevista y Área del Conocimiento -->
-    <div class="row">
-      <div class="col-md-6 mb-3">
-        <label for="duracion" class="form-label fw-bold">Duración Prevista (meses)</label>
-        <input type="number" class="form-control" id="duracion" name="duracion" [(ngModel)]="acta.duracion" required>
-      </div>
-      <div class="col-md-6 mb-3">
-        <label for="areaConocimiento" class="form-label fw-bold">Área del Conocimiento</label>
-        <select class="form-select" id="areaConocimiento" name="areaConocimiento" [(ngModel)]="acta.areaConocimiento" required>
-          <option value="">Seleccione un área</option>
-          <option value="ciencias">Ciencias</option>
-          <option value="ingenieria">Ingeniería</option>
-          <option value="humanidades">Humanidades</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Características y Palabras Clave -->
-    <div class="row">
-      <div class="col-12 mb-3">
-        <label for="caracteristicas" class="form-label fw-bold">Características</label>
-        <textarea class="form-control" id="caracteristicas" name="caracteristicas" rows="3" [(ngModel)]="acta.caracteristicas" required></textarea>
-      </div>
-      <div class="col-12 mb-3">
-        <label for="palabrasClave" class="form-label fw-bold">Palabras Clave</label>
-        <input type="text" class="form-control" id="palabrasClave" name="palabrasClave" [(ngModel)]="acta.palabrasClave" required>
-      </div>
-    </div>
-
-    <!-- Objetivo General y Específicos -->
-    <div class="row">
-      <div class="col-12 mb-3">
-        <label for="objetivoGeneral" class="form-label fw-bold">Objetivo General</label>
-        <textarea class="form-control" id="objetivoGeneral" name="objetivoGeneral" rows="3" [(ngModel)]="acta.objetivoGeneral" required></textarea>
-      </div>
-      <div class="col-12 mb-3">
-        <label for="objetivosEspecificos" class="form-label fw-bold">Objetivos Específicos</label>
-        <textarea class="form-control" id="objetivosEspecificos" name="objetivosEspecificos" rows="3" [(ngModel)]="acta.objetivosEspecificos" required></textarea>
-      </div>
-    </div>
-
-    <!-- Resumen -->
-    <div class="row">
-      <div class="col-12 mb-3">
-        <label for="resumen" class="form-label fw-bold">Resumen</label>
-        <textarea class="form-control" id="resumen" name="resumen" rows="3" [(ngModel)]="acta.resumen" required></textarea>
-      </div>
-    </div>
-
-    <!-- Unidades Académicas y Entidades Externas -->
-    <div class="row">
-      <div class="col-md-6 mb-3">
-        <label for="unidadesAcademicas" class="form-label fw-bold">Unidades Académicas</label>
-        <select class="form-select" id="unidadesAcademicas" name="unidadesAcademicas" [(ngModel)]="acta.unidadesAcademicas" required>
-          <option value="">Seleccione una opción</option>
-          <option value="ingenieria">Ingeniería</option>
-          <option value="ciencias_sociales">Ciencias Sociales</option>
-        </select>
-      </div>
-      <div class="col-md-6 mb-3">
-        <label for="entidadesExternas" class="form-label fw-bold">Entidades Externas</label>
-        <input type="text" class="form-control" id="entidadesExternas" name="entidadesExternas" [(ngModel)]="acta.entidadesExternas">
-      </div>
-    </div>
-
-    <!-- Compromisos -->
-    <div class="row">
-      <div class="col-12 mb-3">
-        <label for="compromisos" class="form-label fw-bold">Compromisos</label>
-        <textarea class="form-control" id="compromisos" name="compromisos" rows="3" [(ngModel)]="acta.compromisos" required></textarea>
-      </div>
-    </div>
-
-    <!-- Interdisciplinarios, Intergrupos y Área Estratégica -->
     <div class="row">
       <div class="col-md-4 mb-3">
-        <label for="interdisciplinarios" class="form-label fw-bold">Interdisciplinarios</label>
-        <select class="form-select" id="interdisciplinarios" name="interdisciplinarios" [(ngModel)]="acta.interdisciplinarios" required>
-          <option value="si">Sí</option>
-          <option value="no">No</option>
-        </select>
+        <label for="facultad" class="form-label fw-bold">Facultad</label>
+        <input type="text" class="form-control" id="facultad" name="facultad" [(ngModel)]="acta.facultad" readonly>
       </div>
       <div class="col-md-4 mb-3">
-        <label for="intergrupos" class="form-label fw-bold">Intergrupos</label>
-        <select class="form-select" id="intergrupos" name="intergrupos" [(ngModel)]="acta.intergrupos" required>
-          <option value="si">Sí</option>
-          <option value="no">No</option>
-        </select>
+        <label for="programa" class="form-label fw-bold">Programa</label>
+        <input type="text" class="form-control" id="programa" name="programa" [(ngModel)]="acta.programa" readonly>
       </div>
       <div class="col-md-4 mb-3">
-        <label for="areaEstrategica" class="form-label fw-bold">Área Estratégica de Investigación - FUSM</label>
-        <input type="text" class="form-control" id="areaEstrategica" name="areaEstrategica" [(ngModel)]="acta.areaEstrategica" placeholder="Ingrese el área estratégica">
+        <label for="sede" class="form-label fw-bold">Sede</label>
+        <input type="text" class="form-control" id="sede" name="sede" [(ngModel)]="acta.sede" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="grupoInvestigacion" class="form-label fw-bold">Grupo de Investigación o Semillero</label>
+        <input type="text" class="form-control" id="grupoInvestigacion" name="grupoInvestigacion" [(ngModel)]="acta.grupoInvestigacion" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="lineaInvestigacionGrupo" class="form-label fw-bold">Línea de Investigación del Grupo</label>
+        <input type="text" class="form-control" id="lineaInvestigacionGrupo" name="lineaInvestigacionGrupo" [(ngModel)]="acta.lineaInvestigacionGrupo" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="lineaInvestigacionInstitucional" class="form-label fw-bold">Línea de Investigación Institucional</label>
+        <input type="text" class="form-control" id="lineaInvestigacionInstitucional" name="lineaInvestigacionInstitucional" [(ngModel)]="acta.lineaInvestigacionInstitucional" readonly>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="duracion" class="form-label fw-bold">Duración en Meses</label>
+        <input type="number" class="form-control" id="duracion" name="duracion" [(ngModel)]="acta.duracion" readonly>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="fechaInicio" class="form-label fw-bold">Fecha de Iniciación</label>
+        <input type="date" class="form-control" id="fechaInicio" name="fechaInicio" [(ngModel)]="acta.fechaInicio" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="fechaTerminacion" class="form-label fw-bold">Fecha de Terminación según Cronograma</label>
+        <input type="date" class="form-control" id="fechaTerminacion" name="fechaTerminacion" [(ngModel)]="acta.fechaTerminacion" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="lugarEjecucion" class="form-label fw-bold">Lugar de Ejecución</label>
+        <input type="text" class="form-control" id="lugarEjecucion" name="lugarEjecucion" [(ngModel)]="acta.lugarEjecucion" readonly>
+      </div>
+    </div>
+
+    <!-- Investigadores -->
+    <h5>Investigadores</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="investigadorPrincipalNombre" class="form-label fw-bold">Investigador Principal - Nombre</label>
+        <input type="text" class="form-control" id="investigadorPrincipalNombre" name="investigadorPrincipalNombre" [(ngModel)]="acta.investigadorPrincipalNombre" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="investigadorPrincipalInstitucion" class="form-label fw-bold">Investigador Principal - Institución</label>
+        <input type="text" class="form-control" id="investigadorPrincipalInstitucion" name="investigadorPrincipalInstitucion" [(ngModel)]="acta.investigadorPrincipalInstitucion" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="coinvestigadoresNombres" class="form-label fw-bold">Coinvestigadores Relacionados - Nombres</label>
+        <input type="text" class="form-control" id="coinvestigadoresNombres" name="coinvestigadoresNombres" [(ngModel)]="acta.coinvestigadoresNombres" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="coinvestigadoresInstituciones" class="form-label fw-bold">Coinvestigadores Relacionados - Instituciones</label>
+        <input type="text" class="form-control" id="coinvestigadoresInstituciones" name="coinvestigadoresInstituciones" [(ngModel)]="acta.coinvestigadoresInstituciones" readonly>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN FINANCIERA -->
+    <h4>Información Financiera</h4>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="aporteFacultad" class="form-label fw-bold">Aporte Facultad</label>
+        <input type="number" class="form-control" id="aporteFacultad" name="aporteFacultad" [(ngModel)]="acta.aporteFacultad" readonly>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="aporteInstitucion" class="form-label fw-bold">Aportes de la Institución</label>
+        <input type="number" class="form-control" id="aporteInstitucion" name="aporteInstitucion" [(ngModel)]="acta.aporteInstitucion" readonly>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="financiacionExterna" class="form-label fw-bold">Financiación Externa</label>
+        <input type="number" class="form-control" id="financiacionExterna" name="financiacionExterna" [(ngModel)]="acta.financiacionExterna" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="contrapartida" class="form-label fw-bold">Contrapartida</label>
+        <input type="number" class="form-control" id="contrapartida" name="contrapartida" [(ngModel)]="acta.contrapartida" readonly>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="valorTotalProyecto" class="form-label fw-bold">Valor Total del Proyecto</label>
+        <input type="number" class="form-control" id="valorTotalProyecto" name="valorTotalProyecto" [(ngModel)]="acta.valorTotalProyecto" readonly>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="presupuestoAprobado" class="form-label fw-bold">Presupuesto Aprobado</label>
+        <input type="number" class="form-control" id="presupuestoAprobado" name="presupuestoAprobado" [(ngModel)]="acta.presupuestoAprobado" readonly>
+      </div>
+    </div>
+
+    <!-- COMPROMISOS ADQUIRIDOS DE LOS RESULTADOS ESPERADOS -->
+    <h4>Compromisos Adquiridos de los Resultados Esperados</h4>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="productosGeneradosCantidad" class="form-label fw-bold">Productos Generados - Cantidad</label>
+        <input type="number" class="form-control" id="productosGeneradosCantidad" name="productosGeneradosCantidad" [(ngModel)]="acta.productosGeneradosCantidad" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="productosGeneradosFechaEntrega" class="form-label fw-bold">Productos Generados - Fecha Entrega</label>
+        <input type="date" class="form-control" id="productosGeneradosFechaEntrega" name="productosGeneradosFechaEntrega" [(ngModel)]="acta.productosGeneradosFechaEntrega" readonly>
+      </div>
+    </div>
+
+    <!-- CONCEPTO DE LA DIRECCIÓN DE INVESTIGACIÓN -->
+    <h4>Concepto de la Dirección de Investigación</h4>
+    <div class="row">
+      <div class="col-12 mb-3">
+        <textarea class="form-control" id="conceptoDireccion" name="conceptoDireccion" rows="4" [(ngModel)]="acta.conceptoDireccion" [readonly]="acta.estado === 'aprobado'" placeholder="Aprobamos la presente acta y su contenido, en la ciudad de ______ el día ___________ de (mes) __________ de (año) ____________."></textarea>
       </div>
     </div>
 
     <!-- Observaciones -->
+    <h4>Observaciones</h4>
     <div class="row">
       <div class="col-12 mb-3">
-        <label for="observaciones" class="form-label fw-bold">Observaciones</label>
-        <textarea class="form-control" id="observaciones" name="observaciones" rows="3" [(ngModel)]="acta.observaciones" required></textarea>
+        <textarea class="form-control" id="observaciones" name="observaciones" rows="3" [(ngModel)]="acta.observaciones" [readonly]="acta.estado === 'aprobado'"></textarea>
       </div>
     </div>
 
@@ -141,18 +168,12 @@
     </div>
 
     <!-- Botones -->
-    <div class="row">
-      <div class="col-6 text-center">
-        <button type="button" class="btn btn-primary px-4 mt-3" (click)="cambiarEstado('pendiente')">Pendiente</button>
-      </div>
-      <div class="col-6 text-center">
-        <button type="button" class="btn btn-success px-4 mt-3" (click)="cambiarEstado('aprobado')">Aprobado</button>
-      </div>
-      <div class="col-6 text-center">
-        <button type="button" class="btn btn-danger px-4 mt-3" (click)="cambiarEstado('rechazado')">Rechazado</button>
-      </div>
+    <div class="row mt-4">
       <div class="col-12 text-center">
-        <button type="submit" class="btn btn-secondary px-4 mt-3">Guardar Estado y Observación</button>
+        <button type="button" class="btn btn-warning px-4 mt-3 me-2" (click)="cambiarEstado('pendiente')" [disabled]="acta.estado === 'aprobado'">Pendiente</button>
+        <button type="button" class="btn btn-success px-4 mt-3 me-2" (click)="cambiarEstado('aprobado')" [disabled]="acta.estado === 'aprobado'">Aprobado</button>
+        <button type="button" class="btn btn-danger px-4 mt-3 me-2" (click)="cambiarEstado('rechazado')" [disabled]="acta.estado === 'aprobado'">Rechazado</button>
+        <button type="submit" class="btn btn-primary px-4 mt-3" [disabled]="acta.estado === 'aprobado'">Guardar Estado y Observación</button>
       </div>
     </div>
   </form>

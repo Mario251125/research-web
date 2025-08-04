@@ -1,14 +1,9 @@
 <div *ngIf="showSidebar" class="d-flex flex-column flex-shrink-0 p-3 bg-primary text-white sidebar-with-lines" style="width: 250px; min-height: 100%; position: relative;background: linear-gradient(to bottom, #0a2e4c);">
-  <a href="/" class="d-flex justify-content-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+  <a class="d-flex justify-content-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
     <img src="assets/logo_sm.png" alt="Universidad San Martín" style="width: 200px; height: auto;">
   </a>
   <hr>
   <ul class="nav nav-pills flex-column mb-auto">
-    <li *ngIf="!selectedModule || selectedModule === 'users'" class="nav-item">
-      <a [routerLink]="'/dashboard'" class="nav-link text-white active">
-        <i class="fas fa-chart-line me-2"></i> Inicio
-      </a>
-    </li>
 
     <!-- Administración Module -->
     <li *ngIf="(isAdmin && (!selectedModule || selectedModule === 'users'))">
@@ -102,6 +97,11 @@
               <li>
                 <a [routerLink]="'/evaluacion-proyectos'" class="nav-link text-white">
                   <i class="fas fa-check-circle me-2"></i> Evaluación de proyectos
+                </a>
+              </li>
+              <li *ngIf="!isInvestigador">
+                <a [routerLink]="'/asignacion-presupuestal'" class="nav-link text-white">
+                  <i class="fas fa-file-invoice-dollar me-2"></i> Asignación presupuestal
                 </a>
               </li>
               <li>

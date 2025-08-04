@@ -41,3 +41,11 @@ button:hover {
   background-color: #002244; /* Darker blue on hover */
   color: #ffca28; /* Slightly lighter yellow */
 }
+
+/* Custom styles for active nav tabs */
+.nav-tabs .nav-link.active {
+  background-color: #ffca28 !important; /* Yellow background */
+  border: 2px solid #002244 !important; /* Blue border */
+  color: #002244 !important; /* Black text for contrast */
+  font-weight: bold;
+}

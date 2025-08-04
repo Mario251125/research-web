@@ -43,10 +43,11 @@
           <!-- Campo Estado -->
           <div class="mb-3">
             <label for="estado" class="form-label fw-bold">Estado</label>
-            <select class="form-select" id="estado" [(ngModel)]="estado" name="estado" required>
-              <option value="" disabled>Seleccione un estado</option>
-              <option *ngFor="let est of estados" [value]="est">{{ est }}</option>
-            </select>
+<select class="form-select" id="estado" [(ngModel)]="estado" name="estado" required>
+  <option value="" disabled>Seleccione un estado</option>
+  <option value="Abierto">Abierto</option>
+  <option value="Cerrado">Cerrado</option>
+</select>
           </div>
 
 
@@ -69,7 +70,7 @@
           <!-- Campo Criterios de Evaluación -->
           <div class="mb-3">
             <label class="form-label fw-bold">Criterios de Evaluación</label>
-            <button type="button" class="btn btn-secondary d-block w-100" (click)="openCriteriosModal()">Abrir Criterios de Evaluación</button>
+<button type="button" class="btn btn-secondary-custom d-block w-100" (click)="openCriteriosModal()">Abrir Criterios de Evaluación</button>
           </div>
         </div>
       </div>
@@ -77,7 +78,7 @@
       <!-- Botón Crear Convocatoria -->
       <div class="row">
         <div class="col-12 text-center">
-          <button type="submit" class="btn btn-primary px-4 mt-3">Crear Convocatoria</button>
+<button type="submit" class="btn btn-primary-custom px-4 mt-3">Crear Convocatoria</button>
         </div>
       </div>
 

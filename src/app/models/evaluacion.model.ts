@@ -7,4 +7,6 @@ export interface Evaluacion {
   fechaEvaluacion?: Date;
   veredicto?: 'aceptar_sin_modificaciones' | 'aceptar_con_modificaciones' | 'rechazar';
   razonesVeredicto?: string;
+  puntajeTotal?: number;
+  seleccionado?: boolean;
 }

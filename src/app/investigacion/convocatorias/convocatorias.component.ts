@@ -8,6 +8,7 @@ interface Convocatoria {
   fechaFin: string;
   estado: string;
   proyectos: number;
+  presupuesto?: number;
   sede?: string;
   facultad?: string;
   programa?: string;
@@ -46,6 +47,23 @@ export class ConvocatoriasComponent implements OnInit {
 
   selectedConvocatoria: Convocatoria | null = null;
   showModal: boolean = false;
+
+  selectedTab: string = 'informacion';
+
+  proyectosPorConvocatoria: { [codigo: string]: any[] } = {
+    '1': [
+      { id: 101, nombre: 'Proyecto A', investigador: 'Juan Pérez', estado: 'En evaluación' },
+      { id: 102, nombre: 'Proyecto B', investigador: 'Ana Gómez', estado: 'Aprobado' }
+    ],
+    '2': [
+      { id: 201, nombre: 'Proyecto C', investigador: 'Luis Martínez', estado: 'Rechazado' }
+    ],
+    '3': [
+      { id: 301, nombre: 'Proyecto D', investigador: 'Marta Rodríguez', estado: 'En evaluación' },
+      { id: 302, nombre: 'Proyecto E', investigador: 'Carlos López', estado: 'Aprobado' },
+      { id: 303, nombre: 'Proyecto F', investigador: 'Laura Sánchez', estado: 'En evaluación' }
+    ]
+  };
 
   constructor(private router: Router) {}
 
@@ -158,11 +176,21 @@ export class ConvocatoriasComponent implements OnInit {
 
   viewDetails(codigo: string) {
     this.selectedConvocatoria = this.convocatorias.find(c => c.codigo === codigo) || null;
+    this.selectedTab = 'informacion';
     this.showModal = true;
   }
 
   closeModal() {
     this.showModal = false;
     this.selectedConvocatoria = null;
+  }
+
+  selectTab(tab: string) {
+    this.selectedTab = tab;
+  }
+
+  get totalPuntajeMaximo(): number {
+    if (!this.selectedConvocatoria?.criteriosEvaluacion) return 0;
+    return this.selectedConvocatoria.criteriosEvaluacion.reduce((sum, c) => sum + c.puntajeMaximo, 0);
   }
 }

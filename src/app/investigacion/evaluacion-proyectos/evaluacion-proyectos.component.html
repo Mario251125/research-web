@@ -1,109 +1,195 @@
-<h2>Evaluación de Proyectos</h2>
+<h1>Evaluación de propuestas de investigación</h1>
+<h3>Proyectos de investigación:</h3>
 
-<form (ngSubmit)="guardarEvaluacion(evaluacionActual)" class="evaluacion-form">
+<!-- Projects Table -->
+<table class="projects-table">
+  <thead>
+    <tr>
+      <th>Código proyecto</th>
+      <th>Nombre proyecto</th>
+      <th>Estado proyecto</th>
+      <th>Estado asignación</th>
+    </tr>
+    <tr>
+      <th><input type="text" placeholder="Filtrar Código" class="filter-input" /></th>
+      <th><input type="text" placeholder="Filtrar Nombre" class="filter-input" /></th>
+      <th>
+        <select class="filter-select">
+          <option value="">Todos</option>
+          <option value="Activo">Activo</option>
+          <option value="Inactivo">Inactivo</option>
+        </select>
+      </th>
+      <th>
+        <select class="filter-select">
+          <option value="">Todos</option>
+          <option value="Asignado">Asignado</option>
+          <option value="Sin asignar">Sin asignar</option>
+          <option value="Evaluad">Evaluad</option>
+        </select>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let proyecto of proyectos">
+      <td>{{ proyecto.codigo }}</td>
+      <td>{{ proyecto.nombre }}</td>
+      <td>{{ proyecto.estadoProyecto }}</td>
+      <td>{{ proyecto.estadoAsignacion }}</td>
+    </tr>
+  </tbody>
+</table>
 
-  <!-- Asignación de Evaluadores -->
-  <fieldset class="form-section">
-    <legend>Asignación de Evaluadores</legend>
+<!-- Tabs -->
+<div class="tabs-container">
+  <ul class="tabs-header">
+    <li [class.active]="activeTab === 'asignacion'" (click)="setActiveTab('asignacion')">Asignación de evaluadores</li>
+    <li [class.active]="activeTab === 'evaluar'" (click)="setActiveTab('evaluar')">Evaluar proyectos</li>
+    <li [class.active]="activeTab === 'consolidado'" (click)="setActiveTab('consolidado')">Consolidado de evaluación</li>
+  </ul>
 
-    <div class="form-group">
-      <label for="propuestaId">ID de Propuesta:</label>
-      <input type="number" id="propuestaId" [(ngModel)]="propuestaId" name="propuestaId" required class="form-control" />
+  <div class="tab-content asignacion-tab" *ngIf="activeTab === 'asignacion'">
+    <h3>Evaluadores Sugeridos</h3>
+    <table class="evaluadores-table">
+      <thead>
+        <tr>
+          <th>Código evaluador</th>
+          <th>Nombre</th>
+          <th>Seleccionar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let evaluador of evaluadoresDisponibles">
+          <td>{{ evaluador.id | number:'3.0' }}</td>
+          <td>{{ evaluador.nombre }}</td>
+          <td>
+            <input type="checkbox" [checked]="evaluadoresSeleccionados.includes(evaluador)" (change)="onToggleEvaluador(evaluador, $event)" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 class="agregar-title">Agregar evaluadores <button (click)="agregarEvaluador()" class="btn btn-icon btn-plus"><i class="fa fa-plus"></i></button></h4>
+    <div class="agregar-evaluadores-form">
+      <input type="text" placeholder="Nro identificación" [(ngModel)]="nuevoEvaluadorId" class="input-id" />
+      <input type="text" placeholder="Nombres" [(ngModel)]="nuevoEvaluadorNombre" class="input-nombre" [disabled]="!nuevoEvaluadorId" />
+      <button *ngIf="nuevoEvaluadorId || nuevoEvaluadorNombre" (click)="cancelarAgregarEvaluador()" class="btn btn-danger btn-clear">x</button>
     </div>
 
-    <div class="form-group">
-      <label for="minEvaluadores">Número mínimo de evaluadores (mínimo 2):</label>
-      <input type="number" id="minEvaluadores" [(ngModel)]="minEvaluadores" name="minEvaluadores" min="1" class="form-control" />
-    </div>
+    <button (click)="guardarAsignacion()" class="btn btn-guardar">
+      <span class="icon-save"></span> Guardar asignación
+    </button>
+  </div>
 
-    <div class="form-group">
-      <label for="evaluadoresSeleccionados">Seleccionar Evaluadores:</label>
-      <select id="evaluadoresSeleccionados" [(ngModel)]="evaluacionActual.evaluadorId" name="evaluadoresSeleccionados" class="form-control">
-        <option *ngFor="let evaluador of evaluadoresDisponibles" [value]="evaluador.id">
-          {{ evaluador.nombre }} - {{ evaluador.areaConocimiento }}
-        </option>
-      </select>
-      <p *ngIf="evaluadoresSeleccionados.length < minEvaluadores" class="error-text">
-        Se requiere al menos {{ minEvaluadores }} evaluadores.
-      </p>
-    </div>
-
-    <p *ngIf="evaluadoresSeleccionados.length < minEvaluadores" class="error-text">
-      Se requiere al menos {{ minEvaluadores }} evaluadores.
-    </p>
-  </fieldset>
-
-  <!-- Evaluación y Carga de Conceptos -->
-  <fieldset class="form-section">
-    <legend>Evaluación y Carga de Conceptos</legend>
-
-    <div class="form-group">
-      <label for="evaluadorId">Evaluador:</label>
-      <select id="evaluadorId" [(ngModel)]="evaluacionActual.evaluadorId" name="evaluadorId" required class="form-control">
-        <option *ngFor="let evaluador of evaluadoresSeleccionados" [value]="evaluador.id">{{ evaluador.nombre }}</option>
-      </select>
-    </div>
-
-    <div class="criterios-group">
-      <div *ngFor="let criterio of criteriosEvaluacion" class="form-group criterio-item">
-        <label>{{ criterio.nombre }} (Max: {{ criterio.maxPuntaje }} pts):</label>
-        <input type="number" [(ngModel)]="criterio.puntaje" name="criterio{{criterio.id}}" min="0" [max]="criterio.maxPuntaje" required class="form-control" />
+  <div class="tab-content" *ngIf="activeTab === 'evaluar'">
+    <form (ngSubmit)="guardarEvaluacion(evaluacionActual)" class="evaluacion-form">
+      <p>Señor Evaluador:<br/>
+      Agradecemos su valioso aporte a la Dirección de Investigación de la Fundación Universitaria San Martín. Le solicitamos calificar el proyecto de investigación con base en la presente guía compuesta por cinco ítems, los cuales tienen unos puntajes máximos que sumados dan un total de 100 puntos.</p>
+      
+      <div class="form-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="conflictoInteres" name="conflictoInteres" />
+          Le solicitamos declarar, si existe conflicto de intereses en la evaluación
+        </label>
       </div>
-    </div>
 
-    <div class="form-group">
-      <label for="estado">Estado de Evaluación:</label>
-      <select id="estado" [(ngModel)]="evaluacionActual.estado" name="estado" required class="form-control">
-        <option value="pendiente">Pendiente</option>
-        <option value="en evaluación">En Evaluación</option>
-        <option value="evaluada">Evaluada</option>
-      </select>
-    </div>
+      <table class="evaluacion-criterios-table">
+        <thead>
+          <tr>
+            <th>TÍTULO</th>
+            <th>PUNTAJE</th>
+            <th>OBSERVACIONES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="titulo-criterio">Título: Proyecto de inv 1</td>
+            <td><input type="number" [(ngModel)]="puntajeTitulo" name="puntajeTitulo" min="0" max="5" class="input-puntaje" /> /5</td>
+            <td><textarea [(ngModel)]="obsTitulo" name="obsTitulo" class="input-observaciones"></textarea></td>
+          </tr>
+          <tr>
+            <td class="titulo-criterio">Planteamiento del problema</td>
+            <td><input type="number" [(ngModel)]="puntajePlanteamiento" name="puntajePlanteamiento" min="0" max="10" class="input-puntaje" /> /10</td>
+            <td><textarea [(ngModel)]="obsPlanteamiento" name="obsPlanteamiento" class="input-observaciones"></textarea></td>
+          </tr>
+          <tr>
+            <td class="descripcion-criterio" colspan="3">XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</td>
+          </tr>
+          <tr>
+            <td class="titulo-criterio">Marco teórico y referencial</td>
+            <td><input type="number" [(ngModel)]="puntajeMarco" name="puntajeMarco" min="0" max="5" class="input-puntaje" /> /5</td>
+            <td><textarea [(ngModel)]="obsMarco" name="obsMarco" class="input-observaciones"></textarea></td>
+          </tr>
+          <tr>
+            <td class="descripcion-criterio" colspan="3">XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</td>
+          </tr>
+          <tr>
+            <td class="titulo-criterio">Objetivos</td>
+            <td><input type="number" [(ngModel)]="puntajeObjetivos" name="puntajeObjetivos" min="0" max="5" class="input-puntaje" /> /5</td>
+            <td><textarea [(ngModel)]="obsObjetivos" name="obsObjetivos" class="input-observaciones"></textarea></td>
+          </tr>
+          <tr>
+            <td class="puntaje-global-label" colspan="2"><strong>Puntaje Global</strong></td>
+            <td><input type="number" [(ngModel)]="puntajeGlobal" name="puntajeGlobal" min="0" max="100" class="input-puntaje-global" readonly /> /100</td>
+          </tr>
+        </tbody>
+      </table>
 
-    <div class="form-group">
-      <label for="razonesVeredicto">Observaciones:</label>
-      <textarea id="razonesVeredicto" [(ngModel)]="evaluacionActual.razonesVeredicto" name="razonesVeredicto" class="form-control"></textarea>
-    </div>
-  </fieldset>
+      <div class="form-group">
+        <label for="sugerenciaEvaluador">Sugerencia del evaluador</label>
+        <select id="sugerenciaEvaluador" [(ngModel)]="evaluacionActual.veredicto" name="sugerenciaEvaluador" class="form-control">
+          <option value="Aceptar el proyecto sin modificaciones">Aceptar el proyecto sin modificaciones</option>
+          <option value="Aceptar el proyecto con modificaciones">Aceptar el proyecto con modificaciones</option>
+          <option value="Rechazar proyecto">Rechazar proyecto</option>
+        </select>
+      </div>
 
-  <!-- Consolidación de Resultados -->
-  <fieldset class="form-section">
-    <legend>Consolidación de Resultados</legend>
+      <div class="form-group">
+        <label for="razonesRechazo">Razones para el rechazo o la solicitud de modificaciones</label>
+        <textarea id="razonesRechazo" [(ngModel)]="razonesRechazo" name="razonesRechazo" class="form-control"></textarea>
+      </div>
 
-    <button type="button" (click)="consolidarResultados(propuestaId!)" class="btn btn-primary">Consolidar Resultados</button>
+      <button type="submit" class="btn btn-guardar">
+        <span class="icon-save"></span> Guardar evaluación
+      </button>
+    </form>
+  </div>
 
-    <div *ngIf="conceptoConsolidado" class="consolidado-result">
-      <p><strong>Puntaje Total:</strong> {{ conceptoConsolidado?.puntajeTotal }}</p>
-      <p><strong>Clasificación:</strong> {{ conceptoConsolidado?.clasificacionFinal }}</p>
-      <p><strong>Sugerencia Final:</strong> {{ conceptoConsolidado?.sugerenciaFinal }}</p>
-      <p><strong>Razones:</strong> {{ conceptoConsolidado?.razonesSugerencia }}</p>
-    </div>
+  <div class="tab-content" *ngIf="activeTab === 'consolidado'">
+    <table class="evaluadores-table" *ngIf="evaluaciones && evaluaciones.length > 0" style="background-color: #d1d9de; border-radius: 6px; padding: 10px;">
+      <thead>
+        <tr style="background-color: #0a2e4c; color: #fbbf24;">
+          <th>Código evaluador</th>
+          <th>Nombre</th>
+          <th>Fecha de evaluación</th>
+          <th>Puntaje</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let evaluacion of evaluaciones" style="background-color: #e6e9eb;">
+          <td>{{ evaluacion.evaluadorId }}</td>
+          <td>{{ getEvaluadorNombre(evaluacion.evaluadorId) }}</td>
+          <td>{{ evaluacion.fechaEvaluacion | date:'dd/MM/yyyy' }}</td>
+          <td>{{ evaluacion.puntajeTotal || 0 }}</td>
+          <td style="text-align: center;"><input type="checkbox" [(ngModel)]="evaluacion.seleccionado" /></td>
+      <td><button class="btn btn-secondary" (click)="openModal(evaluacion)">ver</button></td>
+        </tr>
+      </tbody>
+    </table>
 
-    <div class="form-group">
-      <label for="sugerenciaFinal">Sugerencia Final del Evaluador:</label>
-      <select id="sugerenciaFinal" [(ngModel)]="evaluacionActual.veredicto" name="sugerenciaFinal" required class="form-control">
-        <option value="Aceptar el proyecto sin modificaciones">Aceptar el proyecto sin modificaciones</option>
-        <option value="Aceptar el proyecto con modificaciones">Aceptar el proyecto con modificaciones</option>
-        <option value="Rechazar proyecto">Rechazar proyecto</option>
-      </select>
-    </div>
+    <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+      <label for="valorTotal" style="font-weight: 600;">Valor total</label>
+      <input id="valorTotal" type="number" [value]="totalPuntaje" class="form-control" readonly style="width: 80px; text-align: center;" />
+      <button class="btn-confirmar" (click)="confirmarValorTotal()">Confirmar valor total</button>
+  </div>
+</div>
 
-    <div class="form-group">
-      <label for="razonesVeredictoFinal">Razones de la Sugerencia:</label>
-      <textarea id="razonesVeredictoFinal" [(ngModel)]="evaluacionActual.razonesVeredicto" name="razonesVeredictoFinal" class="form-control"></textarea>
-    </div>
-  </fieldset>
-
-  <!-- Notificación y Trazabilidad -->
-  <fieldset class="form-section">
-    <legend>Notificación y Trazabilidad</legend>
-
-    <button type="button" (click)="notificarEvaluacion(propuestaId!)" class="btn btn-secondary">Enviar Notificación</button>
-
-    <div class="historial-acciones">
-      <p>Historial y registro de acciones estarán aquí.</p>
-    </div>
-  </fieldset>
-
-  <button type="submit" class="btn btn-success">Guardar Evaluación</button>
-</form>
+<app-modal-evaluacion
+  *ngIf="showModal"
+  [evaluacion]="selectedEvaluacion"
+  [criteriosEvaluacion]="criteriosEvaluacion"
+  (closeModal)="closeModal()"
+></app-modal-evaluacion>
+</div>
