@@ -1,0 +1,212 @@
+<div class="notifications-container">
+  <!-- Header -->
+  <div class="header">
+    <h1 class="title">
+      <i class="icon-bell"></i>
+      Centro de Notificaciones
+    </h1>
+    <p class="subtitle">Gestión avanzada de notificaciones individuales y grupales</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon email">
+        <i class="icon-email"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats?.byType?.email || 0 }}</h3>
+        <p>Correos Enviados</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon platform">
+        <i class="icon-platform"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats?.byType?.platform || 0 }}</h3>
+        <p>Notificaciones Plataforma</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon delivered">
+        <i class="icon-delivered"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats?.totalDelivered || 0 }}</h3>
+        <p>Entregadas</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon read">
+        <i class="icon-read"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats?.totalRead || 0 }}</h3>
+        <p>Leídas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Tabs Navigation -->
+    <div class="tabs-nav">
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'new'"
+        (click)="setActiveTab('new')">
+        <i class="icon-plus"></i>
+        Nueva Notificación
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'history'"
+        (click)="setActiveTab('history')">
+        <i class="icon-history"></i>
+        Historial
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'templates'"
+        (click)="setActiveTab('templates')">
+        <i class="icon-template"></i>
+        Plantillas
+      </button>
+    </div>
+
+    <!-- New Notification Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'new'">
+      <div class="notification-form">
+        <!-- Type Selection -->
+        <div class="form-section">
+          <h3>Tipo de Notificación</h3>
+          <div class="type-selector">
+            <label class="type-option">
+              <input type="radio" name="targetType" [(ngModel)]="notificationData.targetType" value="individual">
+              <span class="type-card">
+                <i class="icon-user"></i>
+                <strong>Individual</strong>
+                <small>Enviar a una persona específica</small>
+              </span>
+            </label>
+            <label class="type-option">
+              <input type="radio" name="targetType" [(ngModel)]="notificationData.targetType" value="group">
+              <span class="type-card">
+                <i class="icon-group"></i>
+                <strong>Grupal</strong>
+                <small>Enviar a un grupo de personas</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Channel Selection -->
+        <div class="form-section">
+          <h3>Canal de Envío</h3>
+          <div class="channel-selector">
+            <label class="channel-option">
+              <input type="radio" name="type" [(ngModel)]="notificationData.type" value="email">
+              <span class="channel-card">
+                <i class="icon-email"></i>
+                <strong>Correo Electrónico</strong>
+              </span>
+            </label>
+            <label class="channel-option">
+              <input type="radio" name="type" [(ngModel)]="notificationData.type" value="platform">
+              <span class="channel-card">
+                <i class="icon-platform"></i>
+                <strong>Plataforma</strong>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Recipients -->
+        <div class="form-section">
+          <h3>Destinatarios</h3>
+          <div *ngIf="notificationData.targetType === 'individual'">
+            <input type="text" [(ngModel)]="searchQuery" (input)="searchUsers()" placeholder="Buscar usuarios...">
+            <div class="user-list">
+              <label *ngFor="let user of filteredUsers" class="user-option">
+                <input type="checkbox" [checked]="isUserSelected(user)" (change)="toggleUserSelection(user)">
+                <span>{{ user.name }} ({{ user.email }})</span>
+              </label>
+            </div>
+          </div>
+          <div *ngIf="notificationData.targetType === 'group'">
+<select [(ngModel)]="notificationData.groupId" (change)="onGroupSelect($event)">
+  <option value="">Seleccionar grupo...</option>
+  <option *ngFor="let group of groups" [value]="group.id">{{ group.name }}</option>
+</select>
+          </div>
+        </div>
+
+        <!-- Template Selection -->
+        <div class="form-section">
+          <h3>Plantilla</h3>
+          <select [(ngModel)]="selectedTemplateId" (change)="applyTemplate()">
+            <option value="">Sin plantilla</option>
+            <option *ngFor="let template of templates" [value]="template.id">{{ template.name }}</option>
+          </select>
+        </div>
+
+        <!-- Content -->
+        <div class="form-section content-section">
+          <h3>Contenido</h3>
+          <input type="text" [(ngModel)]="notificationData.subject" placeholder="Asunto" *ngIf="notificationData.type === 'email'">
+          <textarea [(ngModel)]="notificationData.message" placeholder="Mensaje"></textarea>
+        </div>
+
+        <!-- Priority -->
+        <div class="form-section">
+          <h3>Prioridad</h3>
+          <select [(ngModel)]="notificationData.priority">
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+
+        <button (click)="sendNotification()" [disabled]="!canSendNotification()">
+          Enviar Notificación
+        </button>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'history'">
+      <div class="history-filters">
+        <select [(ngModel)]="historyFilters.type" (change)="applyHistoryFilters()">
+          <option value="">Todos los tipos</option>
+          <option value="email">Correo</option>
+          <option value="platform">Plataforma</option>
+        </select>
+        <select [(ngModel)]="historyFilters.category" (change)="applyHistoryFilters()">
+          <option value="">Todas las categorías</option>
+          <option value="report">Reporte</option>
+          <option value="alert">Alerta</option>
+          <option value="reminder">Recordatorio</option>
+        </select>
+      </div>
+      <div class="notification-list">
+        <div *ngFor="let notification of filteredNotifications" class="notification-item">
+          <h4>{{ getNotificationTitle(notification) }}</h4>
+          <p>{{ notification.message }}</p>
+          <small>{{ notification.createdAt | date:'short' }}</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Templates Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'templates'">
+      <div class="templates-list">
+        <div *ngFor="let template of templates" class="template-item">
+          <h4>{{ template.name }}</h4>
+          <p>{{ template.description }}</p>
+          <button (click)="selectedTemplateId = template.id; setActiveTab('new')">Usar plantilla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
