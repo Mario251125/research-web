@@ -2,8 +2,8 @@
   <div class="container">
     <div class="d-flex align-items-center justify-content-between">
       <!-- Logo y Título -->
-      <a href="/" class="d-flex align-items-center text-dark text-decoration-none">
-        <span class="fs-4 fw-bold" style="color:#0a2e4c;" >Software de Investigación</span>
+      <a class="d-flex align-items-center text-dark text-decoration-none">
+        <span class="fs-4 fw-bold" style="color:#0a2e4c;" >SIA</span>
       </a>
 
       <!-- Barra de búsqueda, Notificaciones, Profile y Logout -->
@@ -42,6 +42,18 @@
 
         <!-- Botón Profile -->
         <!-- Removed profile button as requested -->
+        <!-- Botón Cambiar Rol -->
+        <div class="dropdown me-3">
+          <button class="btn btn-user-role dropdown-toggle" type="button" id="roleChangeButton" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user"></i> Cambiar Rol
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="roleChangeButton">
+            <li><a class="dropdown-item" (click)="changeRole('administrador')">Administrador</a></li>
+            <li><a class="dropdown-item" (click)="changeRole('docente-investigador')">Docente Investigador</a></li>
+            <li><a class="dropdown-item" (click)="changeRole('usuario')">Usuario</a></li>
+          </ul>
+        </div>
+        
         <!-- Botón Logout -->
         <button class="btn btn-logout" (click)="logout()">Cerrar Sesión</button>
       </div>

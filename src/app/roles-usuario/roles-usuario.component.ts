@@ -1,7 +1,11 @@
 import * as XLSX from 'xlsx';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { PermissionService } from '../services/permission.service';
+import { RoleService } from '../services/role.service';
+import { Permission } from '../models/permission.model';
+import { Role } from '../models/role.model';
 
 @Component({
   selector: 'app-roles-usuario',
@@ -10,252 +14,123 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule, FormsModule]
 })
-export class RolesUsuarioComponent {
+export class RolesUsuarioComponent implements OnInit {
   activeTab: string = 'basic-info';
 
-  roles = [
-    { code: '00001', name: 'Administrador Técnico', description: 'Rol encargado de administrar generalidades', creationDate: '21-05-2025', status: 'Activo' },
-    { code: '00002', name: 'Investigador', description: 'Rol encargado de cargar proyectos', creationDate: '21-05-2025', status: 'Inactivo' },
-    { code: '00003', name: 'Vicerrector Académico', description: 'Rol encargado de consultar indicadores', creationDate: '21-05-2025', status: 'Activo' },
-    { code: '00004', name: 'Director investigación', description: 'Rol encargado de consultar y gestionar proyectos', creationDate: '21-05-2025', status: 'Activo' }
-  ];
-
-  sedes = [
-    { code: '001', name: 'Sede Bogotá' },
-    { code: '002', name: 'Sede Cali' },
-    { code: '003', name: 'Sede Medellín' }
-  ];
-
-  selectedRoleForAssignment: string = '';
-  selectedSedeForAssignment: string = '';
-
-  unassignedUsers = [
-    { cedula: '123456789', nombre: 'Usuario 1' },
-    { cedula: '987654321', nombre: 'Usuario 2' },
-    { cedula: '456789123', nombre: 'Usuario 3' }
-  ];
-
-  assignedUsers = [
-    { cedula: '321654987', nombre: 'Usuario 4' }
-  ];
-
-  selectedUnassignedUsers: Set<string> = new Set();
-  selectedAssignedUsers: Set<string> = new Set();
-
-  filterUnassignedCedula: string = '';
-  filterUnassignedNombre: string = '';
-  filterAssignedCedula: string = '';
-  filterAssignedNombre: string = '';
-
-  get filteredUnassignedUsers() {
-    return this.unassignedUsers.filter(user =>
-      user.cedula.toLowerCase().includes(this.filterUnassignedCedula.toLowerCase()) &&
-      user.nombre.toLowerCase().includes(this.filterUnassignedNombre.toLowerCase())
-    );
-  }
-
-  get filteredAssignedUsers() {
-    return this.assignedUsers.filter(user =>
-      user.cedula.toLowerCase().includes(this.filterAssignedCedula.toLowerCase()) &&
-      user.nombre.toLowerCase().includes(this.filterAssignedNombre.toLowerCase())
-    );
-  }
-
-
-  toggleAssignedUserSelection(cedula: string, event: any) {
-    if (event.target.checked) {
-      this.selectedAssignedUsers.add(cedula);
-    } else {
-      this.selectedAssignedUsers.delete(cedula);
+  roles: Role[] = [
+    {
+      id: 1,
+      code: '00001',
+      name: 'Administrador',
+      description: 'Rol con todos los permisos',
+      creationDate: '2023-01-01',
+      status: 1
+    },
+    {
+      id: 2,
+      code: '00002',
+      name: 'Usuario',
+      description: 'Rol con permisos limitados',
+      creationDate: '2023-02-01',
+      status: 1
     }
-  }
+  ];
+  selectedRole: Role | null = null;
 
-  eliminar() {
-    console.log('Eliminar clicked for role:', this.selectedRoleForAssignment, 'and sede:', this.selectedSedeForAssignment);
-    // Implement eliminar logic here
-  }
-
-  desactivarRol() {
-    console.log('Desactivar rol clicked for role:', this.selectedRoleForAssignment, 'and sede:', this.selectedSedeForAssignment);
-    // Implement desactivar rol logic here
-  }
-
-  anadirRol() {
-    console.log('Añadir rol clicked');
-    // Implement añadir rol logic here
-  }
-
-  modules = [
-    { name: 'Inicio', children: [] },
-    { name: 'Seguridad', children: [
-      { name: 'Gestión de usuarios' },
-      { name: 'Gestión de roles' },
-      { name: 'Auditoría' }
-    ]},
-    { name: 'Investigación', children: [] },
-    { name: 'Extensión', children: [] },
-    { name: 'Indicadores', children: [] }
+  allPermissions: Permission[] = [
+    { id: 1, name: 'Permiso 1', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Información básica', endpoint: 'mostrar roles' },
+    { id: 2, name: 'Permiso 2', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Información básica', endpoint: 'editar roles' },
+    { id: 3, name: 'Permiso 3', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Información básica', endpoint: 'crear roles' },
+    { id: 4, name: 'Permiso 4', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Asignación de Usuarios', endpoint: 'Asignar usuarios al rol' },
+    { id: 5, name: 'Permiso 5', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Asignación de permisos', endpoint: 'asignar permisos' }
+  ];
+  assignedPermissions: Permission[] = [
+    { id: 1, name: 'Permiso 1', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Información básica', endpoint: 'mostrar roles' },
+    { id: 2, name: 'Permiso 2', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Información básica', endpoint: 'editar roles' }
+  ];
+  unassignedPermissions: Permission[] = [
+    { id: 3, name: 'Permiso 3', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Información básica', endpoint: 'crear roles' },
+    { id: 4, name: 'Permiso 4', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Asignación de Usuarios', endpoint: 'Asignar usuarios al rol' },
+    { id: 5, name: 'Permiso 5', module: 'Seguridad', submodule: 'Gestión de roles', component: 'Asignación de permisos', endpoint: 'asignar permisos' }
   ];
 
-  selectedModule: any = null;
+  selectedUnassignedPermissions: Set<number> = new Set();
+  selectedAssignedPermissions: Set<number> = new Set();
 
-  permissions = {
-    view: false,
-    edit: false,
-    modify: false,
-    delete: false
-  };
+  filterStatus: string = '';
+  filterCreationDate: string = '';
+  filteredRoles: Role[] = [];
 
-  assignedModules: {
-    name: string;
-    permissions: {
-      view: boolean;
-      edit: boolean;
-      modify: boolean;
-      delete: boolean;
-    };
-    submodules: {
-      name: string;
-      permissions: {
-        view: boolean;
-        edit: boolean;
-        modify: boolean;
-        delete: boolean;
-      };
-    }[];
-  }[] = [];
+  filterUnassignedModule: string = '';
+  filterUnassignedSubmodule: string = '';
+  filterUnassignedComponent: string = '';
+  filterUnassignedEndpoint: string = '';
+
+  filterAssignedModule: string = '';
+  filterAssignedSubmodule: string = '';
+  filterAssignedComponent: string = '';
+  filterAssignedEndpoint: string = '';
 
   showCreateRoleForm: boolean = false;
+
+  // User assignment properties
+  assignedUsers: any[] = [];
+  unassignedUsers: any[] = [];
+  selectedAssignedUsers: Set<string> = new Set();
+  selectedUnassignedUsers: Set<string> = new Set();
+  filterAssignedCedula: string = '';
+  filterAssignedNombre: string = '';
+  filterUnassignedCedula: string = '';
+  filterUnassignedNombre: string = '';
+
+  get filteredUnassignedPermissions(): Permission[] {
+    return this.unassignedPermissions.filter(p =>
+      (p.module || '').toLowerCase().includes(this.filterUnassignedModule.toLowerCase()) &&
+      (p.submodule || '').toLowerCase().includes(this.filterUnassignedSubmodule.toLowerCase()) &&
+      (p.component || '').toLowerCase().includes(this.filterUnassignedComponent.toLowerCase()) &&
+      (p.endpoint || '').toLowerCase().includes(this.filterUnassignedEndpoint.toLowerCase())
+    );
+  }
+
+  get filteredAssignedPermissions(): Permission[] {
+    return this.assignedPermissions.filter(p =>
+      (p.module || '').toLowerCase().includes(this.filterAssignedModule.toLowerCase()) &&
+      (p.submodule || '').toLowerCase().includes(this.filterAssignedSubmodule.toLowerCase()) &&
+      (p.component || '').toLowerCase().includes(this.filterAssignedComponent.toLowerCase()) &&
+      (p.endpoint || '').toLowerCase().includes(this.filterAssignedEndpoint.toLowerCase())
+    );
+  }
+
+  openCreateRoleForm(): void {
+    this.showCreateRoleForm = true;
+  }
 
   newRole = {
     code: '',
     creationDate: '',
     name: '',
     description: '',
-    status: 'Activo'
+    status: 1
   };
 
-  selectedRole: any = null;
+  constructor(
+    private permissionService: PermissionService,
+    private roleService: RoleService
+  ) {}
 
-  filterStatus: string = '';
-
-  filteredRoles = this.roles;
-
-  setActiveTab(tab: string) {
-    this.activeTab = tab;
-  }
-
-  selectModule(module: any) {
-    this.selectedModule = module;
-    // Reset permissions when module changes
-    this.permissions = {
-      view: false,
-      edit: false,
-      modify: false,
-      delete: false
-    };
-  }
-
-  togglePermission(permission: keyof typeof this.permissions) {
-    this.permissions[permission] = !this.permissions[permission];
-  }
-
-  addModuleWithPermissions() {
-    if (!this.selectedModule) return;
-
-    // Initialize submodules with default permissions
-    const submodulesWithPermissions = (this.selectedModule.children || []).map((sub: any) => ({
-      name: sub.name,
-      permissions: {
-        view: false,
-        edit: false,
-        modify: false,
-        delete: false
-      }
-    }));
-
-    // Check if module already assigned
-    const exists = this.assignedModules.find(m => m.name === this.selectedModule.name);
-    if (exists) {
-      // Update permissions and submodules
-      exists.permissions = { ...this.permissions };
-      exists.submodules = submodulesWithPermissions;
-    } else {
-      this.assignedModules.push({
-        name: this.selectedModule.name,
-        permissions: { ...this.permissions },
-        submodules: submodulesWithPermissions
-      });
-    }
-
-    // Reset selection and permissions
-    this.selectedModule = null;
-    this.permissions = {
-      view: false,
-      edit: false,
-      modify: false,
-      delete: false
-    };
-  }
-
-  toggleSubmodulePermission(moduleName: string, submoduleName: string, permission: keyof typeof this.permissions) {
-    const module = this.assignedModules.find(m => m.name === moduleName);
-    if (!module) return;
-    const submodule = module.submodules.find((s: any) => s.name === submoduleName);
-    if (!submodule) return;
-    submodule.permissions[permission] = !submodule.permissions[permission];
-  }
-
-  removeAssignedModule(moduleName: string) {
-    this.assignedModules = this.assignedModules.filter(m => m.name !== moduleName);
-  }
-
-  filterRoles(): void {
-    if (!this.filterStatus) {
-      this.filteredRoles = this.roles;
-    } else {
-      this.filteredRoles = this.roles.filter(role => role.status === this.filterStatus);
-    }
-  }
-
-  openCreateRoleForm(): void {
-    this.showCreateRoleForm = true;
-    this.newRole.code = this.generateNextCode();
-    this.newRole.creationDate = this.getCurrentDate();
-    this.newRole.name = '';
-    this.newRole.description = '';
-    this.newRole.status = 'Activo';
-  }
-
-  generateNextCode(): string {
-    if (this.roles.length === 0) {
-      return '00001';
-    }
-    const maxCode = this.roles.reduce((max, role) => {
-      const codeNum = parseInt(role.code, 10);
-      return codeNum > max ? codeNum : max;
-    }, 0);
-    const nextCodeNum = maxCode + 1;
-    return nextCodeNum.toString().padStart(5, '0');
-  }
-
-  getCurrentDate(): string {
-    const today = new Date();
-    const day = today.getDate().toString().padStart(2, '0');
-    const month = (today.getMonth() + 1).toString().padStart(2, '0');
-    const year = today.getFullYear();
-    return `${day}-${month}-${year}`;
+  ngOnInit(): void {
+    this.loadRoles();
+    this.loadAllPermissions();
   }
 
   saveRole(): void {
     if (this.showCreateRoleForm) {
       this.roles.push({ ...this.newRole });
       this.showCreateRoleForm = false;
-      this.selectRole(this.newRole);
+      this.selectRole(this.newRole as Role);
       this.setActiveTab('basic-info');
     } else if (this.selectedRole) {
-      // Update the selected role in the roles array
-      const index = this.roles.findIndex(role => role.code === this.selectedRole.code);
+      const index = this.roles.findIndex(role => role.code === this.selectedRole!.code);
       if (index !== -1) {
         this.roles[index] = { ...this.selectedRole };
       }
@@ -266,39 +141,127 @@ export class RolesUsuarioComponent {
     this.showCreateRoleForm = false;
   }
 
-  selectRole(role: any): void {
+  loadRoles(): void {
+    this.roleService.getAll().subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.roles = response.data;
+          this.filteredRoles = this.roles;
+        }
+      },
+      error: (error) => {
+        console.error('Error loading roles:', error);
+      }
+    });
+  }
+
+  loadAllPermissions(): void {
+    this.permissionService.getAll().subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.allPermissions = response.data;
+          this.updateUnassignedPermissions();
+        }
+      },
+      error: (error) => {
+        console.error('Error loading permissions:', error);
+      }
+    });
+  }
+
+  selectRole(role: Role): void {
     this.selectedRole = role;
-    this.setActiveTab('basic-info');
-  }
-
-  assignUser() {
-    this.selectedUnassignedUsers.forEach(cedula => {
-      const index = this.unassignedUsers.findIndex(u => u.cedula === cedula);
-      if (index !== -1) {
-        const user = this.unassignedUsers.splice(index, 1)[0];
-        this.assignedUsers.push(user);
-      }
-    });
-    this.selectedUnassignedUsers.clear();
-  }
-
-  unassignUser() {
-    this.selectedAssignedUsers.forEach(cedula => {
-      const index = this.assignedUsers.findIndex(u => u.cedula === cedula);
-      if (index !== -1) {
-        const user = this.assignedUsers.splice(index, 1)[0];
-        this.unassignedUsers.push(user);
-      }
-    });
-    this.selectedAssignedUsers.clear();
-  }
-
-  toggleUnassignedUserSelection(cedula: string, event: any) {
-    if (event.target.checked) {
-      this.selectedUnassignedUsers.add(cedula);
-    } else {
-      this.selectedUnassignedUsers.delete(cedula);
+    if (role.id) {
+      this.loadAssignedPermissions(role.id);
+      this.loadUsersForRole();
     }
+    this.setActiveTab('permission-assignment');
+  }
+
+  loadAssignedPermissions(roleId: number): void {
+    this.roleService.getById(roleId).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.assignedPermissions = response.data.permissions || [];
+          this.updateUnassignedPermissions();
+        }
+      },
+      error: (error) => {
+        console.error('Error loading assigned permissions:', error);
+      }
+    });
+  }
+
+  updateUnassignedPermissions(): void {
+    if (!this.selectedRole) {
+      this.unassignedPermissions = [];
+      return;
+    }
+    const assignedIds = new Set(this.assignedPermissions.map(p => p.id).filter(id => id !== undefined));
+    this.unassignedPermissions = this.allPermissions.filter(p => p.id !== undefined && !assignedIds.has(p.id));
+  }
+
+  toggleUnassignedPermissionSelection(permissionId: number | undefined, event: any): void {
+    if (!permissionId) return;
+    if (event.target.checked) {
+      this.selectedUnassignedPermissions.add(permissionId);
+    } else {
+      this.selectedUnassignedPermissions.delete(permissionId);
+    }
+  }
+
+  toggleAssignedPermissionSelection(permissionId: number | undefined, event: any): void {
+    if (!permissionId) return;
+    if (event.target.checked) {
+      this.selectedAssignedPermissions.add(permissionId);
+    } else {
+      this.selectedAssignedPermissions.delete(permissionId);
+    }
+  }
+
+  assignPermissions(): void {
+    if (!this.selectedRole) return;
+    const permissionIds = Array.from(this.selectedUnassignedPermissions);
+    // TODO: Call backend API to assign permissions to role
+    // For now, simulate assignment locally
+    const permissionsToAssign = this.unassignedPermissions.filter(p => p.id !== undefined && permissionIds.includes(p.id));
+    this.assignedPermissions = this.assignedPermissions.concat(permissionsToAssign);
+    this.unassignedPermissions = this.unassignedPermissions.filter(p => p.id === undefined || !permissionIds.includes(p.id));
+    this.selectedUnassignedPermissions.clear();
+  }
+
+  unassignPermissions(): void {
+    if (!this.selectedRole) return;
+    const permissionIds = Array.from(this.selectedAssignedPermissions);
+    // TODO: Call backend API to unassign permissions from role
+    // For now, simulate unassignment locally
+    const permissionsToUnassign = this.assignedPermissions.filter(p => p.id !== undefined && permissionIds.includes(p.id));
+    this.unassignedPermissions = this.unassignedPermissions.concat(permissionsToUnassign);
+    this.assignedPermissions = this.assignedPermissions.filter(p => p.id === undefined || !permissionIds.includes(p.id));
+    this.selectedAssignedPermissions.clear();
+  }
+
+  setActiveTab(tab: string) {
+    this.activeTab = tab;
+  }
+
+  filterRoles(): void {
+    this.filteredRoles = this.roles.filter(role => {
+      // Filter by status
+      let statusMatch = true;
+      if (this.filterStatus) {
+        const statusString = role.status === 1 ? 'Activo' : 'Inactivo';
+        statusMatch = statusString === this.filterStatus;
+      }
+
+      // Filter by creation date
+      let dateMatch = true;
+      if (this.filterCreationDate) {
+        dateMatch = role.creationDate === this.filterCreationDate;
+      }
+
+      return statusMatch && dateMatch;
+    });
   }
 
   exportToExcel(): void {
@@ -306,5 +269,77 @@ export class RolesUsuarioComponent {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Roles');
     XLSX.writeFile(workbook, 'roles.xlsx');
+  }
+
+  // User assignment getters
+  get filteredUnassignedUsers(): any[] {
+    return this.unassignedUsers.filter(user =>
+      (user.cedula || '').toLowerCase().includes(this.filterUnassignedCedula.toLowerCase()) &&
+      (user.nombre || '').toLowerCase().includes(this.filterUnassignedNombre.toLowerCase())
+    );
+  }
+
+  get filteredAssignedUsers(): any[] {
+    return this.assignedUsers.filter(user =>
+      (user.cedula || '').toLowerCase().includes(this.filterAssignedCedula.toLowerCase()) &&
+      (user.nombre || '').toLowerCase().includes(this.filterAssignedNombre.toLowerCase())
+    );
+  }
+
+  // User selection methods
+  toggleUnassignedUserSelection(cedula: string, event: any): void {
+    if (event.target.checked) {
+      this.selectedUnassignedUsers.add(cedula);
+    } else {
+      this.selectedUnassignedUsers.delete(cedula);
+    }
+  }
+
+  toggleAssignedUserSelection(cedula: string, event: any): void {
+    if (event.target.checked) {
+      this.selectedAssignedUsers.add(cedula);
+    } else {
+      this.selectedAssignedUsers.delete(cedula);
+    }
+  }
+
+  assignUser(): void {
+    if (!this.selectedRole) return;
+    const selectedCedulas = Array.from(this.selectedUnassignedUsers);
+    
+    // Move selected users from unassigned to assigned
+    const usersToAssign = this.unassignedUsers.filter(user => selectedCedulas.includes(user.cedula));
+    this.assignedUsers = this.assignedUsers.concat(usersToAssign);
+    this.unassignedUsers = this.unassignedUsers.filter(user => !selectedCedulas.includes(user.cedula));
+    
+    this.selectedUnassignedUsers.clear();
+  }
+
+  unassignUser(): void {
+    if (!this.selectedRole) return;
+    const selectedCedulas = Array.from(this.selectedAssignedUsers);
+    
+    // Move selected users from assigned to unassigned
+    const usersToUnassign = this.assignedUsers.filter(user => selectedCedulas.includes(user.cedula));
+    this.unassignedUsers = this.unassignedUsers.concat(usersToUnassign);
+    this.assignedUsers = this.assignedUsers.filter(user => !selectedCedulas.includes(user.cedula));
+    
+    this.selectedAssignedUsers.clear();
+  }
+
+  // Load users when role is selected
+  loadUsersForRole(): void {
+    // Simulate loading users - in real implementation, this would call an API
+    this.assignedUsers = [
+      { cedula: '123456789', nombre: 'Juan Pérez' },
+      { cedula: '987654321', nombre: 'María García' },
+      { cedula: '555666777', nombre: 'Pedro Sánchez' }
+    ];
+    
+    this.unassignedUsers = [
+      { cedula: '111222333', nombre: 'Carlos López' },
+      { cedula: '444555666', nombre: 'Ana Martínez' },
+      { cedula: '777888999', nombre: 'Luis Rodríguez' }
+    ];
   }
 }

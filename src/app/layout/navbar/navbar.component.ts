@@ -3,6 +3,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { ModuleSelectionService } from '../../services/module-selection.service';
+import { AuthService } from '../../auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -22,7 +23,8 @@ export class NavbarComponent {
 
   constructor(
     private router: Router,
-    private moduleSelectionService: ModuleSelectionService
+    private moduleSelectionService: ModuleSelectionService,
+    private authService: AuthService
   ) {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
@@ -57,7 +59,26 @@ export class NavbarComponent {
     this.router.navigate([actualRoute]);
   }
 
+  openRoleChangeModal() {
+    // This method will be implemented to open a modal for role changing
+    // For now, we'll navigate to the roles management page
+    this.router.navigate(['/roles-usuario']);
+  }
+
   logout() {
     this.router.navigate(['/login']);
+  }
+
+  changeRole(role: string): void {
+    // Handle role change functionality
+    console.log('Changing role to:', role);
+    
+    // Here you would typically:
+    // 1. Update user role in AuthService
+    // 2. Update UI permissions
+    // 3. Redirect to appropriate dashboard
+    
+    // For now, we'll just navigate to the roles page
+    this.router.navigate(['/roles-usuario']);
   }
 }

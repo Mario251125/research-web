@@ -48,6 +48,7 @@ interface ResultadoEsperado {
 interface EvaluadorSugerido {
   nroIdentificacion: string;
   nombresApellidos: string;
+  telefono?: string;
   correoElectronico?: string;
   institucion: string;
   referencias?: string;
@@ -69,6 +70,14 @@ export class RegistroProyectoComponent implements OnInit {
   convocatoria: string = '';
   convocatoriaText: string = '';
   documentosAdicionales: File | null = null;
+  archivoComiteEtica: File | null = null;
+
+  onComiteEticaFileSelected(event: any) {
+    const file = event.target.files && event.target.files[0];
+    if (file) {
+      this.archivoComiteEtica = file;
+    }
+  }
 
   impactoTipos: string[] = [
     'Impactos sobre la productividad y competitividad',
@@ -100,6 +109,7 @@ export class RegistroProyectoComponent implements OnInit {
 
   codigo: string = '';
   fechaCreacion: string = new Date().toISOString().split('T')[0];
+  fechaCreacionEditable: string = new Date().toISOString().split('T')[0]; // New property for editable creation date
   fechaPresentacion: string = '';
   titulo: string = '';
   duracionPrevista: number | null = null;
@@ -132,11 +142,27 @@ export class RegistroProyectoComponent implements OnInit {
   convocatorias: string[] = [];
 
   areasConocimiento: string[] = ['Ciencias Sociales', 'Ingeniería', 'Salud'];
-  facultades: string[] = ['Facultad 1', 'Facultad 2', 'Facultad 3'];
-  programas: string[] = ['Programa 1', 'Programa 2', 'Programa 3'];
-  sedes: string[] = ['Sede 1', 'Sede 2', 'Sede 3'];
+  facultades: string[] = [];
+  programas: string[] = [];
+  sedes: string[] = ['Sede Bogotá', 'Sede Medellín', 'Sede Cali', 'Sede Bucaramanga', 'Sede Barranquilla'];
   gruposInvestigacion: string[] = ['Grupo 1', 'Grupo 2', 'Grupo 3'];
   lineas: string[] = ['Línea Institucional', 'Línea Facultad', 'Ambas'];
+
+  // New data structure for faculty-program relationships
+  facultadesPorSede: { [key: string]: string[] } = {
+    'Sede Bogotá': ['Facultad de Ingeniería', 'Facultad de Ciencias Sociales', 'Facultad de Salud', 'Facultad de Educación'],
+    'Sede Medellín': ['Facultad de Ingeniería', 'Facultad de Ciencias Sociales', 'Facultad de Salud'],
+    'Sede Cali': ['Facultad de Ingeniería', 'Facultad de Ciencias Sociales'],
+    'Sede Bucaramanga': ['Facultad de Ingeniería', 'Facultad de Salud'],
+    'Sede Barranquilla': ['Facultad de Ciencias Sociales', 'Facultad de Educación']
+  };
+
+  programasPorFacultadData: { [key: string]: string[] } = {
+    'Facultad de Ingeniería': ['Ingeniería de Sistemas', 'Ingeniería Civil', 'Ingeniería Electrónica', 'Ingeniería Industrial'],
+    'Facultad de Ciencias Sociales': ['Psicología', 'Trabajo Social', 'Comunicación Social', 'Derecho'],
+    'Facultad de Salud': ['Medicina', 'Enfermería', 'Fisioterapia', 'Odontología'],
+    'Facultad de Educación': ['Licenciatura en Matemáticas', 'Licenciatura en Lenguas', 'Licenciatura en Ciencias Sociales']
+  };
 
   // New properties for multi-select and search features
   lineasInvestigacionGrupo: string[] = ['Línea 1', 'Línea 2', 'Línea 3'];
@@ -145,6 +171,10 @@ export class RegistroProyectoComponent implements OnInit {
 
   semilleros: string[] = ['Semillero 1', 'Semillero 2', 'Semillero 3'];
   programasPorFacultad: { [key: number]: string[] } = {};
+
+  // Dynamic arrays for dependent dropdowns
+  facultadesDisponibles: string[] = [];
+  programasDisponibles: string[] = [];
 
   objetivosEspecificosList: string[] = [];
 
@@ -297,6 +327,31 @@ export class RegistroProyectoComponent implements OnInit {
     } else {
       this.programasPorFacultad[index] = [];
     }
+  }
+
+  // Handle sede change for faculty dependency
+  onSedeChange() {
+    this.facultadesDisponibles = this.facultadesPorSede[this.sede] || [];
+    this.facultad = '';
+    this.programa = '';
+    this.programasDisponibles = [];
+  }
+
+  // Handle facultad change for program dependency
+  onFacultadChangePrincipal() {
+    this.programasDisponibles = this.programasPorFacultadData[this.facultad] || [];
+    this.programa = '';
+  }
+
+  // Handle facultad change for estudiantes
+  onFacultadChangeEstudiante(index: number) {
+    const facultad = this.estudiantesVinculados[index].facultad;
+    if (facultad) {
+      this.programasPorFacultad[index] = this.programasPorFacultadData[facultad] || [];
+    } else {
+      this.programasPorFacultad[index] = [];
+    }
+    this.estudiantesVinculados[index].programa = '';
   }
 
   onDocumentosAdicionalesSelected(event: any) {
@@ -467,7 +522,6 @@ export class RegistroProyectoComponent implements OnInit {
   marcoTeorico: string = '';
   metodologia: string = '';
   consideracionesEticas: string = '';
-  archivoComiteEtica: File | null = null;
   comiteEtica: boolean = false;
   tipoImpacto: string = '';
   descripcionImpacto: string = '';

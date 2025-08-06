@@ -25,7 +25,7 @@ export class CrearUsuarioComponent {
       lastname: '', // Adjust if lastname field is added
       email: formValues.email,
       phone: formValues.telefono,
-      roles: formValues.rol ? [{ name: formValues.rol }] : []
+      roles: formValues.rol ? [{ code: formValues.rol, name: formValues.rol }] : []
     };
 
     this.userService.create(newUser).subscribe({

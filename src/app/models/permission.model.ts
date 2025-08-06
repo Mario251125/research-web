@@ -4,4 +4,9 @@ export interface Permission {
   description?: string;
   status?: number;
   createdAt?: Date;
-} 
+
+  module?: string;
+  submodule?: string;
+  component?: string;
+  endpoint?: string;
+}
