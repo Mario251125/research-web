@@ -26,6 +26,15 @@
     </label>
   </div>
 
+  <div class="chart-section">
+    <app-pie-chart 
+      [data]="chartData" 
+      [labels]="chartLabels" 
+      [title]="chartTitle"
+      chartId="projectsStatusChart">
+    </app-pie-chart>
+  </div>
+
   <table class="research-groups-table">
     <thead>
       <tr>
