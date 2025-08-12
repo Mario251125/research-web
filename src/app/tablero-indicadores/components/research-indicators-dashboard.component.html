@@ -1,0 +1,68 @@
+<div class="research-dashboard-container">
+  <div class="dashboard-header">
+    <h2>Indicadores de Investigación</h2>
+    <div class="dashboard-controls">
+      <select [(ngModel)]="selectedFilter" (change)="applyFilters()">
+        <option value="all">Todos</option>
+        <option value="faculty">Por Facultad</option>
+        <option value="campus">Por Sede</option>
+        <option value="program">Por Programa</option>
+      </select>
+      
+      <div class="date-range">
+        <input type="date" [(ngModel)]="dateRange.start" placeholder="Fecha inicio">
+        <input type="date" [(ngModel)]="dateRange.end" placeholder="Fecha fin">
+        <button (click)="applyFilters()">Aplicar</button>
+      </div>
+      
+      <div class="export-buttons">
+        <button (click)="exportData('pdf')">Exportar PDF</button>
+        <button (click)="exportData('xlsx')">Exportar Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-summary" *ngIf="!loading">
+    <div class="summary-card">
+      <h3>Distinciones</h3>
+      <span class="count">{{ dashboardData.totalDistinctions }}</span>
+    </div>
+    <div class="summary-card">
+      <h3>Semilleros</h3>
+      <span class="count">{{ dashboardData.totalSeedbeds }}</span>
+    </div>
+    <div class="summary-card">
+      <h3>Grupos de Investigación</h3>
+      <span class="count">{{ dashboardData.totalResearchGroups }}</span>
+    </div>
+    <div class="summary-card">
+      <h3>Proyectos</h3>
+      <span class="count">{{ dashboardData.totalProjects }}</span>
+    </div>
+    <div class="summary-card">
+      <h3>Productos</h3>
+      <span class="count">{{ dashboardData.totalProducts }}</span>
+    </div>
+  </div>
+
+  <div class="dashboard-tabs">
+    <nav>
+      <a [routerLink]="['/tablero-indicadores/research-indicators/distinctions']" class="tab-link">Distinciones y Reconocimientos</a>
+      <a [routerLink]="['/tablero-indicadores/research-indicators/seedbeds']" class="tab-link">Semilleros de Investigación</a>
+      <a [routerLink]="['/tablero-indicadores/research-indicators/research-groups']" class="tab-link">Grupos de Investigación</a>
+      <a [routerLink]="['/tablero-indicadores/research-indicators/projects']" class="tab-link">Proyectos de Investigación</a>
+      <a [routerLink]="['/tablero-indicadores/research-indicators/products']" class="tab-link">Productos de Investigación</a>
+    </nav>
+  </div>
+
+  <div class="dashboard-content" *ngIf="!loading">
+    <router-outlet></router-outlet>
+  </div>
+  <div class="dashboard-content" *ngIf="loading">
+    <p>Cargando datos...</p>
+  </div>
+</div>
+
+<div class="loading" *ngIf="loading">
+  <p>Cargando datos...</p>
+</div>

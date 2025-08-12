@@ -1,0 +1,172 @@
+<div class="proyectos-dashboard">
+  <div class="dashboard-header">
+    <h2>Dashboard de Proyectos de Investigación</h2>
+    <div class="view-selector">
+      <button 
+        [class.active]="selectedView === 'institucional'"
+        (click)="selectedView = 'institucional'"
+        class="btn btn-outline-primary">
+        Institucional
+      </button>
+      <button 
+        [class.active]="selectedView === 'facultad'"
+        (click)="selectedView = 'facultad'"
+        class="btn btn-outline-primary">
+        Facultad
+      </button>
+      <button 
+        [class.active]="selectedView === 'sede'"
+        (click)="selectedView = 'sede'"
+        class="btn btn-outline-primary">
+        Sede
+      </button>
+      <button 
+        [class.active]="selectedView === 'programa'"
+        (click)="selectedView = 'programa'"
+        class="btn btn-outline-primary">
+        Programa
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="dashboard-content">
+    <!-- Vista Institucional -->
+    <div *ngIf="selectedView === 'institucional'" class="institutional-view">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Proyectos</h3>
+          <div class="stat-number">{{ projectStats.totalProjects }}</div>
+        </div>
+        <div class="stat-card">
+          <h3>En Trámite</h3>
+          <div class="stat-number">{{ projectStats.tramite }}</div>
+        </div>
+        <div class="stat-card">
+          <h3>En Ejecución</h3>
+          <div class="stat-number">{{ projectStats.ejecucion }}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Cerrados</h3>
+          <div class="stat-number">{{ projectStats.cerrados }}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Activos</h3>
+          <div class="stat-number">{{ projectStats.activos }}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Presupuesto Total</h3>
+          <div class="stat-number">{{ formatCurrency(projectStats.presupuestoTotal) }}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Avance Promedio</h3>
+          <div class="stat-number">{{ formatPercentage(projectStats.avancePromedio) }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista por Facultad -->
+    <div *ngIf="selectedView === 'facultad'" class="faculty-view">
+      <h3>Proyectos por Facultad</h3>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Facultad</th>
+              <th>Total</th>
+              <th>En Trámite</th>
+              <th>En Ejecución</th>
+              <th>Cerrados</th>
+              <th>Activos</th>
+              <th>Presupuesto</th>
+              <th>Avance Promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of projectsByFaculty">
+              <td>{{ item.facultad }}</td>
+              <td>{{ item.total }}</td>
+              <td>{{ item.tramite }}</td>
+              <td>{{ item.ejecucion }}</td>
+              <td>{{ item.cerrados }}</td>
+              <td>{{ item.activos }}</td>
+              <td>{{ formatCurrency(item.presupuesto) }}</td>
+              <td>{{ formatPercentage(item.avancePromedio) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vista por Sede -->
+    <div *ngIf="selectedView === 'sede'" class="campus-view">
+      <h3>Proyectos por Sede</h3>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Sede</th>
+              <th>Total</th>
+              <th>En Trámite</th>
+              <th>En Ejecución</th>
+              <th>Cerrados</th>
+              <th>Activos</th>
+              <th>Presupuesto</th>
+              <th>Avance Promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of projectsBySede">
+              <td>{{ item.sede }}</td>
+              <td>{{ item.total }}</td>
+              <td>{{ item.tramite }}</td>
+              <td>{{ item.ejecucion }}</td>
+              <td>{{ item.cerrados }}</td>
+              <td>{{ item.activos }}</td>
+              <td>{{ formatCurrency(item.presupuesto) }}</td>
+              <td>{{ formatPercentage(item.avancePromedio) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vista por Programa -->
+    <div *ngIf="selectedView === 'programa'" class="program-view">
+      <h3>Proyectos por Programa</h3>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Programa</th>
+              <th>Total</th>
+              <th>En Trámite</th>
+              <th>En Ejecución</th>
+              <th>Cerrados</th>
+              <th>Activos</th>
+              <th>Presupuesto</th>
+              <th>Avance Promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of projectsByProgram">
+              <td>{{ item.programa }}</td>
+              <td>{{ item.total }}</td>
+              <td>{{ item.tramite }}</td>
+              <td>{{ item.ejecucion }}</td>
+              <td>{{ item.cerrados }}</td>
+              <td>{{ item.activos }}</td>
+              <td>{{ formatCurrency(item.presupuesto) }}</td>
+              <td>{{ formatPercentage(item.avancePromedio) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

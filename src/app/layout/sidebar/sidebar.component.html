@@ -37,7 +37,7 @@
     </li>
 
   <!-- Tablero de Indicadores Module -->
-  <li *ngIf="(isAdmin || isInvestigador) && (!selectedModule || selectedModule === 'tablero-indicadores/investigacion')">
+  <li *ngIf="(isAdmin || isInvestigador) && (!selectedModule || selectedModule === 'tablero-indicadores/investigacion' || selectedModule === 'tablero-indicadores/research-indicators')">
   <a class="nav-link text-white" >
     <i class="fas fa-tachometer-alt me-2"></i> Tablero de Indicadores
   </a>
@@ -46,6 +46,11 @@
         <li>
           <a [routerLink]="'/tablero-indicadores/investigacion'" class="nav-link text-white">
             <i class="fas fa-file-alt me-2"></i> Investigación
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="'/tablero-indicadores/research-indicators'" class="nav-link text-white">
+            <i class="fas fa-chart-line me-2"></i> Indicadores de Investigación
           </a>
         </li>
       </ul>

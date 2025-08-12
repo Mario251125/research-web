@@ -1,0 +1,37 @@
+<div class="research-groups-panel">
+  <h2>Productos de Investigación</h2>
+  <p>Tipos de productos resultantes de los proyectos de investigación desagregados a nivel institucional, por facultad, sede y/o programa.</p>
+
+  <div class="chart-section">
+    <app-pie-chart 
+      [data]="chartData" 
+      [labels]="chartLabels" 
+      [title]="chartTitle"
+      chartId="productsChart">
+    </app-pie-chart>
+  </div>
+
+  <div class="filters">
+    <label>
+      Facultad:
+      <select [(ngModel)]="selectedFaculty" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let f of faculties" [value]="f">{{f}}</option>
+      </select>
+    </label>
+    <label>
+      Sede:
+      <select [(ngModel)]="selectedCampus" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let c of campuses" [value]="c">{{c}}</option>
+      </select>
+    </label>
+    <label>
+      Programa:
+      <select [(ngModel)]="selectedProgram" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let p of programs" [value]="p">{{p}}</option>
+      </select>
+    </label>
+  </div>
+</div>

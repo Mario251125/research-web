@@ -27,9 +27,13 @@ import { ProyectosComponent } from './investigacion/proyectos/proyectos.componen
 import { EvaluacionProyectosComponent } from './investigacion/evaluacion-proyectos/evaluacion-proyectos.component';
 import { ModuloExtensionComponent } from './extension/modulo-extension/modulo-extension.component';
 import { AsignacionPresupuestalComponent } from './investigacion/asignacion-presupuestal/asignacion-presupuestal.component';
+import { ProyectosDashboardComponent } from './investigacion/proyectos/proyectos-dashboard.component';
 
 import { ParametrizacionComponent } from './administracion/parametrizacion/parametrizacion.component';
-import { SemillerosInvestigacionComponent } from './semilleros-investigacion/semilleros-investigacion.component';
+import { SemillerosPanelComponent } from './tablero-indicadores/components/semilleros-panel.component';
+import { GruposInvestigacionPanelComponent } from './tablero-indicadores/components/grupos-investigacion-panel.component';
+import { ProjectsPanelComponent } from './tablero-indicadores/components/projects-panel.component';
+import { ProductsPanelComponent } from './tablero-indicadores/components/products-panel.component';
 import { GestionSemillerosComponent } from './investigacion/gestion-semilleros/gestion-semilleros.component';
 
 //Extensión
@@ -58,6 +62,8 @@ import { PoblacionGrupoComponent } from './extension/servicios-docentes/servicio
 //Educación continuada
 import { EducacionContinuadaComponent } from './extension/educacion-continuada/educacion-continuada.component';
 import { InvestigacionDashboardComponent } from './tablero-indicadores/investigacion-dashboard.component';
+import { ResearchIndicatorsDashboardComponent } from './tablero-indicadores/components/research-indicators-dashboard.component';
+import { DistinctionsPanelComponent } from './tablero-indicadores/components/distinctions-panel.component';
 
 import { AuthGuard } from './auth.guard';
 
@@ -80,12 +86,12 @@ export const routes: Routes = [
     { path: 'actas-inicio', component: ActasInicioComponent, canActivate: [AuthGuard] },
     { path: 'gestion-ginvestigacion', component: GestionGinvestigacionComponent, canActivate: [AuthGuard] },
     { path: 'grupos-investigacion', component: GruposInvestigacionComponent, canActivate: [AuthGuard] },
-    { path: 'semilleros-investigacion', component: SemillerosInvestigacionComponent, canActivate: [AuthGuard] },
+    // { path: 'semilleros-investigacion', component: SemillerosInvestigacionComponent, canActivate: [AuthGuard] },
     { path: 'gestion-semilleros', component: GestionSemillerosComponent, canActivate: [AuthGuard] },
-    { path: 'proyectos-investigacion', component: ProyectosInvestigacionComponent, canActivate: [AuthGuard] },
+    { path: 'proyectos-investigacion', component: ProyectosDashboardComponent, canActivate: [AuthGuard] },
     { path: 'consulta-tablas', component: ConsultaTablasComponent, canActivate: [AuthGuard] },
     { path: 'modulo-extension', component: ModuloExtensionComponent, canActivate: [AuthGuard] },
-    { path: 'proyectos', component: ProyectosComponent, canActivate: [AuthGuard] },
+    { path: 'proyectos', component: ProyectosDashboardComponent, canActivate: [AuthGuard] },
     { path: 'practicas-pasantias', component: PracticasPasantiasComponent, canActivate: [AuthGuard] },
     { path: 'convenios-form', component: ConveniosFormComponent, canActivate: [AuthGuard] },
     { path: 'convenios-docencia', component: ConveniosDocenciaComponent, canActivate: [AuthGuard] },
@@ -107,6 +113,13 @@ export const routes: Routes = [
     { path: 'poblacion-grupo', component: PoblacionGrupoComponent, canActivate: [AuthGuard] },
     { path: 'educacion-continuada', component: EducacionContinuadaComponent, canActivate: [AuthGuard] },
     { path: 'tablero-indicadores/investigacion', component: InvestigacionDashboardComponent, canActivate: [AuthGuard] },
+    { path: 'tablero-indicadores/research-indicators', component: ResearchIndicatorsDashboardComponent, canActivate: [AuthGuard], children: [
+      { path: 'distinctions', component: DistinctionsPanelComponent },
+      { path: 'seedbeds', component: SemillerosPanelComponent },
+      { path: 'research-groups', component: GruposInvestigacionPanelComponent },
+      { path: 'projects', component: ProjectsPanelComponent },
+      { path: 'products', component: ProductsPanelComponent }
+    ] },
     { path: 'investigacion/reportes-notificaciones', loadChildren: () => import('./investigacion/reportes-notificaciones/reportes-notificaciones.module').then(m => m.ReportesNotificacionesModule), canActivate: [AuthGuard] },
     { path: 'evaluacion-proyectos', component: EvaluacionProyectosComponent, canActivate: [AuthGuard] },
     { path: 'administracion/parametrizacion', component: ParametrizacionComponent, canActivate: [AuthGuard] },

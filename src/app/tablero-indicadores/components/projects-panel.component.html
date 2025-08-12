@@ -1,0 +1,55 @@
+<div class="research-groups-panel">
+  <h2>Proyectos de Investigación</h2>
+  <p>Resumen de proyectos de investigación activos en la institución</p>
+
+  <div class="filters">
+    <label>
+      Facultad:
+      <select [(ngModel)]="selectedFaculty" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let f of faculties" [value]="f">{{f}}</option>
+      </select>
+    </label>
+    <label>
+      Sede:
+      <select [(ngModel)]="selectedCampus" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let c of campuses" [value]="c">{{c}}</option>
+      </select>
+    </label>
+    <label>
+      Programa:
+      <select [(ngModel)]="selectedProgram" (change)="applyFilters()">
+        <option value="">Todos</option>
+        <option *ngFor="let p of programs" [value]="p">{{p}}</option>
+      </select>
+    </label>
+  </div>
+
+  <table class="research-groups-table">
+    <thead>
+      <tr>
+        <th>Facultad</th>
+        <th>Total Proyectos</th>
+        <th>En Trámite</th>
+        <th>En Ejecución</th>
+        <th>Cerrados</th>
+        <th>Activos</th>
+        <th>Presupuesto Total</th>
+        <th>Avance Promedio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let project of filteredProjectsByFaculty">
+        <td>{{project.facultad}}</td>
+        <td>{{project.total}}</td>
+        <td>{{project.tramite}}</td>
+        <td>{{project.ejecucion}}</td>
+        <td>{{project.cerrados}}</td>
+        <td>{{project.activos}}</td>
+        <td>{{formatCurrency(project.presupuesto)}}</td>
+        <td>{{formatPercentage(project.avancePromedio)}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

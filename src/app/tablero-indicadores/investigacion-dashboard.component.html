@@ -73,7 +73,7 @@
     <div class="map-section">
       <app-colombia-map [sedes]="sedes" [selected]="selectedCity" (selectedChange)="setSelectedCity($event)"></app-colombia-map>
       <div class="map-tooltip" *ngIf="sedeSeleccionada">
-        <img [src]="'assets/' + sedeSeleccionada.nombre.toLowerCase() + '.png'" alt="City Image" />
+        <img [src]="'assets/' + cityImageMap[sedeSeleccionada.nombre]" alt="City Image" />
         <p>{{ sedeSeleccionada.nombre }}</p>
         <p>Programas: {{ sedeSeleccionada.facultades.length }}</p>
       </div>

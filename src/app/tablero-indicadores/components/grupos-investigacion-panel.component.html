@@ -1,0 +1,67 @@
+<div class="research-groups-panel">
+  <h2>Grupos de Investigación</h2>
+  <p>Grupos de investigación registrados y clasificados por MINCIENCIAS, desagregados por facultad, sede y/o programa.</p>
+
+  <div class="chart-section">
+    <app-pie-chart 
+      [data]="chartData" 
+      [labels]="chartLabels" 
+      [title]="chartTitle"
+      chartId="researchGroupsChart">
+    </app-pie-chart>
+  </div>
+
+  <div class="filters">
+    <label>
+      Facultad:
+      <select [(ngModel)]="selectedFaculty" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let f of faculties" [value]="f">{{f}}</option>
+      </select>
+    </label>
+    <label>
+      Sede:
+      <select [(ngModel)]="selectedCampus" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let c of campuses" [value]="c">{{c}}</option>
+      </select>
+    </label>
+    <label>
+      Programa:
+      <select [(ngModel)]="selectedProgram" (change)="applyFilters()">
+        <option value="">Todos</option>
+        <option *ngFor="let p of programs" [value]="p">{{p}}</option>
+      </select>
+    </label>
+  </div>
+
+  <h3>Grupos de Investigación</h3>
+  <table class="research-groups-table">
+    <thead>
+      <tr>
+        <th>Facultad</th>
+        <th>Sede</th>
+        <th>Programa</th>
+        <th>Clasificación MINCIENCIAS</th>
+        <th>Total Grupos</th>
+        <th>Grupos Reconocidos</th>
+        <th>Total Investigadores</th>
+        <th>Productos por Tipología</th>
+        <th>Productos de Participantes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let group of filteredResearchGroups">
+        <td>{{group.faculty}}</td>
+        <td>{{group.campus}}</td>
+        <td>{{group.program}}</td>
+        <td>{{group.classificationByMinciencias}}</td>
+        <td>{{group.totalGroups}}</td>
+        <td>{{group.totalRecognizedGroups}}</td>
+        <td>{{group.totalResearchers}}</td>
+        <td>{{group.productsByTypology}}</td>
+        <td>{{group.participantProductsByTypology}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

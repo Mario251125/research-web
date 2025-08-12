@@ -1,0 +1,87 @@
+<div class="distinctions-panel">
+  <h2>Distinciones y Reconocimientos</h2>
+  <p>
+    Distinciones y reconocimientos otorgados a docentes, estudiantes y comunidad académica 
+    por actividades de extensión desagregado por facultad, sede, programa y tipología de extensión
+  </p>
+
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <div class="tabs">
+      <button 
+        *ngFor="let tab of tabs" 
+        [class.active]="activeTab === tab.id"
+        (click)="switchTab(tab.id)"
+        class="tab-button">
+        {{tab.label}}
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <label>
+      Facultad:
+      <select [(ngModel)]="selectedFaculty" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let f of faculties" [value]="f">{{f}}</option>
+      </select>
+    </label>
+    
+    <label>
+      Sede:
+      <select [(ngModel)]="selectedCampus" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let c of campuses" [value]="c">{{c}}</option>
+      </select>
+    </label>
+    
+    <label>
+      Programa:
+      <select [(ngModel)]="selectedProgram" (change)="applyFilters()">
+        <option value="">Todos</option>
+        <option *ngFor="let p of programs" [value]="p">{{p}}</option>
+      </select>
+    </label>
+    
+    <label>
+      Tipología de Extensión:
+      <select [(ngModel)]="selectedExtensionType" (change)="applyFilters()">
+        <option value="">Todas</option>
+        <option value="servicios-comunidad">Servicios a la comunidad</option>
+        <option value="asesorias-consultorias">Asesorías y consultorías</option>
+        <option value="capacitacion-formacion">Capacitación y formación</option>
+        <option value="proyectos-extension">Proyectos de extensión</option>
+        <option value="eventos-academicos">Eventos académicos</option>
+        <option value="publicaciones-divulgativas">Publicaciones divulgativas</option>
+        <option value="otras-actividades">Otras actividades de extensión</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-area">
+    <div class="chart-container">
+      <app-pie-chart 
+        [labels]="getCurrentTabData().chartLabels"
+        [data]="getCurrentTabData().chartData"
+        [title]="getCurrentTabData().chartTitle">
+      </app-pie-chart>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th *ngFor="let header of getCurrentTabData().tableHeaders">{{header}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of getCurrentTabData().tableData">
+            <td *ngFor="let cell of getCurrentTabData().tableHeaders">{{row[cell.toLowerCase().replace(' ', '')] || row[cell] || row[cell.toLowerCase()]}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
