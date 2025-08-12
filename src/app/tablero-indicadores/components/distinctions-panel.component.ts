@@ -1,4 +1,5 @@
 import { Component, ChangeDetectorRef, Input, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PieChartComponent } from './chart.component';
 import { ResearchIndicatorsService } from '../services/research-indicators.service';
@@ -18,7 +19,7 @@ interface TabData {
   templateUrl: './distinctions-panel.component.html',
   styleUrls: ['./distinctions-panel.component.css'],
   standalone: true,
-  imports: [FormsModule, PieChartComponent]
+  imports: [CommonModule, FormsModule, PieChartComponent]
 })
 export class DistinctionsPanelComponent implements OnInit {
   distinctions: Distinction[] = [];
