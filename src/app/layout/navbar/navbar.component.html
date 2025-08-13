@@ -45,17 +45,17 @@
         <div class="dropdown me-3" [class.show]="isRoleDropdownOpen">
           <button class="btn btn-user-role dropdown-toggle" type="button" id="roleChangeButton" 
                   (click)="toggleRoleDropdown()" aria-expanded="false">
-            <i class="fas fa-user"></i> Cambiar Rol
+            <i class="fas fa-user"></i> Cambiar rol
           </button>
           <ul class="dropdown-menu dropdown-menu-end" [class.show]="isRoleDropdownOpen">
             <li><a class="dropdown-item" (click)="changeRole('administrador'); closeAllDropdowns()">Administrador</a></li>
-            <li><a class="dropdown-item" (click)="changeRole('docente-investigador'); closeAllDropdowns()">Docente Investigador</a></li>
+            <li><a class="dropdown-item" (click)="changeRole('docente-investigador'); closeAllDropdowns()">Docente investigador</a></li>
             <li><a class="dropdown-item" (click)="changeRole('usuario'); closeAllDropdowns()">Usuario</a></li>
           </ul>
         </div>
         
         <!-- Botón Logout -->
-        <button class="btn btn-logout" (click)="logout()">Cerrar Sesión</button>
+        <button class="btn btn-logout" (click)="logout()">Cerrar sesión</button>
       </div>
     </div>
   </div>

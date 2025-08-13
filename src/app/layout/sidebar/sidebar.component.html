@@ -14,17 +14,17 @@
         <ul class="nav nav-pills flex-column ms-3">
           <li>
             <a *ngIf="!selectedModule || selectedModule === 'users'" [routerLink]="'/users'" class="nav-link text-white">
-              <i class="fas fa-user-cog me-2"></i> Gestión de Usuarios
+              <i class="fas fa-user-cog me-2"></i> Gestión de usuarios
             </a>
           </li>
           <li>
             <a *ngIf="!selectedModule || selectedModule === 'users'" [routerLink]="'/roles-usuario'" class="nav-link text-white">
-              <i class="fas fa-user-shield me-2"></i> Gestión de Roles
+              <i class="fas fa-user-shield me-2"></i> Gestión de roles
             </a>
           </li>
           <li>
             <a *ngIf="!selectedModule || selectedModule === 'users'" [routerLink]="'/investigacion/reportes-notificaciones'" class="nav-link text-white">
-              <i class="fas fa-file-alt me-2"></i> Reportes y Notificaciones
+              <i class="fas fa-file-alt me-2"></i> Reportes y notificaciones
             </a>
           </li>
           <li>
@@ -39,7 +39,7 @@
   <!-- Tablero de Indicadores Module -->
   <li *ngIf="(isAdmin || isInvestigador) && (!selectedModule || selectedModule === 'tablero-indicadores/investigacion' || selectedModule === 'tablero-indicadores/research-indicators')">
   <a class="nav-link text-white" >
-    <i class="fas fa-tachometer-alt me-2"></i> Tablero de Indicadores
+    <i class="fas fa-tachometer-alt me-2"></i> Tablero de indicadores
   </a>
   <div class="collapse show" id="tableroIndicadoresMenu">
       <ul class="nav nav-pills flex-column ms-3">
@@ -50,7 +50,7 @@
         </li>
         <li>
           <a [routerLink]="'/tablero-indicadores/research-indicators'" class="nav-link text-white">
-            <i class="fas fa-chart-line me-2"></i> Indicadores de Investigación
+            <i class="fas fa-chart-line me-2"></i> Indicadores de investigación
           </a>
         </li>
       </ul>
@@ -76,7 +76,7 @@
           </li>
           <li *ngIf="!isInvestigador">
             <a [routerLink]="'/gestion-semilleros'" class="nav-link text-white">
-              <i class="fas fa-users me-2"></i> Gestión Semilleros
+              <i class="fas fa-users me-2"></i> Gestión semilleros
             </a>
           </li>
           <li>
@@ -96,7 +96,7 @@
             <ul class="nav nav-pills flex-column ms-3">
               <li>
                 <a [routerLink]="'/apertura-convocatoria'" class="nav-link text-white">
-                  <i class="fas fa-pencil-alt me-2"></i> Registro Convocatoria
+                  <i class="fas fa-pencil-alt me-2"></i> Registro convocatoria
                 </a>
               </li>
               <li>
@@ -131,23 +131,23 @@
   <ul class="nav nav-pills flex-column ms-3">
     <li>
       <a [routerLink]="'/practicas-pasantias'" class="nav-link text-white">
-        <i class="fas fa-briefcase me-2"></i> Prácticas y Pasantías Universitarias
+        <i class="fas fa-briefcase me-2"></i> Prácticas y pasantías universitarias
       </a>
     </li>
     <li>
   <a class="nav-link text-white" >
-    <i class="fas fa-chalkboard-teacher me-2"></i> Servicios Docentes
+    <i class="fas fa-chalkboard-teacher me-2"></i> Servicios docentes
   </a>
   <div class="collapse show" id="serviciosDocentesMenu">
         <ul class="nav nav-pills flex-column ms-3">
           <li>
             <a [routerLink]="'/caracterizacion-participantes'" class="nav-link text-white">
-              <i class="fas fa-users me-2"></i> Caracterización de Participantes
+              <i class="fas fa-users me-2"></i> Caracterización de participantes
             </a>
           </li>
           <li>
             <a [routerLink]="'/servicios-extension'" class="nav-link text-white">
-              <i class="fas fa-hand-holding-medical me-2"></i> Servicios de Extensión
+              <i class="fas fa-hand-holding-medical me-2"></i> Servicios de extensión
             </a>
           </li>
           <li>
@@ -173,6 +173,6 @@
   </ul>
   <hr>
   <div class="text-center">
-    <button class="btn btn-outline-light btn-sm w-100" (click)="toggleDarkMode()">Modo Oscuro</button>
+    <button class="btn btn-outline-light btn-sm w-100" (click)="toggleDarkMode()">Modo oscuro</button>
   </div>
 </div>
