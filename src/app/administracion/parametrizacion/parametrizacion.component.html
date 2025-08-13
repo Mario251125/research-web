@@ -1,5 +1,5 @@
 <div class="container mt-4">
-  <h2>Parametrización</h2>
+  <h3>Parametrización</h3>
 
   <div class="d-flex mb-3">
     <button *ngFor="let module of modules; let i = index" class="custom-btn me-2" [class.active]="selectedModuleIndex === i" (click)="selectedModuleIndex = i; selectedSubmoduleIndex = null">
@@ -21,9 +21,9 @@
           <table class="table table-sm table-bordered mb-3">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.codigo" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.nombre" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.estado" placeholder="Filtrar Estado" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.codigo" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.nombre" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.estado" placeholder="Filtrar estado" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -67,9 +67,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.estadosGrupos">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -101,9 +101,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.clasificaciones">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -135,9 +135,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.lineasInvestigacion">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Facultad" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar facultad" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -173,9 +173,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.areasEstrategicas">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -207,9 +207,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposProductos">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Categoría" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar categoría" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -241,9 +241,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposEntidadesExternas">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -278,9 +278,9 @@
               <table class="table table-sm table-bordered mb-3">
                 <thead>
                   <tr>
-                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.codigo" placeholder="Filtrar Código" /></th>
-                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.nombre" placeholder="Filtrar Nombre" /></th>
-                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.estado" placeholder="Filtrar Estado" /></th>
+                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.codigo" placeholder="Filtrar código" /></th>
+                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.nombre" placeholder="Filtrar nombre" /></th>
+                    <th><input type="text" class="form-control form-control-sm" [(ngModel)]="subfield.filter.estado" placeholder="Filtrar estado" /></th>
                     <th>Acciones</th>
                   </tr>
                 </thead>
@@ -329,9 +329,9 @@
                     <table class="table table-sm table-bordered mb-3">
                       <thead>
                         <tr>
-                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.codigo" placeholder="Filtrar Código" /></th>
-                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.nombre" placeholder="Filtrar Nombre" /></th>
-                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.estado" placeholder="Filtrar Estado" /></th>
+                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.codigo" placeholder="Filtrar código" /></th>
+                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.nombre" placeholder="Filtrar nombre" /></th>
+                          <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield.filter.estado" placeholder="Filtrar estado" /></th>
                           <th>Acciones</th>
                         </tr>
                       </thead>
@@ -380,9 +380,9 @@
                           <table class="table table-sm table-bordered mb-3">
                             <thead>
                               <tr>
-                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.codigo" placeholder="Filtrar Código" /></th>
-                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.nombre" placeholder="Filtrar Nombre" /></th>
-                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.estado" placeholder="Filtrar Estado" /></th>
+                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.codigo" placeholder="Filtrar código" /></th>
+                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.nombre" placeholder="Filtrar nombre" /></th>
+                                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="nestedSubfield2.filter.estado" placeholder="Filtrar estado" /></th>
                                 <th>Acciones</th>
                               </tr>
                             </thead>
@@ -439,9 +439,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.sedes">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -473,9 +473,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.facultadesSemilleros">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -507,9 +507,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.programasSemilleros">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -544,9 +544,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposConvocatoria">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -578,9 +578,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.convocatoriasProyectos">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -612,9 +612,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.sedesProyectos">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -646,9 +646,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.areasConocimiento">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -680,9 +680,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.gruposInvestigacionProyectos">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -714,9 +714,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.lineasInvestigacionGrupo">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -748,9 +748,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.lineasInvestigacionInstitucional">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -782,9 +782,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposProducto">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -816,9 +816,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposImpacto">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -853,9 +853,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.estadosConvocatorias">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -887,9 +887,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposConvocatorias">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar descripción" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -921,9 +921,9 @@
           <table class="table table-sm table-bordered mb-3" *ngIf="submodule.criteriosEvaluacion">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Puntaje Máximo" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar puntaje máximo" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -957,9 +957,9 @@
           <table class="table table-sm table-bordered">
             <thead>
               <tr>
-                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.codigo" placeholder="Filtrar Código" /></th>
-                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.nombre" placeholder="Filtrar Nombre" /></th>
-                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.estado" placeholder="Filtrar Estado" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.codigo" placeholder="Filtrar código" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.nombre" placeholder="Filtrar nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.filter.estado" placeholder="Filtrar estado" /></th>
                 <th>Acciones</th>
               </tr>
             </thead>

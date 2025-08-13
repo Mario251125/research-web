@@ -1,22 +1,22 @@
 <div class="user-management-container">
-  <h2>Gestión de Usuarios</h2>
+  <h3>Gestión de usuarios</h3>
   <div class="user-list-section">
     <div class="filters">
       <button class="btn btn-primary export-btn" (click)="exportToExcel()">Exportar</button>
-      <button class="btn btn-warning create-user-btn" (click)="openCreateUserModal()">Crear Usuario</button>
+      <button class="btn btn-warning create-user-btn" (click)="openCreateUserModal()">Crear usuario</button>
     </div>
 
     <div class="modal" *ngIf="showCreateUserModal">
       <div class="modal-content">
         <span class="close" (click)="closeCreateUserModal()">&times;</span>
-        <h3 class="modal-title">Crear Usuario</h3>
+        <h3 class="modal-title">Crear usuario</h3>
         <form (ngSubmit)="createUser()">
           <div class="form-row">
             <label>Código</label>
             <input type="number" [(ngModel)]="newUser.codigo" name="codigo" readonly />
           </div>
           <div class="form-row">
-            <label>Tipo de Identificación</label>
+            <label>Tipo de identificación</label>
             <select [(ngModel)]="newUser.tipoIdentificacion" name="tipoIdentificacion" required>
               <option value="CC">CC - Cedula de Ciudadanía</option>
               <option value="TE">TE - Tarjeta de Extranjería</option>
@@ -86,7 +86,7 @@
             <input type="text" [(ngModel)]="newUser.segundoApellido" name="segundoApellido" />
           </div>
           <div class="form-row">
-            <label>Correo Electrónico</label>
+            <label>Correo electrónico</label>
             <input type="email" [(ngModel)]="newUser.email" name="email" required />
           </div>
           <div class="form-row">
@@ -106,15 +106,15 @@
           <th></th>
           <th>
             Documento<br />
-            <input type="text" [(ngModel)]="filterDocumento" placeholder="Filtrar Documento" />
+            <input type="text" [(ngModel)]="filterDocumento" placeholder="Filtrar documento" />
           </th>
           <th>
             Nombres<br />
-            <input type="text" [(ngModel)]="filterName" placeholder="Filtrar Nombres" />
+            <input type="text" [(ngModel)]="filterName" placeholder="Filtrar nombres" />
           </th>
           <th>
             Apellidos<br />
-            <input type="text" [(ngModel)]="filterName" placeholder="Filtrar Apellidos" />
+            <input type="text" [(ngModel)]="filterName" placeholder="Filtrar apellidos" />
           </th>
           <th>
             Estado<br />
@@ -126,10 +126,10 @@
           </th>
           <th>
             Email<br />
-            <input type="text" [(ngModel)]="filterEmail" placeholder="Filtrar Email" />
+            <input type="text" [(ngModel)]="filterEmail" placeholder="Filtrar email" />
           </th>
           <th>
-            Fecha Creación<br />
+            Fecha creación<br />
             <input type="date" [(ngModel)]="filterCreationDate" />
           </th>
         </tr>
@@ -149,7 +149,7 @@
       </tbody>
     </table>
     <div class="pagination">
-      <span>Filas por Hoja</span>
+      <span>Filas por hoja</span>
       <select>
         <option>10</option>
         <option>20</option>
@@ -185,7 +185,7 @@
         </div>
         <div class="form-row two-columns">
           <div class="form-group">
-            <label>Tipo de Identificación</label>
+            <label>Tipo de identificación</label>
             <select [(ngModel)]="selectedUser.tipoIdentificacion" name="tipoIdentificacion" required>
               <option value="CC">CC - Cedula de Ciudadanía</option>
               <option value="TE">TE - Tarjeta de Extranjería</option>
@@ -265,7 +265,7 @@
         </div>
         <div class="form-row two-columns">
           <div class="form-group">
-          <label>Correo Electrónico</label>
+          <label>Correo electrónico</label>
           <input type="email" [(ngModel)]="selectedUser.email" name="email" required />
         </div>
         <div class="form-group">
@@ -323,7 +323,7 @@
     <div class="tab-content" [class.active]="activeTab === 'user-permissions'" id="user-permissions">
       <div class="permission-assignment-container">
         <div class="user-info-section" *ngIf="selectedUser">
-          <h4>Información del Usuario</h4>
+          <h4>Información del usuario</h4>
           <form>
             <div *ngFor="let entry of selectedUserAdditionalInfo; let i = index" class="form-row two-columns additional-info-entry">
             <div class="form-group">

@@ -6,10 +6,10 @@ import { RouterModule } from '@angular/router';
   standalone: true,
   imports: [RouterModule],
   template: `
-    <h1>Reportes y Notificaciones</h1>
+    <h3>Reportes y notificaciones</h3>
     <ul class="nav nav-tabs">
       <li class="nav-item">
-        <a class="nav-link" routerLink="generacion-reportes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Generación de Reportes</a>
+        <a class="nav-link" routerLink="generacion-reportes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Generación de reportes</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" routerLink="notificaciones" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Notificaciones</a>

@@ -1,10 +1,10 @@
 <div class="notifications-container">
   <!-- Header -->
   <div class="header">
-    <h1 class="title">
+    <h3 class="title">
       <i class="icon-bell"></i>
-      Centro de Notificaciones
-    </h1>
+      Centro de notificaciones
+    </h3>
     <p class="subtitle">Gestión avanzada de notificaciones individuales y grupales</p>
   </div>
 
@@ -16,7 +16,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ stats?.byType?.email || 0 }}</h3>
-        <p>Correos Enviados</p>
+        <p>Correos enviados</p>
       </div>
     </div>
     <div class="stat-card">
@@ -25,7 +25,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ stats?.byType?.platform || 0 }}</h3>
-        <p>Notificaciones Plataforma</p>
+        <p>Notificaciones plataforma</p>
       </div>
     </div>
     <div class="stat-card">
@@ -57,7 +57,7 @@
         [class.active]="activeTab === 'new'"
         (click)="setActiveTab('new')">
         <i class="icon-plus"></i>
-        Nueva Notificación
+        Nueva notificación
       </button>
       <button 
         class="tab-btn" 
@@ -80,7 +80,7 @@
       <div class="notification-form">
         <!-- Type Selection -->
         <div class="form-section">
-          <h3>Tipo de Notificación</h3>
+          <h3>Tipo de notificación</h3>
           <div class="type-selector">
             <label class="type-option">
               <input type="radio" name="targetType" [(ngModel)]="notificationData.targetType" value="individual">
@@ -103,13 +103,13 @@
 
         <!-- Channel Selection -->
         <div class="form-section">
-          <h3>Canal de Envío</h3>
+          <h3>Canal de envío</h3>
           <div class="channel-selector">
             <label class="channel-option">
               <input type="radio" name="type" [(ngModel)]="notificationData.type" value="email">
               <span class="channel-card">
                 <i class="icon-email"></i>
-                <strong>Correo Electrónico</strong>
+                <strong>Correo electrónico</strong>
               </span>
             </label>
             <label class="channel-option">
@@ -169,7 +169,7 @@
         </div>
 
         <button (click)="sendNotification()" [disabled]="!canSendNotification()">
-          Enviar Notificación
+          Enviar notificación
         </button>
       </div>
     </div>

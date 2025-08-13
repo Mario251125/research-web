@@ -8,9 +8,9 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <h2>Generación de Reportes</h2>
+    <h2>Generación de reportes</h2>
     <div>
-      <label for="reportType">Tipo de Reporte:</label>
+      <label for="reportType">Tipo de reporte:</label>
       <select id="reportType" [(ngModel)]="reportType">
         <option value="investigacion">Investigación</option>
         <option value="extension">Extensión</option>
@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
         <option value="excel">Excel</option>
       </select>
     </div>
-    <button (click)="generateReport()">Generar Reporte</button>
+    <button (click)="generateReport()">Generar reporte</button>
   `,
   styles: [`
     :host {

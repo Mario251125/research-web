@@ -1,10 +1,10 @@
 <div class="role-management-container">
-  <h2>Gestión de Roles</h2>
+  <h3>Gestión de roles</h3>
   <div class="role-list-section">
     <div class="filters">
       <input type="text" placeholder="Buscar" class="search-input" />
       <button class="btn btn-primary export-btn" (click)="exportToExcel()">Exportar</button>
-      <button class="btn btn-warning create-role-btn" (click)="openCreateRoleForm()">+ Crear Rol</button>
+      <button class="btn btn-warning create-role-btn" (click)="openCreateRoleForm()">+ Crear rol</button>
     </div>
     <table class="role-table">
       <thead>
@@ -16,10 +16,10 @@
           <th>Estado</th>
         </tr>
         <tr>
-          <th><input type="text" placeholder="Filtrar Código" /></th>
-          <th><input type="text" placeholder="Filtrar Nombre" /></th>
-          <th><input type="text" placeholder="Filtrar Descripción" /></th>
-          <th><input type="date" placeholder="Filtrar Fecha" [(ngModel)]="filterCreationDate" (ngModelChange)="filterRoles()" /></th>
+          <th><input type="text" placeholder="Filtrar código" /></th>
+          <th><input type="text" placeholder="Filtrar nombre" /></th>
+          <th><input type="text" placeholder="Filtrar descripción" /></th>
+          <th><input type="date" placeholder="Filtrar fecha" [(ngModel)]="filterCreationDate" (ngModelChange)="filterRoles()" /></th>
           <th>
             <select [(ngModel)]="filterStatus" (ngModelChange)="filterRoles()">
               <option value="">Todos</option>
@@ -40,7 +40,7 @@
       </tbody>
     </table>
     <div class="pagination">
-      <span>Filas por Hoja</span>
+      <span>Filas por hoja</span>
       <select>
         <option>10</option>
         <option>20</option>
@@ -59,7 +59,7 @@
   <!-- Modal for create role form -->
   <div *ngIf="showCreateRoleForm" class="modal-overlay">
     <div class="modal-content">
-      <h3>Crear Nuevo Rol</h3>
+      <h3>Crear nuevo rol</h3>
       <form (ngSubmit)="saveRole()">
         <div class="form-row">
           <label>Código</label>
@@ -90,7 +90,7 @@
   <div class="role-form-section">
     <ul class="tabs">
       <li class="tab" [class.active]="activeTab === 'basic-info'" (click)="setActiveTab('basic-info')">Información básica</li>
-      <li class="tab" [class.active]="activeTab === 'user-assignment'" (click)="setActiveTab('user-assignment')">Asignación de Usuarios</li>
+      <li class="tab" [class.active]="activeTab === 'user-assignment'" (click)="setActiveTab('user-assignment')">Asignación de usuarios</li>
       <li class="tab" [class.active]="activeTab === 'permission-assignment'" (click)="setActiveTab('permission-assignment')">Asignación de permisos</li>
     </ul>
     <div class="tab-content" [class.active]="activeTab === 'basic-info'" id="basic-info">
@@ -135,8 +135,8 @@
               </tr>
               <tr>
                 <th></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Cédula" [(ngModel)]="filterUnassignedCedula" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" [(ngModel)]="filterUnassignedNombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar cédula" [(ngModel)]="filterUnassignedCedula" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" [(ngModel)]="filterUnassignedNombre" /></th>
               </tr>
             </thead>
             <tbody>
@@ -165,8 +165,8 @@
               </tr>
               <tr>
                 <th></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Cédula" [(ngModel)]="filterAssignedCedula" /></th>
-                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" [(ngModel)]="filterAssignedNombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar cédula" [(ngModel)]="filterAssignedCedula" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar nombre" [(ngModel)]="filterAssignedNombre" /></th>
               </tr>
             </thead>
             <tbody>
