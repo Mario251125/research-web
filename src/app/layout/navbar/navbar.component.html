@@ -15,11 +15,11 @@
             <i class="fas fa-caret-down"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end" [class.show]="isHamburgerMenuOpen">
-            <li><a class="dropdown-item" (click)="navigateTo('login'); closeHamburgerMenu()"><span class="highlight-text">Docencia</span></a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('investigacion'); closeHamburgerMenu()"><span class="highlight-text">Investigación</span></a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('extension'); closeHamburgerMenu()"><span class="highlight-text">Extensión</span></a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('tablero-indicadores/investigacion'); closeHamburgerMenu()"><span class="highlight-text">Indicadores</span></a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('users'); closeHamburgerMenu()"><span class="highlight-text">Administración</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('login'); closeAllDropdowns()"><span class="highlight-text">Docencia</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('investigacion'); closeAllDropdowns()"><span class="highlight-text">Investigación</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('extension'); closeAllDropdowns()"><span class="highlight-text">Extensión</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('tablero-indicadores/investigacion'); closeAllDropdowns()"><span class="highlight-text">Indicadores</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('users'); closeAllDropdowns()"><span class="highlight-text">Administración</span></a></li>
           </ul>
         </div>
 
@@ -42,14 +42,15 @@
         </div>
 
         <!-- Botón Cambiar Rol -->
-        <div class="dropdown me-3">
-          <button class="btn btn-user-role dropdown-toggle" type="button" id="roleChangeButton" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="dropdown me-3" [class.show]="isRoleDropdownOpen">
+          <button class="btn btn-user-role dropdown-toggle" type="button" id="roleChangeButton" 
+                  (click)="toggleRoleDropdown()" aria-expanded="false">
             <i class="fas fa-user"></i> Cambiar Rol
           </button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="roleChangeButton">
-            <li><a class="dropdown-item" (click)="changeRole('administrador')">Administrador</a></li>
-            <li><a class="dropdown-item" (click)="changeRole('docente-investigador')">Docente Investigador</a></li>
-            <li><a class="dropdown-item" (click)="changeRole('usuario')">Usuario</a></li>
+          <ul class="dropdown-menu dropdown-menu-end" [class.show]="isRoleDropdownOpen">
+            <li><a class="dropdown-item" (click)="changeRole('administrador'); closeAllDropdowns()">Administrador</a></li>
+            <li><a class="dropdown-item" (click)="changeRole('docente-investigador'); closeAllDropdowns()">Docente Investigador</a></li>
+            <li><a class="dropdown-item" (click)="changeRole('usuario'); closeAllDropdowns()">Usuario</a></li>
           </ul>
         </div>
         

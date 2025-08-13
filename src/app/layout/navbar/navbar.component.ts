@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, ElementRef } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
@@ -15,6 +15,7 @@ export class NavbarComponent {
   showNavbar: boolean = true;
   showNotifications: boolean = false;
   isHamburgerMenuOpen: boolean = false;
+  isRoleDropdownOpen: boolean = false;
 
   notifications = [
     { id: 1, message: 'Sistema actualizado correctamente.', time: 'Hace 5 minutos' },
@@ -25,17 +26,14 @@ export class NavbarComponent {
   constructor(
     private router: Router,
     private moduleSelectionService: ModuleSelectionService,
-    private authService: AuthService
+    private authService: AuthService,
+    private elementRef: ElementRef
   ) {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       this.showNavbar = event.url !== '/login';
     });
-  }
-
-  toggleNotifications(): void {
-    this.showNotifications = !this.showNotifications;
   }
 
   navigateTo(route: string): void {
@@ -61,8 +59,6 @@ export class NavbarComponent {
   }
 
   openRoleChangeModal() {
-    // This method will be implemented to open a modal for role changing
-    // For now, we'll navigate to the roles management page
     this.router.navigate(['/roles-usuario']);
   }
 
@@ -71,19 +67,44 @@ export class NavbarComponent {
   }
 
   changeRole(role: string): void {
-    // Handle role change functionality
     console.log('Changing role to:', role);
-    
-    
-    // For now, we'll just navigate to the roles page
     this.router.navigate(['/roles-usuario']);
   }
 
+  closeAllDropdowns(): void {
+    this.isHamburgerMenuOpen = false;
+    this.showNotifications = false;
+    this.isRoleDropdownOpen = false;
+  }
+
   toggleHamburgerMenu(): void {
+    this.closeAllDropdowns();
     this.isHamburgerMenuOpen = !this.isHamburgerMenuOpen;
   }
 
-  closeHamburgerMenu(): void {
-    this.isHamburgerMenuOpen = false;
+  toggleNotifications(): void {
+    this.closeAllDropdowns();
+    this.showNotifications = !this.showNotifications;
+  }
+
+  toggleRoleDropdown(): void {
+    this.closeAllDropdowns();
+    this.isRoleDropdownOpen = !this.isRoleDropdownOpen;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    const clickedInsideNavbar = this.elementRef.nativeElement.contains(target);
+    
+    if (!clickedInsideNavbar) {
+      this.closeAllDropdowns();
+      return;
+    }
+
+    const clickedToggle = target.closest('.btn-hamburger, .btn-notifications, .btn-user-role');
+    if (!clickedToggle) {
+      this.closeAllDropdowns();
+    }
   }
 }
