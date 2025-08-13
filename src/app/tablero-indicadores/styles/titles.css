@@ -1,0 +1,74 @@
+/* Estilos globales para títulos y subtítulos en tablero-indicadores */
+
+/* Importar fuente Montserrat */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+/* Variables de estilo */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+  --color-title: #1e293b;
+  --color-subtitle: #475569;
+  --font-size-title: 1.5rem;
+  --font-size-subtitle: 1.25rem;
+  --font-size-panel-title: 1.125rem;
+}
+
+/* Clases de estilo para títulos */
+.dashboard-title {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: var(--font-size-title);
+  color: var(--color-title);
+  margin-bottom: 1rem;
+  text-transform: capitalize;
+}
+
+.dashboard-subtitle {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: var(--font-size-subtitle);
+  color: var(--color-subtitle);
+  margin-bottom: 0.75rem;
+  text-transform: capitalize;
+}
+
+.panel-title {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: var(--font-size-panel-title);
+  color: var(--color-title);
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+}
+
+/* Estilos para encabezados de tablas y paneles */
+.table-header {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: var(--color-title);
+  text-transform: capitalize;
+}
+
+.card-title {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-title);
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 1.25rem;
+  }
+  
+  .dashboard-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .panel-title {
+    font-size: 1rem;
+  }
+}

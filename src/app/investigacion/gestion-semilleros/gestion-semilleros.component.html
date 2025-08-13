@@ -1,10 +1,12 @@
 <div class="gestion-semilleros-container">
+  <h2 class="text-start mb-4">Creación y gestión de semilleros de investigación</h2>
+  
   <button (click)="toggleCreateForm()" class="btn btn-primary mb-3">
     {{ showCreateForm ? 'Cancelar' : 'Crear Semillero' }}
   </button>
 
   <div *ngIf="showCreateForm" class="create-form">
-    <h3>Crear Semillero de Investigación</h3>
+    <h3>Crear semillero de investigación</h3>
 
     <!-- Sección 1: Información general -->
     <fieldset>
@@ -171,7 +173,7 @@
   <div *ngIf="selectedSemillero" class="tabs-container">
     <ul class="nav nav-tabs">
       <li class="nav-item">
-<a class="nav-link" [class.active]="activeTab === 'informacion'" (click)="setActiveTab('informacion'); $event.preventDefault()" href="#">Información General</a>
+<a class="nav-link" [class.active]="activeTab === 'informacion'" (click)="setActiveTab('informacion'); $event.preventDefault()" href="#">Información general</a>
       </li>
       <li class="nav-item">
 <a class="nav-link" [class.active]="activeTab === 'docentes'" (click)="setActiveTab('docentes'); $event.preventDefault()" href="#">Docentes</a>
@@ -183,7 +185,7 @@
 
     <div class="tab-content">
       <div *ngIf="activeTab === 'informacion'">
-        <h3>Información General</h3>
+        <h3>Información general</h3>
         <div class="form-row">
           <label>Nombre del Semillero:</label>
           <input type="text" [(ngModel)]="selectedSemillero.nombre" />
@@ -241,7 +243,7 @@
         <button (click)="addDocente()" class="btn btn-secondary mb-2">Añadir docente</button>
 
         <div *ngIf="showDocenteSearchForm" class="docente-search-form">
-          <h4>Buscar Docente</h4>
+          <h4>Buscar docente</h4>
           <div class="form-row">
             <label>Nombre y Apellidos:</label>
             <input type="text" [(ngModel)]="searchNombreApellido" placeholder="Ingrese nombre y apellidos" />

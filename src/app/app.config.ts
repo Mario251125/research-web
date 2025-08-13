@@ -6,7 +6,14 @@ import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 
 import { AuthGuard } from './auth.guard';
+import { BootstrapInitService } from './services/bootstrap-init.service';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes), provideClientHydration(), provideHttpClient(), AuthGuard]
+  providers: [
+    provideRouter(routes), 
+    provideClientHydration(), 
+    provideHttpClient(), 
+    AuthGuard,
+    BootstrapInitService
+  ]
 };

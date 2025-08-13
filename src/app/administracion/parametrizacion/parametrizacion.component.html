@@ -13,7 +13,7 @@
         <i class="fas" [ngClass]="{'fa-chevron-down': submodule.expanded, 'fa-chevron-right': !submodule.expanded}"></i>
         {{ submodule.name }}
       </h5>
-      <div *ngIf="submodule.expanded" class="p-3 border rounded bg-light">
+        <div *ngIf="submodule.expanded" class="p-3 border rounded bg-light">
         <!-- For Gestión de usuario, show estados table and nested tables for sedes, facultades, programas -->
         <ng-container *ngIf="submodule.name === 'Gestión de usuario'">
           <!-- Estados table -->
@@ -58,9 +58,221 @@
               </tr>
             </tbody>
           </table>
+        </ng-container>
 
-          <!-- Nested tables for sedes, facultades, programas -->
-          <ng-container *ngFor="let subfield of submodule.subfields">
+        <!-- For Grupos de investigación, add tables for estadosGrupos, clasificaciones, lineasInvestigacion, areasEstrategicas, tiposProductos, tiposEntidadesExternas -->
+        <ng-container *ngIf="submodule.name === 'Grupos de investigación'">
+          <!-- Estados de Grupos table -->
+          <h6>Estados de grupos</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.estadosGrupos">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let estado of submodule.estadosGrupos; let i = index">
+                <td>{{ estado.codigo }}</td>
+                <td>{{ estado.nombre }}</td>
+                <td>{{ estado.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarEstado(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarEstado(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoEstado!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoEstado!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoEstado!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarEstado()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Clasificaciones table -->
+          <h6>Clasificaciones</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.clasificaciones">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let clasificacion of submodule.clasificaciones; let i = index">
+                <td>{{ clasificacion.codigo }}</td>
+                <td>{{ clasificacion.nombre }}</td>
+                <td>{{ clasificacion.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarClasificacion(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarClasificacion(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaClasificacion!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaClasificacion!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaClasificacion!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarClasificacion()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Líneas de Investigación table -->
+          <h6>Líneas de investigación FUSM</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.lineasInvestigacion">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Facultad" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let linea of submodule.lineasInvestigacion; let i = index">
+                <td>{{ linea.codigo }}</td>
+                <td>{{ linea.nombre }}</td>
+                <td>{{ linea.facultad }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarLinea(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarLinea(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLinea!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLinea!.nombre" /></td>
+                <td>
+                  <select class="form-select form-select-sm" [(ngModel)]="submodule.nuevaLinea!.facultad">
+                    <option *ngFor="let facultad of submodule.facultades" [value]="facultad">{{ facultad }}</option>
+                  </select>
+                </td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarLinea()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Áreas Estratégicas table -->
+          <h6>Áreas estratégicas</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.areasEstrategicas">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let area of submodule.areasEstrategicas; let i = index">
+                <td>{{ area.codigo }}</td>
+                <td>{{ area.nombre }}</td>
+                <td>{{ area.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarArea(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarArea(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaArea!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaArea!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaArea!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarArea()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tipos de Productos table -->
+          <h6>Tipos de productos</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposProductos">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Categoría" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of submodule.tiposProductos; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.categoria }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarTipoProducto(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarTipoProducto(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoProducto!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoProducto!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoProducto!.categoria" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarTipoProducto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tipos de Entidades Externas table -->
+          <h6>Tipos de entidades externas</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposEntidadesExternas">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of submodule.tiposEntidadesExternas; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarTipoEntidad(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarTipoEntidad(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoEntidad!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoEntidad!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoEntidad!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarTipoEntidad()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+
+        <!-- Nested tables for sedes, facultades, programas -->
+        <ng-container *ngFor="let subfield of submodule.subfields">
             <div class="mb-3">
               <h6>{{ subfield.name }}</h6>
               <table class="table table-sm table-bordered mb-3">
@@ -219,6 +431,524 @@
               </ng-container>
             </div>
           </ng-container>
+
+        <!-- For Semilleros de investigación, add tables for sedes, facultadesSemilleros, programasSemilleros -->
+        <ng-container *ngIf="submodule.name === 'Semilleros de investigación'">
+          <!-- Sedes table -->
+          <h6>Sedes</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.sedes">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let sede of submodule.sedes; let i = index">
+                <td>{{ sede.codigo }}</td>
+                <td>{{ sede.nombre }}</td>
+                <td>{{ sede.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarSede(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarSede(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaSede!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaSede!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaSede!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarSede()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Facultades table -->
+          <h6>Facultades</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.facultadesSemilleros">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let facultad of submodule.facultadesSemilleros; let i = index">
+                <td>{{ facultad.codigo }}</td>
+                <td>{{ facultad.nombre }}</td>
+                <td>{{ facultad.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarFacultadSemillero(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarFacultadSemillero(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaFacultadSemillero!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaFacultadSemillero!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaFacultadSemillero!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarFacultadSemillero()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Programas table -->
+          <h6>Programas</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.programasSemilleros">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let programa of submodule.programasSemilleros; let i = index">
+                <td>{{ programa.codigo }}</td>
+                <td>{{ programa.nombre }}</td>
+                <td>{{ programa.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarProgramaSemillero(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarProgramaSemillero(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoProgramaSemillero!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoProgramaSemillero!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoProgramaSemillero!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarProgramaSemillero()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+
+        <!-- For Proyectos, add tables for select fields from registro-proyecto -->
+        <ng-container *ngIf="submodule.name === 'Proyectos'">
+          <!-- Tipos de Convocatoria table -->
+          <h6>Tipos de convocatoria</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposConvocatoria">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of submodule.tiposConvocatoria; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarTipoConvocatoria(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarTipoConvocatoria(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoConvocatoria!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoConvocatoria!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoConvocatoria!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarTipoConvocatoria()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Convocatorias table -->
+          <h6>Convocatorias</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.convocatoriasProyectos">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let convocatoria of submodule.convocatoriasProyectos; let i = index">
+                <td>{{ convocatoria.codigo }}</td>
+                <td>{{ convocatoria.nombre }}</td>
+                <td>{{ convocatoria.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarConvocatoriaProyecto(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarConvocatoriaProyecto(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaConvocatoriaProyecto!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaConvocatoriaProyecto!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaConvocatoriaProyecto!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarConvocatoriaProyecto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Sedes table -->
+          <h6>Sedes</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.sedesProyectos">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let sede of submodule.sedesProyectos; let i = index">
+                <td>{{ sede.codigo }}</td>
+                <td>{{ sede.nombre }}</td>
+                <td>{{ sede.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarSedeProyecto(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarSedeProyecto(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaSedeProyecto!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaSedeProyecto!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaSedeProyecto!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarSedeProyecto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Áreas de Conocimiento table -->
+          <h6>Áreas de conocimiento</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.areasConocimiento">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let area of submodule.areasConocimiento; let i = index">
+                <td>{{ area.codigo }}</td>
+                <td>{{ area.nombre }}</td>
+                <td>{{ area.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarAreaConocimiento(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarAreaConocimiento(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaAreaConocimiento!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaAreaConocimiento!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaAreaConocimiento!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarAreaConocimiento()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Grupos de Investigación table -->
+          <h6>Grupos de investigación</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.gruposInvestigacionProyectos">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let grupo of submodule.gruposInvestigacionProyectos; let i = index">
+                <td>{{ grupo.codigo }}</td>
+                <td>{{ grupo.nombre }}</td>
+                <td>{{ grupo.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarGrupoInvestigacionProyecto(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarGrupoInvestigacionProyecto(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoGrupoInvestigacionProyecto!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoGrupoInvestigacionProyecto!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoGrupoInvestigacionProyecto!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarGrupoInvestigacionProyecto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Líneas de Investigación del Grupo table -->
+          <h6>Líneas de investigación del grupo</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.lineasInvestigacionGrupo">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let linea of submodule.lineasInvestigacionGrupo; let i = index">
+                <td>{{ linea.codigo }}</td>
+                <td>{{ linea.nombre }}</td>
+                <td>{{ linea.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarLineaInvestigacionGrupo(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarLineaInvestigacionGrupo(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLineaInvestigacionGrupo!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLineaInvestigacionGrupo!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLineaInvestigacionGrupo!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarLineaInvestigacionGrupo()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Líneas de Investigación Institucional table -->
+          <h6>Líneas de investigación institucional</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.lineasInvestigacionInstitucional">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let linea of submodule.lineasInvestigacionInstitucional; let i = index">
+                <td>{{ linea.codigo }}</td>
+                <td>{{ linea.nombre }}</td>
+                <td>{{ linea.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarLineaInvestigacionInstitucional(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarLineaInvestigacionInstitucional(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLineaInvestigacionInstitucional!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLineaInvestigacionInstitucional!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevaLineaInvestigacionInstitucional!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarLineaInvestigacionInstitucional()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tipos de Producto table -->
+          <h6>Tipos de producto</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposProducto">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of submodule.tiposProducto; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarTipoProductoProyecto(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarTipoProductoProyecto(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoProductoProyecto!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoProductoProyecto!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoProductoProyecto!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarTipoProductoProyecto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tipos de Impacto table -->
+          <h6>Tipos de impacto</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposImpacto">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of submodule.tiposImpacto; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarTipoImpacto(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarTipoImpacto(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoImpacto!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoImpacto!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoImpacto!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarTipoImpacto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </ng-container>
+
+        <!-- For Convocatorias, add tables for estados, tipos and criterios -->
+        <ng-container *ngIf="submodule.name === 'Convocatorias'">
+          <!-- Estados de Convocatorias table -->
+          <h6>Estados de convocatorias</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.estadosConvocatorias">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let estado of submodule.estadosConvocatorias; let i = index">
+                <td>{{ estado.codigo }}</td>
+                <td>{{ estado.nombre }}</td>
+                <td>{{ estado.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarEstadoConvocatoria(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarEstadoConvocatoria(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoEstadoConvocatoria!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoEstadoConvocatoria!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoEstadoConvocatoria!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarEstadoConvocatoria()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tipos de Convocatorias table -->
+          <h6>Tipos de convocatorias</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.tiposConvocatorias">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Descripción" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of submodule.tiposConvocatorias; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarTipoConvocatoriaParam(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarTipoConvocatoriaParam(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoConvocatoriaParam!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoConvocatoriaParam!.nombre" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoTipoConvocatoriaParam!.descripcion" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarTipoConvocatoriaParam()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Criterios de Evaluación table -->
+          <h6>Criterios de evaluación</h6>
+          <table class="table table-sm table-bordered mb-3" *ngIf="submodule.criteriosEvaluacion">
+            <thead>
+              <tr>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Código" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Nombre" /></th>
+                <th><input type="text" class="form-control form-control-sm" placeholder="Filtrar Puntaje Máximo" /></th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let criterio of submodule.criteriosEvaluacion; let i = index">
+                <td>{{ criterio.codigo }}</td>
+                <td>{{ criterio.nombre }}</td>
+                <td>{{ criterio.puntajeMaximo }}</td>
+                <td>
+                  <button class="btn btn-sm btn-danger me-2" (click)="eliminarCriterioEvaluacion(i)">
+                    <i class="fas fa-times-circle"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" (click)="editarCriterioEvaluacion(i)">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoCriterioEvaluacion!.codigo" /></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoCriterioEvaluacion!.nombre" /></td>
+                <td><input type="number" class="form-control form-control-sm" [(ngModel)]="submodule.nuevoCriterioEvaluacion!.puntajeMaximo" min="0" max="100" /></td>
+                <td><button class="btn btn-sm btn-primary" (click)="agregarCriterioEvaluacion()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
         </ng-container>
 
         <!-- For Gestión de roles, show estados table -->

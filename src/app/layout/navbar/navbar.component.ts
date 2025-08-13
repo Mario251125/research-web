@@ -14,6 +14,7 @@ import { AuthService } from '../../auth.service';
 export class NavbarComponent {
   showNavbar: boolean = true;
   showNotifications: boolean = false;
+  isHamburgerMenuOpen: boolean = false;
 
   notifications = [
     { id: 1, message: 'Sistema actualizado correctamente.', time: 'Hace 5 minutos' },
@@ -73,12 +74,16 @@ export class NavbarComponent {
     // Handle role change functionality
     console.log('Changing role to:', role);
     
-    // Here you would typically:
-    // 1. Update user role in AuthService
-    // 2. Update UI permissions
-    // 3. Redirect to appropriate dashboard
     
     // For now, we'll just navigate to the roles page
     this.router.navigate(['/roles-usuario']);
+  }
+
+  toggleHamburgerMenu(): void {
+    this.isHamburgerMenuOpen = !this.isHamburgerMenuOpen;
+  }
+
+  closeHamburgerMenu(): void {
+    this.isHamburgerMenuOpen = false;
   }
 }

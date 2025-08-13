@@ -9,16 +9,17 @@
       <!-- Barra de búsqueda, Notificaciones, Profile y Logout -->
       <div class="d-flex align-items-center">
         <!-- Hamburger Menu Button -->
-        <div class="dropdown me-3">
-          <button class="btn btn-hamburger dropdown-toggle" type="button" id="hamburgerMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="fas fa-bars"></i>
+        <div class="dropdown me-3" [class.show]="isHamburgerMenuOpen">
+          <button class="btn btn-hamburger d-flex align-items-center" type="button" (click)="toggleHamburgerMenu()">
+            <i class="fas fa-bars me-2"></i>
+            <i class="fas fa-caret-down"></i>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="hamburgerMenuButton">
-            <li><a class="dropdown-item" (click)="navigateTo('users')">Gestión de Usuarios</a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('investigacion')">Investigación</a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('extension')">Extensión</a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('login')">Gestión Docente</a></li>
-            <li><a class="dropdown-item" (click)="navigateTo('tablero-indicadores/investigacion')">Tablero de Indicadores</a></li>
+          <ul class="dropdown-menu dropdown-menu-end" [class.show]="isHamburgerMenuOpen">
+            <li><a class="dropdown-item" (click)="navigateTo('login'); closeHamburgerMenu()"><span class="highlight-text">Docencia</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('investigacion'); closeHamburgerMenu()"><span class="highlight-text">Investigación</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('extension'); closeHamburgerMenu()"><span class="highlight-text">Extensión</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('tablero-indicadores/investigacion'); closeHamburgerMenu()"><span class="highlight-text">Indicadores</span></a></li>
+            <li><a class="dropdown-item" (click)="navigateTo('users'); closeHamburgerMenu()"><span class="highlight-text">Administración</span></a></li>
           </ul>
         </div>
 
@@ -40,8 +41,6 @@
           </div>
         </div>
 
-        <!-- Botón Profile -->
-        <!-- Removed profile button as requested -->
         <!-- Botón Cambiar Rol -->
         <div class="dropdown me-3">
           <button class="btn btn-user-role dropdown-toggle" type="button" id="roleChangeButton" data-bs-toggle="dropdown" aria-expanded="false">

@@ -13,19 +13,19 @@
     <!-- Left: Sede stats cards -->
     <div class="data-cards vertical">
       <div *ngIf="sedeSeleccionada" class="data-card card-distinctions">
-        <h4>Distinciones y reconocimientos</h4>
+        <h5 class="panel-title">Distinciones y reconocimientos</h5>
         <p>{{ getDistincionesTotales() }}</p>
         <small>Estudiantes</small>
         <small>{{ sedeSeleccionada.nombre }}</small>
       </div>
       <div *ngIf="sedeSeleccionada" class="data-card card-seedbeds">
-        <h4>Semilleros de Investigación</h4>
+        <h5 class="panel-title">Semilleros de investigación</h5>
         <p>{{ getSemillerosTotales() }}</p>
         <small>Sede</small>
         <small>{{ sedeSeleccionada.nombre }}</small>
       </div>
       <div *ngIf="sedeSeleccionada" class="data-card card-groups">
-        <h4>Grupos de Investigación</h4>
+        <h5 class="panel-title">Grupos de investigación</h5>
         <p>{{ getGruposTotales() }}</p>
         <small>Investigación</small>
         <small>{{ sedeSeleccionada.nombre }}</small>
@@ -45,13 +45,13 @@
 
       <!-- Trend table -->
       <div class="trend-table">
-        <h5>Tendencia por Programas</h5>
+        <h3 class="panel-title">Tendencia por programas</h3>
         <table>
           <thead>
             <tr>
               <th>#</th>
               <th>Facultad</th>
-              <th>Productos de Investigación</th>
+              <th>Productos de investigación</th>
               <th>Porcentaje</th>
             </tr>
           </thead>

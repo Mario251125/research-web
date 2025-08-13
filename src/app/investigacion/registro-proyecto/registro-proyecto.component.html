@@ -42,7 +42,7 @@
     </div>
 
     <!-- Section 1: Identificación del Proyecto -->
-    <h3>1. Identificación del Proyecto</h3>
+    <h3>1. Identificación del proyecto</h3>
     <div class="row mb-3">
       <!-- Fechas -->
       <div class="col-md-6 mb-3">
@@ -103,10 +103,10 @@
     </div>
 
     <!-- Section 2: Integrantes del Proyecto -->
-    <h3>2. Integrantes del Proyecto</h3>
+    <h3>2. Integrantes del proyecto</h3>
     <!-- Investigador Principal with search input -->
     <div class="row mb-3">
-      <h4>Investigador Principal (IP)</h4>
+      <h4>Investigador principal (IP)</h4>
       <div class="col-md-6 mb-3">
         <label for="ip_search" class="form-label fw-bold">Buscar Investigador Principal</label>
         <input type="text" class="form-control" id="ip_search" placeholder="Buscar por nombre, cédula o correo"
@@ -218,7 +218,7 @@
 
     <!-- Estudiantes Vinculados -->
     <div class="row mb-3">
-      <h4>Estudiantes Vinculados</h4>
+      <h4>Estudiantes vinculados</h4>
       <button type="button" class="btn btn-secondary-custom mb-2" (click)="addEstudiante()">Añadir Estudiante</button>
       <div *ngFor="let est of estudiantesVinculados; let i = index" class="border p-3 mb-2">
         <div class="row">
@@ -268,7 +268,7 @@
 
     <!-- Lugares y/o Instituciones -->
     <div class="row mb-3">
-      <h3>Lugares y/o Instituciones</h3>
+      <h3>Lugares y/o instituciones</h3>
       <button type="button" class="btn btn-secondary-custom mb-2" (click)="addLugarEjecucion()">Agregar Lugar</button>
       <div *ngFor="let lugar of lugaresEjecucion; let i = index" class="border p-3 mb-2">
         <div class="row">
@@ -328,7 +328,7 @@
     </div>
 
     <!-- Section 3: Descripción de la Propuesta -->
-    <h3>3. Descripción de la Propuesta</h3>
+    <h3>3. Descripción de la propuesta</h3>
     <div class="row mb-3">
       <div class="col-12 mb-3">
         <label for="planteamiento_problema" class="form-label fw-bold">Planteamiento del Problema</label>
@@ -412,7 +412,7 @@
 
     <!-- Resultados Esperados -->
     <div class="row mb-3">
-      <h4>Resultados Esperados</h4>
+      <h4>Resultados esperados</h4>
       <p>Registre los productos que se generarán con la ejecución del proyecto de acuerdo con las tipologías definidas
         por el Ministerio De Ciencia, Tecnología e Innovación. Los tipos y subtipos de productos puede consultarse en
         las páginas 57 y 58 del documento que se encuentra disponible en el siguiente enlace: <a
@@ -498,7 +498,7 @@
 
     <!-- Permisos y Licencias -->
     <div class="row mb-3">
-      <h4>Permisos y Licencias</h4>
+      <h4>Permisos y licencias</h4>
       <div class="col-md-6 mb-3">
         <label for="permisos_ambientales" class="form-label fw-bold">Permisos Ambientales</label>
         <input type="file" class="form-control" id="permisos_ambientales" (change)="onFileSelected($event)"
@@ -532,7 +532,7 @@
 
     <!-- Evaluadores Sugeridos -->
     <div class="row mb-3">
-      <h4>Evaluadores Sugeridos</h4>
+      <h4>Evaluadores sugeridos</h4>
       <button type="button" class="btn btn-secondary-custom mb-2" (click)="addEvaluadorSugerido()">Agregar
         Evaluador</button>
       <div *ngFor="let eval of evaluadoresSugeridos; let i = index" class="border p-3 mb-2">
@@ -573,7 +573,7 @@
 
     <!-- Administración del Proyecto -->
     <div class="row mb-3">
-      <h4>Administración del Proyecto</h4>
+      <h4>Administración del proyecto</h4>
       <div class="col-12 mb-3">
         <button type="button" class="btn btn-primary-custom" (click)="openCronogramaModal()">Cronograma</button>
       </div>

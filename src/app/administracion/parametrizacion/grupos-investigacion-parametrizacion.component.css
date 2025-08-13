@@ -1,0 +1,73 @@
+.card {
+  margin-bottom: 1rem;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  background-color: #e9ecef;
+  font-weight: 600;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.form-control-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+.row {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.col-md-6 {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+h2 {
+  color: #495057;
+  margin-bottom: 1.5rem;
+}
+
+h5 {
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.table-bordered {
+  border: 1px solid #dee2e6;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid #dee2e6;
+  padding: 0.5rem;
+}
+
+.btn {
+  margin-right: 0.25rem;
+}
+
+.btn:last-child {
+  margin-right: 0;
+}

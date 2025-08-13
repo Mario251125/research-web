@@ -1,0 +1,238 @@
+<div class="container mt-4">
+  <h2>Parametrización - grupos de investigación</h2>
+  
+  <div class="row">
+    <!-- Estados de Grupos -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Estados de grupos</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let estado of estadosGrupos; let i = index">
+                <td>{{ estado.codigo }}</td>
+                <td>{{ estado.nombre }}</td>
+                <td>{{ estado.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editarEstado(i)">Editar</button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarEstado(i)">Eliminar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoEstado.codigo"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoEstado.nombre"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoEstado.descripcion"></td>
+                <td><button class="btn btn-sm btn-success" (click)="agregarEstado()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clasificaciones -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Clasificaciones</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let clasificacion of clasificaciones; let i = index">
+                <td>{{ clasificacion.codigo }}</td>
+                <td>{{ clasificacion.nombre }}</td>
+                <td>{{ clasificacion.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editarClasificacion(i)">Editar</button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarClasificacion(i)">Eliminar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaClasificacion.codigo"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaClasificacion.nombre"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaClasificacion.descripcion"></td>
+                <td><button class="btn btn-sm btn-success" (click)="agregarClasificacion()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Líneas de Investigación -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Líneas de investigación FUSM</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Facultad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let linea of lineasInvestigacion; let i = index">
+                <td>{{ linea.codigo }}</td>
+                <td>{{ linea.nombre }}</td>
+                <td>{{ linea.facultad }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editarLinea(i)">Editar</button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarLinea(i)">Eliminar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaLinea.codigo"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaLinea.nombre"></td>
+                <td>
+                  <select class="form-select form-select-sm" [(ngModel)]="nuevaLinea.facultad">
+                    <option *ngFor="let facultad of facultades" [value]="facultad">{{ facultad }}</option>
+                  </select>
+                </td>
+                <td><button class="btn btn-sm btn-success" (click)="agregarLinea()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Áreas Estratégicas -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Áreas estratégicas</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let area of areasEstrategicas; let i = index">
+                <td>{{ area.codigo }}</td>
+                <td>{{ area.nombre }}</td>
+                <td>{{ area.descripcion }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editarArea(i)">Editar</button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarArea(i)">Eliminar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaArea.codigo"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaArea.nombre"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevaArea.descripcion"></td>
+                <td><button class="btn btn-sm btn-success" (click)="agregarArea()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Tipos de Productos -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Tipos de productos</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of tiposProductos; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>{{ tipo.categoria }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editarTipoProducto(i)">Editar</button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarTipoProducto(i)">Eliminar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoTipoProducto.codigo"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoTipoProducto.nombre"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoTipoProducto.categoria"></td>
+                <td><button class="btn btn-sm btn-success" (click)="agregarTipoProducto()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tipos de Entidades Externas -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Tipos de entidades externas</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tipo of tiposEntidadesExternas; let i = index">
+                <td>{{ tipo.codigo }}</td>
+                <td>{{ tipo.nombre }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-1" (click)="editarTipoEntidad(i)">Editar</button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarTipoEntidad(i)">Eliminar</button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoTipoEntidad.codigo"></td>
+                <td><input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoTipoEntidad.nombre"></td>
+                <td><button class="btn btn-sm btn-success" (click)="agregarTipoEntidad()">Agregar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

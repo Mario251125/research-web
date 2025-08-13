@@ -1,9 +1,9 @@
 <div class="container mt-5">
-  <h2 class="mb-4">Generación y Aprobación del Acta de Inicio</h2>
+  <h2 class="mb-4">Generación y aprobación del acta de inicio</h2>
   <form class="p-4 border rounded shadow-sm bg-white" (ngSubmit)="onSubmit()" #actaForm="ngForm">
 
     <!-- INFORMACIÓN BÁSICA DEL PROYECTO -->
-    <h4>Información Básica del Proyecto</h4>
+    <h4>Información básica del proyecto</h4>
     <div class="row">
       <div class="col-md-6 mb-3">
         <label for="convocatoria" class="form-label fw-bold">Convocatoria</label>
@@ -99,7 +99,7 @@
     </div>
 
     <!-- INFORMACIÓN FINANCIERA -->
-    <h4>Información Financiera</h4>
+    <h4>Información financiera</h4>
     <div class="row">
       <div class="col-md-4 mb-3">
         <label for="aporteFacultad" class="form-label fw-bold">Aporte Facultad</label>
@@ -131,7 +131,7 @@
     </div>
 
     <!-- COMPROMISOS ADQUIRIDOS DE LOS RESULTADOS ESPERADOS -->
-    <h4>Compromisos Adquiridos de los Resultados Esperados</h4>
+    <h4>Compromisos adquiridos de los resultados esperados</h4>
     <div class="row">
       <div class="col-md-6 mb-3">
         <label for="productosGeneradosCantidad" class="form-label fw-bold">Productos Generados - Cantidad</label>
@@ -144,7 +144,7 @@
     </div>
 
     <!-- CONCEPTO DE LA DIRECCIÓN DE INVESTIGACIÓN -->
-    <h4>Concepto de la Dirección de Investigación</h4>
+    <h4>Concepto de la dirección de investigación</h4>
     <div class="row">
       <div class="col-12 mb-3">
         <textarea class="form-control" id="conceptoDireccion" name="conceptoDireccion" rows="4" [(ngModel)]="acta.conceptoDireccion" [readonly]="acta.estado === 'aprobado'" placeholder="Aprobamos la presente acta y su contenido, en la ciudad de ______ el día ___________ de (mes) __________ de (año) ____________."></textarea>
