@@ -1,6 +1,6 @@
 <div class="proyectos-dashboard">
   <div class="dashboard-header">
-    <h2>Dashboard de Proyectos de Investigación</h2>
+    <h2>Dashboard de proyectos de investigación</h2>
     <div class="view-selector">
       <button 
         [class.active]="selectedView === 'institucional'"
@@ -40,15 +40,15 @@
     <div *ngIf="selectedView === 'institucional'" class="institutional-view">
       <div class="stats-grid">
         <div class="stat-card">
-          <h3>Total Proyectos</h3>
+          <h3>Total proyectos</h3>
           <div class="stat-number">{{ projectStats.totalProjects }}</div>
         </div>
         <div class="stat-card">
-          <h3>En Trámite</h3>
+          <h3>En trámite</h3>
           <div class="stat-number">{{ projectStats.tramite }}</div>
         </div>
         <div class="stat-card">
-          <h3>En Ejecución</h3>
+          <h3>En ejecución</h3>
           <div class="stat-number">{{ projectStats.ejecucion }}</div>
         </div>
         <div class="stat-card">
@@ -64,7 +64,7 @@
           <div class="stat-number">{{ formatCurrency(projectStats.presupuestoTotal) }}</div>
         </div>
         <div class="stat-card">
-          <h3>Avance Promedio</h3>
+          <h3>Avance promedio</h3>
           <div class="stat-number">{{ formatPercentage(projectStats.avancePromedio) }}</div>
         </div>
       </div>
@@ -72,19 +72,19 @@
 
     <!-- Vista por Facultad -->
     <div *ngIf="selectedView === 'facultad'" class="faculty-view">
-      <h3>Proyectos por Facultad</h3>
+      <h3>Proyectos por facultad</h3>
       <div class="table-responsive">
         <table class="table table-striped">
           <thead>
             <tr>
               <th>Facultad</th>
               <th>Total</th>
-              <th>En Trámite</th>
-              <th>En Ejecución</th>
+              <th>En trámite</th>
+              <th>En ejecución</th>
               <th>Cerrados</th>
               <th>Activos</th>
               <th>Presupuesto</th>
-              <th>Avance Promedio</th>
+              <th>Avance promedio</th>
             </tr>
           </thead>
           <tbody>
@@ -105,19 +105,19 @@
 
     <!-- Vista por Sede -->
     <div *ngIf="selectedView === 'sede'" class="campus-view">
-      <h3>Proyectos por Sede</h3>
+      <h3>Proyectos por sede</h3>
       <div class="table-responsive">
         <table class="table table-striped">
           <thead>
             <tr>
               <th>Sede</th>
               <th>Total</th>
-              <th>En Trámite</th>
-              <th>En Ejecución</th>
+              <th>En trámite</th>
+              <th>En ejecución</th>
               <th>Cerrados</th>
               <th>Activos</th>
               <th>Presupuesto</th>
-              <th>Avance Promedio</th>
+              <th>Avance promedio</th>
             </tr>
           </thead>
           <tbody>
@@ -138,19 +138,19 @@
 
     <!-- Vista por Programa -->
     <div *ngIf="selectedView === 'programa'" class="program-view">
-      <h3>Proyectos por Programa</h3>
+      <h3>Proyectos por programa</h3>
       <div class="table-responsive">
         <table class="table table-striped">
           <thead>
             <tr>
               <th>Programa</th>
               <th>Total</th>
-              <th>En Trámite</th>
-              <th>En Ejecución</th>
+              <th>En trámite</th>
+              <th>En ejecución</th>
               <th>Cerrados</th>
               <th>Activos</th>
               <th>Presupuesto</th>
-              <th>Avance Promedio</th>
+              <th>Avance promedio</th>
             </tr>
           </thead>
           <tbody>

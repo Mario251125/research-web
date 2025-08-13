@@ -25,7 +25,7 @@
           <option value="">Todos</option>
           <option value="Asignado">Asignado</option>
           <option value="Sin asignar">Sin asignar</option>
-          <option value="Evaluad">Evaluad</option>
+          <option value="Evaluad">Evaluado</option>
         </select>
       </th>
     </tr>
@@ -83,7 +83,7 @@
 
   <div class="tab-content" *ngIf="activeTab === 'evaluar'">
     <form (ngSubmit)="guardarEvaluacion(evaluacionActual)" class="evaluacion-form">
-      <p>Señor Evaluador:<br/>
+      <p>Señor evaluador:<br/>
       Agradecemos su valioso aporte a la Dirección de Investigación de la Fundación Universitaria San Martín. Le solicitamos calificar el proyecto de investigación con base en la presente guía compuesta por cinco ítems, los cuales tienen unos puntajes máximos que sumados dan un total de 100 puntos.</p>
       
       <div class="form-group">
@@ -129,7 +129,7 @@
             <td><textarea [(ngModel)]="obsObjetivos" name="obsObjetivos" class="input-observaciones"></textarea></td>
           </tr>
           <tr>
-            <td class="puntaje-global-label" colspan="2"><strong>Puntaje Global</strong></td>
+            <td class="puntaje-global-label" colspan="2"><strong>Puntaje global</strong></td>
             <td><input type="number" [(ngModel)]="puntajeGlobal" name="puntajeGlobal" min="0" max="100" class="input-puntaje-global" readonly /> /100</td>
           </tr>
         </tbody>

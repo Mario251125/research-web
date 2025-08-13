@@ -1,30 +1,49 @@
-# Navbar Dropdown Implementation - TODO List
+# TODO: Implementar Diagrama de Gantt para Proyectos de Investigación
 
-## ✅ Completed Tasks
-- [x] Analyze user task and understand requirements
-- [x] Search relevant files in the project
-- [x] Read and understand navbar component structure
-- [x] Update navbar.component.ts to add dropdown state management
-- [x] Update navbar.component.html to use Angular bindings for dropdown
-- [x] Verify CSS styling is consistent for dropdown menus
+## Análisis del Problema
+El componente de proyectos actualmente tiene una estructura básica para mostrar proyectos, pero carece de un diagrama de Gantt funcional que permita visualizar el cronograma de tareas de cada proyecto.
 
-## 🔄 Remaining Tasks
-- [ ] Test dropdown functionality in browser
-- [ ] Verify all dropdowns work correctly (hamburger menu and role change)
-- [ ] Check responsive behavior on different screen sizes
-- [ ] Ensure accessibility standards are met
-- [ ] Update unit tests if necessary
+## Tareas Pendientes
 
-## 📋 Testing Checklist
-- [ ] Hamburger menu dropdown opens/closes correctly
-- [ ] Role change dropdown opens/closes correctly
-- [ ] Dropdowns close when clicking outside
-- [ ] Navigation works correctly from dropdown items
-- [ ] No console errors in browser developer tools
-- [ ] Mobile responsive behavior verified
+### 1. Backend/API
+- [ ] Crear endpoint para obtener datos del cronograma de tareas por proyecto
+- [ ] Implementar modelo de datos para tareas con fechas de inicio/fin
+- [ ] Agregar servicio para calcular duración de tareas
 
-## 🎯 Next Steps
-1. Run the application to test the dropdown functionality
-2. Verify all navigation links work correctly
-3. Test on mobile devices for responsive behavior
-4. Update unit tests for the new dropdown functionality
+### 2. Frontend - Componente TypeScript
+- [ ] Refactorizar el método `get tareas()` para usar datos reales del API
+- [ ] Implementar servicio para obtener cronograma desde backend
+- [ ] Agregar loading states mientras se cargan los datos
+- [ ] Implementar manejo de errores para fallos en la carga de datos
+
+### 3. Frontend - Template HTML
+- [ ] Reemplazar el HTML estático del Gantt con un componente dinámico
+- [ ] Implementar responsive design para el diagrama de Gantt
+- [ ] Agregar tooltips para mostrar detalles de cada tarea
+- [ ] Implementar zoom in/out para el diagrama
+
+### 4. Estilos CSS
+- [ ] Crear estilos específicos para el diagrama de Gantt
+- [ ] Implementar colores diferenciados por tipo de tarea
+- [ ] Agregar animaciones para transiciones suaves
+- [ ] Asegurar compatibilidad con tema oscuro
+
+### 5. Funcionalidades Adicionales
+- [ ] Permitir edición de fechas de tareas desde el Gantt
+- [ ] Agregar drag & drop para reordenar tareas
+- [ ] Implementar exportación del Gantt a PDF/imagen
+- [ ] Agregar filtros por estado de tarea
+
+### 6. Testing
+- [ ] Escribir tests unitarios para el servicio de cronograma
+- [ ] Implementar tests de integración para el componente
+- [ ] Verificar responsive design en diferentes dispositivos
+
+## Dependencias Necesarias
+- Librería de gráficos (Chart.js o D3.js para Gantt más avanzado)
+- Servicio de exportación (jsPDF o html2canvas)
+
+## Notas Técnicas
+- El componente actual usa Bootstrap modals - considerar mantener consistencia
+- Los datos de ejemplo deben ser reemplazados por llamadas al API real
+- Considerar usar una librería especializada como `angular-gantt` o `dhtmlx-gantt` para funcionalidades avanzadas

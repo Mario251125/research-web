@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef, AfterViewInit, ViewChild, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ProyectoService } from './services/proyecto.service';
+import { HttpClientModule } from '@angular/common/http';
 
 interface Proyecto {
   codigo: string;
@@ -32,19 +34,20 @@ interface Tarea {
 @Component({
   selector: 'app-proyectos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HttpClientModule],
   templateUrl: './proyectos.component.html',
   styleUrls: ['./proyectos.component.css']
 })
 export class ProyectosComponent implements OnInit, AfterViewInit {
   proyectos: Proyecto[] = [];
   selectedProyecto: Proyecto | null = null;
-  selectedTab: string = 'identificacion';
+  selectedTab: string = 'general';
+  filteredProyectos: Proyecto[] = [];
 
   filterSede: string = '';
   filterFacultad: string = '';
   filterPrograma: string = '';
-
+  filterGrupoInvestigacion: string = '';
   filterCodigo: string = '';
   filterNombre: string = '';
   filterEstado: string = '';
@@ -54,8 +57,7 @@ export class ProyectosComponent implements OnInit, AfterViewInit {
   sedes: string[] = ['Sede 1', 'Sede 2', 'Sede 3']; // Example sedes, replace with real data
   facultades: string[] = ['Facultad 1', 'Facultad 2', 'Facultad 3']; // Example facultades
   programas: string[] = ['Programa 1', 'Programa 2', 'Programa 3']; // Example programas
-
-  filteredProyectos: Proyecto[] = [];
+  grupoInvestigacionOptions: string[] = ['Grupo 1', 'Grupo 2', 'Grupo 3', 'Grupo 4', 'Grupo 5']; // Example grupos de investigación
 
   @ViewChild('projectModal', { static: true }) projectModalRef!: ElementRef;
   private projectModalInstance: any;
@@ -75,7 +77,7 @@ export class ProyectosComponent implements OnInit, AfterViewInit {
     this.proyectos = [
       {
         codigo: 'PYI-2025-01',
-        titulo: 'Proyecto de Investigación Ejemplo',
+        titulo: 'Proyecto de investigación ejemplo',
         estado: 'Pendiente',
         areaConocimiento: 'Ingeniería',
         caracteristicas: 'Características del proyecto ejemplo',

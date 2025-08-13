@@ -6,31 +6,31 @@
         <div class="col-md-6">
           <!-- Campo Código de Convocatoria -->
           <div class="mb-3">
-            <label for="codigoConvocatoria" class="form-label fw-bold">Código de Convocatoria</label>
+            <label for="codigoConvocatoria" class="form-label fw-bold">Código de convocatoria</label>
             <input type="text" class="form-control" id="codigoConvocatoria" [(ngModel)]="codigoConvocatoria" name="codigoConvocatoria" readonly>
           </div>
 
           <!-- Campo Título de la Convocatoria -->
           <div class="mb-3">
-            <label for="titulo" class="form-label fw-bold">Título de la Convocatoria</label>
+            <label for="titulo" class="form-label fw-bold">Título de la convocatoria</label>
             <input type="text" class="form-control" id="titulo" [(ngModel)]="titulo" name="titulo" placeholder="Ingrese el título de la convocatoria" required>
           </div>
   
           <!-- Campo Fecha de Creación -->
           <div class="mb-3">
-            <label for="fechaCreacion" class="form-label fw-bold">Fecha de Creación</label>
+            <label for="fechaCreacion" class="form-label fw-bold">Fecha de creación</label>
             <input type="date" class="form-control" id="fechaCreacion" [value]="fechaCreacion" readonly>
           </div>
   
           <!-- Campo Fecha de Apertura -->
           <div class="mb-3">
-            <label for="fechaApertura" class="form-label fw-bold">Fecha de Apertura</label>
+            <label for="fechaApertura" class="form-label fw-bold">Fecha de apertura</label>
             <input type="date" class="form-control" id="fechaApertura" [(ngModel)]="fechaApertura" name="fechaApertura" required>
           </div>
   
           <!-- Campo Fecha de Cierre -->
           <div class="mb-3">
-            <label for="fechaCierre" class="form-label fw-bold">Fecha de Cierre</label>
+            <label for="fechaCierre" class="form-label fw-bold">Fecha de cierre</label>
             <input type="date" class="form-control" id="fechaCierre" [(ngModel)]="fechaCierre" name="fechaCierre" required>
           </div>
   
@@ -63,14 +63,14 @@
   
           <!-- Campo Documento de Convocatoria -->
           <div class="mb-3">
-            <label for="documento" class="form-label fw-bold">Documento de Convocatoria</label>
+            <label for="documento" class="form-label fw-bold">Documento de convocatoria</label>
             <input type="file" class="form-control" id="documento" (change)="onFileSelected($event)" accept="application/pdf" required>
           </div>
 
           <!-- Campo Criterios de Evaluación -->
           <div class="mb-3">
-            <label class="form-label fw-bold">Criterios de Evaluación</label>
-<button type="button" class="btn btn-secondary-custom d-block w-100" (click)="openCriteriosModal()">Abrir Criterios de Evaluación</button>
+            <label class="form-label fw-bold">Criterios de evaluación</label>
+<button type="button" class="btn btn-secondary-custom d-block w-100" (click)="openCriteriosModal()">Abrir criterios de evaluación</button>
           </div>
         </div>
       </div>
@@ -78,7 +78,7 @@
       <!-- Botón Crear Convocatoria -->
       <div class="row">
         <div class="col-12 text-center">
-<button type="submit" class="btn btn-primary-custom px-4 mt-3">Crear Convocatoria</button>
+<button type="submit" class="btn btn-primary-custom px-4 mt-3">Crear convocatoria</button>
         </div>
       </div>
 
@@ -97,8 +97,8 @@
             <table class="table table-bordered">
               <thead>
                 <tr>
-                  <th>Factores de Evaluación</th>
-                  <th style="width: 150px;">Puntaje Máximo</th>
+                  <th>Factores de evaluación</th>
+                  <th style="width: 150px;">Puntaje máximo</th>
                 </tr>
               </thead>
               <tbody>

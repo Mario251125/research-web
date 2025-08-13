@@ -22,9 +22,9 @@
       </tr>
       <tr>
         <th>Código</th>
-        <th>Título Convocatoria</th>
-        <th>Fecha Inicio</th>
-        <th>Fecha Fin</th>
+        <th>Título convocatoria</th>
+        <th>Fecha inicio</th>
+        <th>Fecha fin</th>
         <th>Estado</th>
         <th>Proyectos</th>
         <th>Acciones</th>
@@ -39,7 +39,7 @@
         <td>{{ convocatoria.estado }}</td>
         <td>{{ convocatoria.proyectos }}</td>
         <td>
-          <button class="btn btn-primary btn-sm" (click)="viewDetails(convocatoria.codigo)">Ver Detalles</button>
+          <button class="btn btn-primary btn-sm" (click)="viewDetails(convocatoria.codigo)">Ver detalles</button>
         </td>
       </tr>
     </tbody>
@@ -67,21 +67,21 @@
         <div *ngIf="selectedTab === 'informacion'">
           <div class="row mb-3">
             <div class="col-md-6 mb-3">
-              <label class="form-label fw-bold">Código de Convocatoria</label>
+              <label class="form-label fw-bold">Código de convocatoria</label>
               <input type="text" class="form-control" [(ngModel)]="selectedConvocatoria.codigo" readonly>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label fw-bold">Título de la Convocatoria</label>
+              <label class="form-label fw-bold">Título de la convocatoria</label>
               <input type="text" class="form-control" [(ngModel)]="selectedConvocatoria.titulo">
             </div>
           </div>
           <div class="row mb-3">
             <div class="col-md-4 mb-3">
-              <label class="form-label fw-bold">Fecha Inicio</label>
+              <label class="form-label fw-bold">Fecha inicio</label>
               <input type="date" class="form-control" [(ngModel)]="selectedConvocatoria.fechaInicio">
             </div>
             <div class="col-md-4 mb-3">
-              <label class="form-label fw-bold">Fecha Fin</label>
+              <label class="form-label fw-bold">Fecha fin</label>
               <input type="date" class="form-control" [(ngModel)]="selectedConvocatoria.fechaFin">
             </div>
             <div class="col-md-4 mb-3">
@@ -119,14 +119,14 @@
                 <input type="text" class="form-control" [value]="criterio.factor" readonly>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-bold">Puntaje Máximo</label>
+                <label class="form-label fw-bold">Puntaje máximo</label>
                 <input type="number" class="form-control" [value]="criterio.puntajeMaximo" readonly>
               </div>
             </div>
           </div>
           <div class="border p-3 rounded">
             <div class="row">
-              <div class="col-md-8 fw-bold">Total Puntaje Máximo</div>
+              <div class="col-md-8 fw-bold">Total puntaje máximo</div>
               <div class="col-md-4 fw-bold">
                 {{ totalPuntajeMaximo }}
               </div>

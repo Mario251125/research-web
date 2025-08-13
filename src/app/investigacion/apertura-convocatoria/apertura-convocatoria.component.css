@@ -110,7 +110,7 @@ h3, h4 {
   margin-left: 4px !important;
 }
 
-/* Remove right margin from Fecha Fin input */
+/* Remove right margin from Fecha fin input */
 .col-md-3 > input.form-control[name^="actividad_fechaFin"] {
   margin-right: 0;
 }
