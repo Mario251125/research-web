@@ -1,0 +1,379 @@
+<div class="proyecto-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Editar Proyecto' : 'Nuevo Proyecto' }}</h2>
+    <div class="step-indicator">
+      <span>Paso {{ currentStep }} de {{ totalSteps }}</span>
+    </div>
+  </div>
+
+  <form [formGroup]="proyectoForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+    <!-- Step 1: Información Básica -->
+    <div *ngIf="currentStep === 1" class="step-content">
+      <h3>Información Básica</h3>
+      
+      <div class="form-group">
+        <label for="titulo">Título del Proyecto *</label>
+        <input type="text" id="titulo" formControlName="titulo" class="form-control">
+        <div *ngIf="proyectoForm.get('titulo')?.invalid && proyectoForm.get('titulo')?.touched" class="error">
+          El título es requerido y debe tener máximo 200 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="resumen">Resumen *</label>
+        <textarea id="resumen" formControlName="resumen" class="form-control" rows="4"></textarea>
+        <div *ngIf="proyectoForm.get('resumen')?.invalid && proyectoForm.get('resumen')?.touched" class="error">
+          El resumen es requerido y debe tener máximo 1000 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="objetivoGeneral">Objetivo General *</label>
+        <textarea id="objetivoGeneral" formControlName="objetivoGeneral" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Objetivos Específicos *</label>
+        <div formArrayName="objetivosEspecificos">
+          <div *ngFor="let obj of objetivosEspecificos.controls; let i = index" class="array-item">
+            <input [formControlName]="i" class="form-control" placeholder="Objetivo específico {{ i + 1 }}">
+            <button type="button" (click)="removeObjetivoEspecifico(i)" class="btn-remove">-</button>
+          </div>
+        </div>
+        <button type="button" (click)="addObjetivoEspecifico()" class="btn-add">+ Agregar Objetivo</button>
+      </div>
+
+      <div class="form-group">
+        <label for="metodologia">Metodología *</label>
+        <textarea id="metodologia" formControlName="metodologia" class="form-control" rows="4"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="duracion">Duración (meses) *</label>
+          <input type="number" id="duracion" formControlName="duracion" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="presupuestoTotal">Presupuesto Total *</label>
+          <input type="number" id="presupuestoTotal" formControlName="presupuestoTotal" class="form-control">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Palabras Clave *</label>
+        <div formArrayName="palabrasClave">
+          <div *ngFor="let palabra of palabrasClave.controls; let i = index" class="array-item">
+            <input [formControlName]="i" class="form-control" placeholder="Palabra clave {{ i + 1 }}">
+            <button type="button" (click)="removePalabraClave(i)" class="btn-remove">-</button>
+          </div>
+        </div>
+        <button type="button" (click)="addPalabraClave()" class="btn-add">+ Agregar Palabra</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Equipo Investigador -->
+    <div *ngIf="currentStep === 2" class="step-content">
+      <h3>Equipo Investigador</h3>
+      
+      <div formArrayName="investigadores">
+        <div *ngFor="let inv of investigadores.controls; let i = index" [formGroupName]="i" class="investigador-card">
+          <h4>Investigador {{ i + 1 }}</h4>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre Completo *</label>
+              <input type="text" formControlName="nombre" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" formControlName="email" class="form-control">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Rol *</label>
+              <select formControlName="rol" class="form-control">
+                <option value="">Seleccione rol</option>
+                <option value="investigador-principal">Investigador Principal</option>
+                <option value="coinvestigador">Coinvestigador</option>
+                <option value="investigador-asociado">Investigador Asociado</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Institución *</label>
+              <input type="text" formControlName="institucion" class="form-control">
+            </div>
+          </div>
+          
+          <button type="button" (click)="removeInvestigador(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addInvestigador()" class="btn-add">+ Agregar Investigador</button>
+    </div>
+
+    <!-- Step 3: Estudiantes -->
+    <div *ngIf="currentStep === 3" class="step-content">
+      <h3>Estudiantes</h3>
+      
+      <div formArrayName="estudiantes">
+        <div *ngFor="let est of estudiantes.controls; let i = index" [formGroupName]="i" class="estudiante-card">
+          <h4>Estudiante {{ i + 1 }}</h4>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre Completo *</label>
+              <input type="text" formControlName="nombre" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Programa Académico *</label>
+              <input type="text" formControlName="programa" class="form-control">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Semestre *</label>
+              <input type="number" formControlName="semestre" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Rol en el Proyecto *</label>
+              <select formControlName="rol" class="form-control">
+                <option value="">Seleccione rol</option>
+                <option value="auxiliar-investigacion">Auxiliar de Investigación</option>
+                <option value="becario">Becario</option>
+                <option value="pasante">Pasante</option>
+              </select>
+            </div>
+          </div>
+          
+          <button type="button" (click)="removeEstudiante(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addEstudiante()" class="btn-add">+ Agregar Estudiante</button>
+    </div>
+
+    <!-- Step 4: Lugares de Ejecución -->
+    <div *ngIf="currentStep === 4" class="step-content">
+      <h3>Lugares de Ejecución</h3>
+      
+      <div formArrayName="lugaresEjecucion">
+        <div *ngFor="let lugar of lugaresEjecucion.controls; let i = index" [formGroupName]="i" class="lugar-card">
+          <h4>Lugar {{ i + 1 }}</h4>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>País *</label>
+              <select formControlName="pais" class="form-control">
+                <option value="">Seleccione país</option>
+                <option *ngFor="let pais of paises" [value]="pais">{{ pais }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Departamento *</label>
+              <input type="text" formControlName="departamento" class="form-control">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ciudad *</label>
+              <input type="text" formControlName="ciudad" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Institución *</label>
+              <input type="text" formControlName="institucion" class="form-control">
+            </div>
+          </div>
+          
+          <button type="button" (click)="removeLugarEjecucion(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addLugarEjecucion()" class="btn-add">+ Agregar Lugar</button>
+    </div>
+
+    <!-- Step 5: Resultados Esperados -->
+    <div *ngIf="currentStep === 5" class="step-content">
+      <h3>Resultados Esperados</h3>
+      
+      <div formArrayName="resultadosEsperados">
+        <div *ngFor="let resultado of resultadosEsperados.controls; let i = index" [formGroupName]="i" class="resultado-card">
+          <h4>Resultado {{ i + 1 }}</h4>
+          
+          <div class="form-group">
+            <label>Descripción *</label>
+            <textarea formControlName="descripcion" class="form-control" rows="3"></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tipo *</label>
+              <select formControlName="tipo" class="form-control">
+                <option value="">Seleccione tipo</option>
+                <option value="articulo-cientifico">Artículo Científico</option>
+                <option value="libro">Libro</option>
+                <option value="patente">Patente</option>
+                <option value="software">Software</option>
+                <option value="producto-tecnologico">Producto Tecnológico</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Fecha Objetivo *</label>
+              <input type="date" formControlName="fechaObjetivo" class="form-control">
+            </div>
+          </div>
+          
+          <button type="button" (click)="removeResultadoEsperado(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addResultadoEsperado()" class="btn-add">+ Agregar Resultado</button>
+    </div>
+
+    <!-- Step 6: Presupuesto -->
+    <div *ngIf="currentStep === 6" class="step-content">
+      <h3>Presupuesto</h3>
+      
+      <div formArrayName="presupuestos">
+        <div *ngFor="let pres of presupuestos.controls; let i = index" [formGroupName]="i" class="presupuesto-card">
+          <h4>Rubro {{ i + 1 }}</h4>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Rubro *</label>
+              <input type="text" formControlName="rubro" class="form-control" placeholder="Ej: Personal, Equipos, Materiales">
+            </div>
+            <div class="form-group">
+              <label>Valor *</label>
+              <input type="number" formControlName="valor" class="form-control">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Justificación *</label>
+            <textarea formControlName="justificacion" class="form-control" rows="2"></textarea>
+          </div>
+          
+          <button type="button" (click)="removePresupuesto(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addPresupuesto()" class="btn-add">+ Agregar Rubro</button>
+    </div>
+
+    <!-- Step 7: Impactos -->
+    <div *ngIf="currentStep === 7" class="step-content">
+      <h3>Impactos</h3>
+      
+      <div formArrayName="impactos">
+        <div *ngFor="let impacto of impactos.controls; let i = index" [formGroupName]="i" class="impacto-card">
+          <h4>Impacto {{ i + 1 }}</h4>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tipo *</label>
+              <select formControlName="tipo" class="form-control">
+                <option value="">Seleccione tipo</option>
+                <option value="academico">Académico</option>
+                <option value="social">Social</option>
+                <option value="economico">Económico</option>
+                <option value="tecnologico">Tecnológico</option>
+                <option value="ambiental">Ambiental</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Impacto Esperado *</label>
+              <input type="text" formControlName="impactoEsperado" class="form-control">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Medición *</label>
+            <textarea formControlName="medicion" class="form-control" rows="2"></textarea>
+          </div>
+          
+          <button type="button" (click)="removeImpacto(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addImpacto()" class="btn-add">+ Agregar Impacto</button>
+    </div>
+
+    <!-- Step 8: Actividades -->
+    <div *ngIf="currentStep === 8" class="step-content">
+      <h3>Actividades</h3>
+      
+      <div formArrayName="actividades">
+        <div *ngFor="let act of actividades.controls; let i = index" [formGroupName]="i" class="actividad-card">
+          <h4>Actividad {{ i + 1 }}</h4>
+          
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" formControlName="nombre" class="form-control">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha Inicio *</label>
+              <input type="date" formControlName="fechaInicio" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Fecha Fin *</label>
+              <input type="date" formControlName="fechaFin" class="form-control">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Descripción *</label>
+            <textarea formControlName="descripcion" class="form-control" rows="2"></textarea>
+          </div>
+          
+          <button type="button" (click)="removeActividad(i)" class="btn-remove">Eliminar</button>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addActividad()" class="btn-add">+ Agregar Actividad</button>
+    </div>
+
+    <!-- Step 9: Archivos -->
+    <div *ngIf="currentStep === 9" class="step-content">
+      <h3>Archivos</h3>
+      
+      <div class="form-group">
+        <label>Documento de Propuesta</label>
+        <input type="file" (change)="onFileSelected($event, 'documentoPropuesta')" accept=".pdf,.doc,.docx">
+      </div>
+      
+      <div class="form-group">
+        <label>Carta de Aval</label>
+        <input type="file" (change)="onFileSelected($event, 'cartaAval')" accept=".pdf,.doc,.docx">
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="form-navigation">
+      <button type="button" (click)="previousStep()" [disabled]="currentStep === 1" class="btn-secondary">
+        Anterior
+      </button>
+      
+      <button type="button" (click)="nextStep()" [disabled]="currentStep === totalSteps" class="btn-primary">
+        Siguiente
+      </button>
+      
+      <button type="submit" *ngIf="currentStep === totalSteps" [disabled]="proyectoForm.invalid" class="btn-success">
+        {{ isEditMode ? 'Actualizar' : 'Guardar' }} Proyecto
+      </button>
+      
+      <button type="button" (click)="onCancel()" class="btn-danger">
+        Cancelar
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Cargando...</p>
+  </div>
+</div>

@@ -72,7 +72,7 @@
     </tbody>
   </table>
 
-  <div *ngIf="selectedProyecto" class="p-4 border rounded shadow-sm bg-white mt-3">
+  <div class="p-4 border rounded shadow-sm bg-white mt-3" *ngIf="selectedProyecto">
     <h3>Detalles del proyecto</h3>
 
     <ul class="nav nav-tabs justify-content-center" role="tablist">
@@ -80,16 +80,16 @@
         <button class="nav-link" [class.active]="selectedTab === 'identificacion'" (click)="selectedTab = 'identificacion'" type="button" role="tab">Datos básicos</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'integrantes'" (click)="selectedTab = 'integrantes'" type="button" role="tab">Entidades</button>
+        <button class="nav-link" [class.active]="selectedTab === 'entidades'" (click)="selectedTab = 'entidades'" type="button" role="tab">Entidades</button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link" [class.active]="selectedTab === 'integrantes'" (click)="selectedTab = 'integrantes'" type="button" role="tab">Integrantes</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'integrantes'" (click)="selectedTab = 'integrantes'" type="button" role="tab">Presupuesto</button>
+        <button class="nav-link" [class.active]="selectedTab === 'presupuesto'" (click)="selectedTab = 'presupuesto'" type="button" role="tab">Presupuesto</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'integrantes'" (click)="selectedTab = 'integrantes'" type="button" role="tab">Legalización</button>
+        <button class="nav-link" [class.active]="selectedTab === 'legalizacion'" (click)="selectedTab = 'legalizacion'" type="button" role="tab">Legalización</button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link" [class.active]="selectedTab === 'administracion'" (click)="selectedTab = 'administracion'" type="button" role="tab">Seguimiento</button>
@@ -98,35 +98,228 @@
         <button class="nav-link" [class.active]="selectedTab === 'resultados'" (click)="selectedTab = 'resultados'" type="button" role="tab">Productos</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'resultados'" (click)="selectedTab = 'resultados'" type="button" role="tab">Documentos</button>
+        <button class="nav-link" [class.active]="selectedTab === 'documentos'" (click)="selectedTab = 'documentos'" type="button" role="tab">Documentos</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'resultados'" (click)="selectedTab = 'resultados'" type="button" role="tab">Informe avance</button>
+        <button class="nav-link" [class.active]="selectedTab === 'iavance'" (click)="selectedTab = 'iavance'" type="button" role="tab">Informe avance</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'resultados'" (click)="selectedTab = 'resultados'" type="button" role="tab">Informe final</button>
+        <button class="nav-link" [class.active]="selectedTab === 'ifinal'" (click)="selectedTab = 'ifinal'" type="button" role="tab">Informe final</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" [class.active]="selectedTab === 'administracion'" (click)="selectedTab = 'administracion'" type="button" role="tab">Solicitudes</button>
+        <button class="nav-link" [class.active]="selectedTab === 'solicitudes'" (click)="selectedTab = 'solicitudes'" type="button" role="tab">Solicitudes</button>
       </li>
     </ul>
 
     <div class="tab-content mt-3">
       <div *ngIf="selectedTab === 'identificacion'">
-        <p><strong>Código:</strong> {{ selectedProyecto.codigo }}</p>
-        <p><strong>Nombre:</strong> {{ selectedProyecto.titulo }}</p>
-        <p><strong>Estado:</strong> {{ selectedProyecto.estado }}</p>
-        <p><strong>Área de conocimiento:</strong> {{ selectedProyecto.areaConocimiento }}</p>
-        <p><strong>Características:</strong> {{ selectedProyecto.caracteristicas }}</p>
-        <p><strong>Objetivo general:</strong> {{ selectedProyecto.objetivoGeneral }}</p>
-        <p><strong>Objetivos específicos:</strong> {{ selectedProyecto.objetivosEspecificos }}</p>
-        <p><strong>Resumen:</strong> {{ selectedProyecto.resumen }}</p>
-        <p><strong>Fecha inicio:</strong> {{ selectedProyecto.fechaInicio }}</p>
-        <p><strong>Fecha fin:</strong> {{ selectedProyecto.fechaFin }}</p>
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Código del proyecto:</strong> {{ selectedProyecto.codigo }}</p>
+            <p><strong>Nombre del proyecto:</strong> {{ selectedProyecto.titulo }}</p>
+            <p><strong>Tipo de investigación:</strong> {{ selectedProyecto.tipoInvestigacion }}</p>
+            <p><strong>Línea de investigación:</strong> {{ selectedProyecto.lineaInvestigacion }}</p>
+            <p><strong>Estado del proyecto:</strong> {{ selectedProyecto.estado }}</p>
+            <p><strong>Presupuesto:</strong> ${{ selectedProyecto.presupuesto | number }}</p>
+            <p><strong>Fechas de inicio y fin:</strong> {{ selectedProyecto.fechaInicio }} - {{ selectedProyecto.fechaFin }}</p>
+            <p><strong>Investigador principal:</strong> {{ selectedProyecto.investigadorPrincipal.nombresApellidos }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Sede:</strong> {{ selectedProyecto.sede }}</p>
+            <p><strong>Facultad:</strong> {{ selectedProyecto.facultad }}</p>
+            <p><strong>Programa:</strong> {{ selectedProyecto.programa }}</p>
+            <p><strong>Grupo de investigación:</strong> {{ selectedProyecto.grupoInvestigacion }}</p>
+            <p><strong>Área de conocimiento:</strong> {{ selectedProyecto.areaConocimiento }}</p>
+            <p><strong>Alcance geográfico:</strong> {{ selectedProyecto.alcanceGeografico }}</p>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-12">
+            <h4>Características y descripción</h4>
+            <p><strong>Características:</strong> {{ selectedProyecto.caracteristicas }}</p>
+            <p><strong>Resumen:</strong> {{ selectedProyecto.resumen }}</p>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-12">
+            <h4>Objetivos</h4>
+            <p><strong>Objetivo general:</strong> {{ selectedProyecto.objetivoGeneral }}</p>
+            <p><strong>Objetivos específicos:</strong></p>
+            <ul>
+              <li *ngFor="let objetivo of selectedProyecto.objetivosEspecificos">{{ objetivo }}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <h4>Metodología y población</h4>
+            <p><strong>Metodología:</strong> {{ selectedProyecto.metodologia }}</p>
+            <p><strong>Población objetivo:</strong> {{ selectedProyecto.poblacionObjetivo }}</p>
+          </div>
+          <div class="col-md-6">
+            <h4>Palabras clave e impacto</h4>
+            <p><strong>Palabras clave:</strong> {{ selectedProyecto.palabrasClave.join(', ') }}</p>
+            <p><strong>Impacto esperado:</strong> {{ selectedProyecto.impactoEsperado }}</p>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-12">
+            <h4>Fuentes de financiación</h4>
+            <ul>
+              <li *ngFor="let fuente of selectedProyecto.fuentesFinanciacion">{{ fuente }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedTab === 'entidades'">
+        <h4>Entidades participantes</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped" style="table-layout: fixed; width: 100%;">
+            <thead class="table-dark">
+              <tr>
+                <th>Nombre</th>
+                <th>Unidad académica</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 140px; text-align: center;">Coordinador</th>
+                <th>Grupo de investigación o semillero</th>
+                <th>Rol</th>
+                <th>Grupo</th>
+                <th>Líneas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila del Investigador Principal -->
+              <tr *ngIf="selectedProyecto">
+                <td>{{ selectedProyecto.investigadorPrincipal.nombresApellidos || '—' }}</td>
+                <td>{{ selectedProyecto.facultad }} - {{ selectedProyecto.programa }}</td>
+                <td>Sí</td>
+                <td>{{ selectedProyecto.grupoInvestigacion || '—' }}</td>
+                <td>Investigador Principal</td>
+                <td>{{ selectedProyecto.grupoInvestigacion || '—' }}</td>
+                <td>{{ selectedProyecto.lineaInvestigacion || '—' }}</td>
+              </tr>
+              <!-- Filas del resto del equipo -->
+              <tr *ngFor="let integrante of selectedProyecto.equipoInvestigacion">
+                <td>{{ integrante.nombre }}</td>
+                <td>{{ selectedProyecto.facultad }} - {{ selectedProyecto.programa }}</td>
+                <td>No</td>
+                <td>{{ selectedProyecto.grupoInvestigacion || '—' }}</td>
+                <td>{{ integrante.rol || '—' }}</td>
+                <td>{{ integrante.institucion || selectedProyecto.grupoInvestigacion || '—' }}</td>
+                <td>{{ selectedProyecto.lineaInvestigacion || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="selectedTab === 'presupuesto'">
+        <h4>Presupuesto del proyecto</h4>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p><strong>Centro de Costo:</strong> {{ selectedProyecto.centroCosto || '—' }}</p>
+          </div>
+          <div class="col-md-6">
+            <p>
+              <strong>Valor Total del proyecto:</strong>
+              ${{ (selectedProyecto.presupuesto || ((+($any(selectedProyecto).aportesInstitucion || 0)) + (+($any(selectedProyecto).aportesFacultad || 0)) + (+($any(selectedProyecto).financiacionExterna || 0)) + (+($any(selectedProyecto).contrapartida || 0))) ) | number }}
+            </p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped w-auto">
+            <thead class="table-dark">
+              <tr>
+                <th>Concepto</th>
+                <th class="text-end">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aportes de la institución</td>
+                <td class="text-end">${{ (+($any(selectedProyecto).aportesInstitucion || 0)) | number }}</td>
+              </tr>
+              <tr>
+                <td>Aportes de la facultad</td>
+                <td class="text-end">${{ (+($any(selectedProyecto).aportesFacultad || 0)) | number }}</td>
+              </tr>
+              <tr>
+                <td>Financiación entidades externas</td>
+                <td class="text-end">${{ (+($any(selectedProyecto).financiacionExterna || 0)) | number }}</td>
+              </tr>
+              <tr>
+                <td>Contrapartida</td>
+                <td class="text-end">${{ (+($any(selectedProyecto).contrapartida || 0)) | number }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="selectedTab === 'legalizacion'">
+        <h4>Legalización - Documento cargado</h4>
+        <div class="row">
+          <div class="col-md-5">
+            <div class="border rounded p-3 mb-3 d-flex align-items-center">
+              <div class="me-3" style="font-size: 2rem;">📄</div>
+              <div>
+                <div><strong>Nombre:</strong> {{ (selectedProyecto.codigo || 'PRJ-XXXX-XXX') + '_legalizacion.pdf' }}</div>
+                <div><strong>Tamaño:</strong> 1.2 MB</div>
+                <div><strong>Fecha de carga:</strong> {{ selectedProyecto.fechaInicio || '—' }}</div>
+                <div><span class="badge bg-success">Cargado</span></div>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-primary" disabled>Ver</button>
+              <button class="btn btn-sm btn-secondary" disabled>Descargar</button>
+              <button class="btn btn-sm btn-outline-danger" disabled>Eliminar</button>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="border rounded p-3 bg-light text-center" style="height: 320px; display: flex; align-items: center; justify-content: center;">
+              <div>
+                <div class="mb-2" style="font-size: 3rem;">📄</div>
+                <div><strong>Vista previa del documento</strong></div>
+                <div class="text-muted">Simulación de documento cargado (PDF)</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div *ngIf="selectedTab === 'integrantes'">
-        <p><strong>Investigador principal:</strong> {{ selectedProyecto.investigadorPrincipal.nombresApellidos }} (ID: {{ selectedProyecto.investigadorPrincipal.nroIdentificacion }})</p>
+        <h4>Integrantes del proyecto</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped" style="table-layout: fixed; width: 100%;">
+            <thead class="table-dark">
+              <tr>
+                <th>Nro de identificación</th>
+                <th>Nombres y apellidos</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 160px; text-align: center;">Fecha de vinculación</th>
+                <th>Rol dentro del grupo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Investigador Principal -->
+              <tr *ngIf="selectedProyecto.investigadorPrincipal">
+                <td>{{ selectedProyecto.investigadorPrincipal.nroIdentificacion || '—' }}</td>
+                <td>{{ selectedProyecto.investigadorPrincipal.nombresApellidos || '—' }}</td>
+                <td>{{ selectedProyecto.fechaInicio || '—' }}</td>
+                <td>Investigador Principal</td>
+                <td>{{ selectedProyecto.estado || '—' }}</td>
+              </tr>
+              <!-- Resto del equipo -->
+              <tr *ngFor="let integrante of selectedProyecto.equipoInvestigacion">
+                <td>—</td>
+                <td>{{ integrante.nombre || '—' }}</td>
+                <td>—</td>
+                <td>{{ integrante.rol || '—' }}</td>
+                <td>{{ selectedProyecto.estado || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div *ngIf="selectedTab === 'descripcion'">
@@ -134,11 +327,236 @@
       </div>
 
       <div *ngIf="selectedTab === 'resultados'">
-        <p>Resultados esperados aquí.</p>
+        <h4>Productos del proyecto</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle" style="table-layout: fixed; width: 100%;">
+            <thead class="table-dark">
+              <tr>
+                <th>Código del proyecto o del semillero</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 200px; text-align: center;">Producto - Tipo de producto</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 200px; text-align: center;">Tipo de Producto - Subtipo</th>
+                <th>Título</th>
+                <th>Fecha de inicio</th>
+                <th>Fecha de terminación</th>
+                <th>Contenido publicado</th>
+                <th>Anexos (documentos anexos)</th>
+                <th>Valoración en puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let prod of selectedProyecto.productos">
+                <td>{{ selectedProyecto.codigo || '—' }}</td>
+                <td>{{ prod.tipo || '—' }}</td>
+                <td>{{ $any(prod).subtipo || '—' }}</td>
+                <td>{{ prod.titulo || '—' }}</td>
+                <td>{{ $any(prod).fechaInicio || prod.fecha || '—' }}</td>
+                <td>{{ $any(prod).fechaTerminacion || '—' }}</td>
+                <td>{{ $any(prod).contenidoPublicado || '—' }}</td>
+                <td>
+                  <ng-container *ngIf="$any(prod).anexos?.length; else noAnexos">
+                    <ul class="mb-0">
+                      <li *ngFor="let a of $any(prod).anexos">{{ a }}</li>
+                    </ul>
+                  </ng-container>
+                  <ng-template #noAnexos>—</ng-template>
+                </td>
+                <td>{{ $any(prod).valoracionPuntos ?? '—' }}</td>
+              </tr>
+              <tr *ngIf="!selectedProyecto.productos || !selectedProyecto.productos.length">
+                <td colspan="9" class="text-center text-muted">No hay productos registrados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div *ngIf="selectedTab === 'impacto'">
         <p>Impacto del proyecto aquí.</p>
+      </div>
+
+      <div *ngIf="selectedTab === 'iavance'">
+        <h4>Informe de avance</h4>
+        <div class="row g-3">
+          <div class="col-md-7">
+            <label class="form-label"><strong>Documento</strong></label>
+            <div class="border rounded p-2" style="height: 420px;">
+              <ng-container *ngIf="$any(selectedProyecto).informeAvance?.url; else noPdf">
+                <object [attr.data]="$any(selectedProyecto).informeAvance.url" type="application/pdf" width="100%" height="100%">
+                  <p>Vista previa no disponible. 
+                    <a [href]="$any(selectedProyecto).informeAvance.url" target="_blank" rel="noopener">Descargar PDF</a>
+                  </p>
+                </object>
+              </ng-container>
+              <ng-template #noPdf>
+                <div class="h-100 d-flex flex-column align-items-center justify-content-center text-muted">
+                  <div style="font-size: 3rem;">📄</div>
+                  <div class="mt-2">No hay documento de informe de avance</div>
+                </div>
+              </ng-template>
+            </div>
+            <div class="mt-2">
+              <a class="btn btn-sm btn-secondary" [href]="$any(selectedProyecto).informeAvance?.url || null" target="_blank" [class.disabled]="!$any(selectedProyecto).informeAvance?.url" [attr.aria-disabled]="!$any(selectedProyecto).informeAvance?.url">Descargar</a>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="mb-3">
+              <label class="form-label">Observaciones</label>
+              <textarea class="form-control" rows="8" [value]="$any(selectedProyecto).informeAvance?.observaciones || ''" placeholder="Escriba observaciones..."></textarea>
+            </div>
+            <div>
+              <label class="form-label">Fecha</label>
+              <input type="date" class="form-control" [value]="$any(selectedProyecto).informeAvance?.fecha || ''" />
+            </div>
+            <div class="mt-3">
+              <button type="button" class="btn btn-primary w-100">Guardar observaciones</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedTab === 'ifinal'">
+        <h4>Informe final</h4>
+        <div class="row g-3">
+          <div class="col-md-12">
+            <label class="form-label">Logro de objetivos</label>
+            <textarea class="form-control" rows="4" [value]="$any(selectedProyecto).informeFinal?.logroObjetivos || ''" placeholder="Describa los logros de los objetivos..."></textarea>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">Resumen resultados obtenidos</label>
+            <textarea class="form-control" rows="4" [value]="$any(selectedProyecto).informeFinal?.resumenResultados || ''" placeholder="Resuma los resultados obtenidos..."></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Cumplimiento de cronograma</label>
+            <select class="form-select" [value]="$any(selectedProyecto).informeFinal?.cumplimientoCronograma ? 'Si' : 'No'">
+              <option>Si</option>
+              <option>No</option>
+            </select>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">Inconvenientes presentados</label>
+            <textarea class="form-control" rows="4" [value]="$any(selectedProyecto).informeFinal?.inconvenientes || ''" placeholder="Describa los inconvenientes presentados..."></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Estado actual</label>
+            <select class="form-select" [value]="$any(selectedProyecto).informeFinal?.estadoActual || ''">
+              <option>En ejecución</option>
+              <option>Ejecutado</option>
+              <option>Evaluado</option>
+            </select>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">Observaciones</label>
+            <textarea class="form-control" rows="4" [value]="$any(selectedProyecto).informeFinal?.observaciones || ''" placeholder="Escriba observaciones..."></textarea>
+          </div>
+          <div class="col-12">
+            <button type="button" class="btn btn-primary">Guardar</button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedTab === 'solicitudes'">
+        <h4>Solicitudes del Investigador Principal</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle" style="table-layout: fixed; width: 100%;">
+            <thead class="table-dark">
+              <tr>
+                <th style="min-width: 140px;">Fecha</th>
+                <th style="min-width: 200px;">Tipo de solicitud</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 320px;">Descripción / Observaciones</th>
+                <th style="min-width: 140px; text-align: center;">Adjunto</th>
+                <th style="min-width: 160px;">Estado</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 320px;">Respuesta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of $any(selectedProyecto).solicitudes">
+                <td>
+                  <input type="date" class="form-control form-control-sm" [value]="$any(s).fecha || ''" disabled />
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" [value]="$any(s).tipo || ''" disabled>
+                    <option>Correcciones</option>
+                    <option>Revisión</option>
+                    <option>Prórroga</option>
+                    <option>Cambio de presupuesto</option>
+                    <option>Otro</option>
+                  </select>
+                </td>
+                <td>
+                  <div style="max-height: 80px; overflow: auto; white-space: normal;">{{ $any(s).descripcion || $any(s).observaciones || '—' }}</div>
+                </td>
+                <td class="text-center">
+                  <a [href]="$any(s).urlAdjunto || null" target="_blank" class="btn btn-sm btn-secondary" [class.disabled]="!$any(s).urlAdjunto" [attr.aria-disabled]="!$any(s).urlAdjunto">Descargar</a>
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" [value]="$any(s).estado || 'Pendiente'" disabled>
+                    <option>Pendiente</option>
+                    <option>En revisión</option>
+                    <option>Aprobada</option>
+                    <option>Rechazada</option>
+                  </select>
+                </td>
+                <td>
+                  <div style="max-height: 80px; overflow: auto; white-space: normal;">{{ $any(s).respuesta || '—' }}</div>
+                </td>
+              </tr>
+              <tr *ngIf="!$any(selectedProyecto).solicitudes || !$any(selectedProyecto).solicitudes.length">
+                <td colspan="6" class="text-center text-muted">No hay solicitudes registradas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="selectedTab === 'documentos'">
+        <h4>Documentos</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle" style="table-layout: fixed; width: 100%;">
+            <thead class="table-dark">
+              <tr>
+                <th style="min-width: 140px;">Fecha</th>
+                <th style="min-width: 160px;">Tipo documento</th>
+                <th style="white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 280px;">Observaciones</th>
+                <th style="min-width: 120px; text-align: center;">Descargar</th>
+                <th style="min-width: 130px;">Verificado</th>
+                <th style="min-width: 160px;">Fecha de verificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let doc of $any(selectedProyecto).documentos">
+                <td>
+                  <input type="date" class="form-control form-control-sm" [value]="$any(doc).fecha" disabled />
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" [value]="$any(doc).tipo" disabled>
+                    <option value="Resolución">Resolución</option>
+                    <option value="Certificación">Certificación</option>
+                    <option value="Informe">Informe</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </td>
+                <td>
+                  <div style="max-height: 80px; overflow: auto; white-space: normal;">{{ $any(doc).observaciones || '—' }}</div>
+                </td>
+                <td class="text-center">
+                  <a [href]="$any(doc).url || null" target="_blank" class="btn btn-sm btn-secondary" [class.disabled]="!$any(doc).url" [attr.aria-disabled]="!$any(doc).url">Descargar</a>
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" [value]="$any(doc).verificado ? 'Si' : 'No'" disabled>
+                    <option>Si</option>
+                    <option>No</option>
+                  </select>
+                </td>
+                <td>
+                  <input type="date" class="form-control form-control-sm" [value]="$any(doc).fechaVerificacion" disabled />
+                </td>
+              </tr>
+              <tr *ngIf="!$any(selectedProyecto).documentos || !$any(selectedProyecto).documentos.length">
+                <td colspan="6" class="text-center text-muted">No hay documentos registrados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div *ngIf="selectedTab === 'permisos'">
@@ -146,37 +564,129 @@
       </div>
 
       <div *ngIf="selectedTab === 'administracion'">
-        <button class="btn btn-info btn-sm mb-3" (click)="openGanttModal()">Ver cronograma</button>
-        <p><strong>Presupuesto:</strong> {{ selectedProyecto.presupuesto || 'No disponible' }}</p>
+        <h4>Seguimiento</h4>
+        <!-- Cronograma -->
+        <div class="mb-3">
+          <label class="form-label d-block"><strong>Cronograma</strong></label>
+          <button class="btn btn-info btn-sm" (click)="openGanttModal()">Abrir Diagrama de Gantt</button>
+        </div>
+        <!-- Informe (PDF) -->
+        <div class="mb-4">
+          <label class="form-label"><strong>Informe</strong></label>
+          <div class="border rounded p-3 bg-light text-center" style="height: 260px; display: flex; align-items: center; justify-content: center;">
+            <div>
+              <div class="mb-2" style="font-size: 3rem;">📄</div>
+              <div><strong>Vista previa del informe (PDF)</strong></div>
+              <div class="text-muted">Simulación de documento en PDF</div>
+            </div>
+          </div>
+        </div>
+        <!-- Campos de seguimiento -->
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label">Fecha inicial</label>
+            <input type="date" class="form-control" [value]="selectedProyecto.fechaInicio" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Meses</label>
+            <input type="number" class="form-control" min="0" placeholder="0" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Fecha esperada de entrega</label>
+            <input type="date" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Fecha de entrega</label>
+            <input type="date" class="form-control" [value]="selectedProyecto.fechaFin" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tipo de producto</label>
+            <select class="form-select">
+              <option>Artículo</option>
+              <option>Libro</option>
+              <option>Capítulo de libro</option>
+              <option>Patente</option>
+              <option>Software</option>
+              <option>Producto Tecnológico</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Subtipo de producto</label>
+            <select class="form-select">
+              <option>Q1</option>
+              <option>Q2</option>
+              <option>Q3</option>
+              <option>Q4</option>
+              <option>Indexado</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Cantidad</label>
+            <input type="number" class="form-control" min="0" placeholder="0" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Fecha sometimiento</label>
+            <input type="date" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Fecha publicación</label>
+            <input type="date" class="form-control" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Impacto esperado del proyecto</label>
+            <select class="form-select">
+              <option>Académico</option>
+              <option>Social</option>
+              <option>Económico</option>
+              <option>Tecnológico</option>
+              <option>Ambiental</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <div>
+              <label class="form-label d-block">Semáforo</label>
+              <span class="rounded-circle d-inline-block" [ngClass]="getEstadoClass(selectedProyecto.estado)" style="width: 16px; height: 16px;"></span>
+              <small class="ms-2 text-muted">Estado actual</small>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Gantt Chart Modal -->
-  <div #ganttModal class="modal fade" tabindex="-1" aria-hidden="true" style="background: rgba(0,0,0,0.5);">
-    <div class="modal-dialog modal-xl">
+  <div class="modal fade show d-block" tabindex="-1" [attr.aria-hidden]="!showGanttModal" *ngIf="showGanttModal" style="background: rgba(0,0,0,0.5);" (click)="closeGanttModal()">
+    <div class="modal-dialog modal-xl" (click)="$event.stopPropagation()">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Diagrama de Gantt - Cronograma</h5>
           <button type="button" class="btn-close" (click)="closeGanttModal()"></button>
         </div>
         <div class="modal-body" *ngIf="selectedProyecto">
-          <div class="gantt-container">
-            <div class="header">
-              <div class="task-cell empty"></div>
-              <div class="month-cell" *ngFor="let mes of meses">{{ mes }}</div>
-            </div>
-            <div class="task-row" *ngFor="let tarea of tareas">
-              <div class="task-name" [style.background]="tarea.color">{{ tarea.nombre }}</div>
-              <div class="month-cell" *ngFor="let mes of meses; let i = index">
-                <div
-                  class="bar"
-                  *ngIf="i === tarea.inicio"
-                  [style.width.%]="tarea.duracion * 100"
-                  [style.background]="tarea.color"
-                ></div>
-              </div>
-            </div>
+          <h6 class="mb-2">Cronograma (Actividades vs Meses)</h6>
+          <div class="table-responsive" style="max-height: 60vh; overflow: auto;">
+            <table class="table table-bordered align-middle" style="table-layout: fixed; min-width: 1000px;">
+              <thead class="table-dark">
+                <tr>
+                  <th style="min-width: 220px; position: sticky; left: 0; background: #0a2e4c; z-index: 2;">Actividad</th>
+                  <th *ngFor="let mes of meses" style="min-width: 80px; text-align: center;">{{ mes }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let t of tareas">
+                  <td style="position: sticky; left: 0; background: #fff; z-index: 1;">{{ t.nombre }}</td>
+                  <td *ngFor="let mes of meses; let i = index" style="vertical-align: middle;">
+                    <div *ngIf="i >= t.inicio && i < (t.inicio + t.duracion)"
+                         [style.background]="t.color"
+                         [attr.title]="t.nombre + ' | Mes: ' + mes + ' | Inicio: ' + meses[t.inicio] + ' | Fin: ' + meses[(t.inicio + t.duracion - 1) % 12] + ' | Duración: ' + t.duracion + ' mes(es)'"
+                         [attr.aria-label]="t.nombre + ' | Mes: ' + mes + ' | Inicio: ' + meses[t.inicio] + ' | Fin: ' + meses[(t.inicio + t.duracion - 1) % 12] + ' | Duración: ' + t.duracion + ' mes(es)'"
+                         style="height: 16px; border-radius: 8px; margin: 4px 0; cursor: help;">
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
         <div class="modal-footer">

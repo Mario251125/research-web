@@ -1,49 +1,98 @@
-# TODO: Implementar Diagrama de Gantt para Proyectos de Investigación
+# Research Project Management System - Implementation Plan
 
-## Análisis del Problema
-El componente de proyectos actualmente tiene una estructura básica para mostrar proyectos, pero carece de un diagrama de Gantt funcional que permita visualizar el cronograma de tareas de cada proyecto.
+## Overview
+This is a comprehensive Angular-based research project management system for San Martin University that handles project registration, validation, and management for research initiatives.
 
-## Tareas Pendientes
+## Current Status Analysis
 
-### 1. Backend/API
-- [ ] Crear endpoint para obtener datos del cronograma de tareas por proyecto
-- [ ] Implementar modelo de datos para tareas con fechas de inicio/fin
-- [ ] Agregar servicio para calcular duración de tareas
+### Files Analyzed:
+- `src/app/models/proyecto.models.ts` - Data models for projects, researchers, students, etc.
+- `src/app/components/proyecto-form/proyecto-form.component.ts` - Main project form component
+- `src/app/validators/proyecto.validators.ts` - Custom validation rules
 
-### 2. Frontend - Componente TypeScript
-- [ ] Refactorizar el método `get tareas()` para usar datos reales del API
-- [ ] Implementar servicio para obtener cronograma desde backend
-- [ ] Agregar loading states mientras se cargan los datos
-- [ ] Implementar manejo de errores para fallos en la carga de datos
+### Identified Issues:
+1. **Form Structure Mismatch**: The form structure in `proyecto-form.component.ts` doesn't match the actual `Proyecto` model structure
+2. **Missing FormArrays**: Critical arrays like `investigadores`, `estudiantes`, `lugaresEjecucion`, etc. are not properly implemented
+3. **Validation Gaps**: Some model fields lack corresponding form validation
+4. **Data Mapping Issues**: Patch methods don't correctly map to the model structure
 
-### 3. Frontend - Template HTML
-- [ ] Reemplazar el HTML estático del Gantt con un componente dinámico
-- [ ] Implementar responsive design para el diagrama de Gantt
-- [ ] Agregar tooltips para mostrar detalles de cada tarea
-- [ ] Implementar zoom in/out para el diagrama
+## Implementation Plan
 
-### 4. Estilos CSS
-- [ ] Crear estilos específicos para el diagrama de Gantt
-- [ ] Implementar colores diferenciados por tipo de tarea
-- [ ] Agregar animaciones para transiciones suaves
-- [ ] Asegurar compatibilidad con tema oscuro
+### Phase 1: Fix Form Structure (Priority: HIGH)
+- [ ] Update `proyecto-form.component.ts` to match actual `Proyecto` model
+- [ ] Implement missing FormArrays for:
+  - `investigadores` (Investigador[])
+  - `estudiantes` (Estudiante[])
+  - `lugaresEjecucion` (LugarEjecucion[])
+  - `resultadosEsperados` (ResultadoEsperado[])
+  - `presupuestos` (Presupuesto[])
+  - `impactos` (Impacto[])
+  - `actividades` (Actividad[])
+- [ ] Update form initialization to include all required fields
 
-### 5. Funcionalidades Adicionales
-- [ ] Permitir edición de fechas de tareas desde el Gantt
-- [ ] Agregar drag & drop para reordenar tareas
-- [ ] Implementar exportación del Gantt a PDF/imagen
-- [ ] Agregar filtros por estado de tarea
+### Phase 2: Add Missing Validators (Priority: HIGH)
+- [ ] Create validators for:
+  - Investigador fields (email, phone, identification)
+  - Estudiante fields (email, phone, identification)
+  - LugarEjecucion required fields
+  - ResultadoEsperado fields
+  - Presupuesto positive values
+  - Impacto fields
+  - Actividad date ranges
 
-### 6. Testing
-- [ ] Escribir tests unitarios para el servicio de cronograma
-- [ ] Implementar tests de integración para el componente
-- [ ] Verificar responsive design en diferentes dispositivos
+### Phase 3: Implement Proper Data Mapping (Priority: MEDIUM)
+- [ ] Fix `patchFormValues()` method to correctly map Proyecto data
+- [ ] Update `prepareFormData()` to handle complex objects
+- [ ] Ensure file uploads work with FormData
 
-## Dependencias Necesarias
-- Librería de gráficos (Chart.js o D3.js para Gantt más avanzado)
-- Servicio de exportación (jsPDF o html2canvas)
+### Phase 4: UI/UX Enhancements (Priority: MEDIUM)
+- [ ] Create dynamic form sections for arrays
+- [ ] Add "Add/Remove" buttons for array items
+- [ ] Implement proper error messages
+- [ ] Add loading states for form submissions
 
-## Notas Técnicas
-- El componente actual usa Bootstrap modals - considerar mantener consistencia
-- Los datos de ejemplo deben ser reemplazados por llamadas al API real
-- Considerar usar una librería especializada como `angular-gantt` o `dhtmlx-gantt` para funcionalidades avanzadas
+### Phase 5: Testing & Validation (Priority: LOW)
+- [ ] Test form validation for all fields
+- [ ] Test data mapping for create/edit modes
+- [ ] Test file uploads
+- [ ] Test form submission
+
+## Detailed Implementation Steps
+
+### Step 1: Fix Form Structure
+```typescript
+// Update initializeForm() to include:
+- investigadores: FormArray with proper Investigador structure
+- estudiantes: FormArray with proper Estudiante structure
+- lugaresEjecucion: FormArray with LugarEjecucion structure
+- resultadosEsperados: FormArray with ResultadoEsperado structure
+- presupuestos: FormArray with Presupuesto structure
+- impactos: FormArray with Impacto structure
+- actividades: FormArray with Actividad structure
+```
+
+### Step 2: Add Missing Form Controls
+- Add missing fields like `objetivosEspecificos`, `metodologia`, etc.
+- Ensure all Proyecto model properties have corresponding form controls
+
+### Step 3: Update Validation Rules
+- Add validation for nested objects (Investigador, Estudiante, etc.)
+- Implement custom validators for complex validation rules
+- Add async validators for unique email/identification checks
+
+### Step 4: Fix Data Mapping
+- Update patchFormValues() to correctly map all Proyecto properties
+- Ensure prepareFormData() serializes complex objects correctly
+- Handle file attachments properly
+
+## Next Steps
+1. Start with Phase 1 - fixing the form structure
+2. Create proper FormArray implementations
+3. Add missing validators
+4. Test the complete flow
+
+## Files to Modify:
+1. `src/app/components/proyecto-form/proyecto-form.component.ts` - Main fixes
+2. `src/app/validators/proyecto.validators.ts` - Additional validators
+3. `src/app/components/proyecto-form/proyecto-form.component.html` - Update template
+4. Potentially create new sub-components for complex arrays

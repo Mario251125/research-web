@@ -1,231 +1,362 @@
-import { Component, OnInit, ChangeDetectorRef, AfterViewInit, ViewChild, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ProyectoService } from './services/proyecto.service';
 import { HttpClientModule } from '@angular/common/http';
-
-interface Proyecto {
-  codigo: string;
-  titulo: string;
-  estado: string;
-  areaConocimiento: string;
-  caracteristicas: string;
-  objetivoGeneral: string;
-  objetivosEspecificos: string;
-  resumen: string;
-  fechaInicio: string;
-  fechaFin: string;
-  presupuesto?: number;
-  investigadorPrincipal: {
-    nroIdentificacion: string;
-    nombresApellidos: string;
-    horasDedicacion: number;
-  };
-  cronograma: { nombre: string; fechaInicio: string; fechaFin: string }[];
-}
-
-interface Tarea {
-  nombre: string;
-  inicio: number; // month index 0-6
-  duracion: number; // in months
-  color: string;
-}
+import { ProyectoService } from './services/proyecto.service';
+import { Proyecto, ProyectoResponse } from './models/proyecto.model';
+import { GanttChartComponent } from './components/gantt-chart/gantt-chart.component';
 
 @Component({
   selector: 'app-proyectos',
-  standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
   templateUrl: './proyectos.component.html',
-  styleUrls: ['./proyectos.component.css']
+  styleUrls: ['./proyectos.component.css'],
+  standalone: true,
+  imports: [CommonModule, FormsModule, HttpClientModule, GanttChartComponent]
 })
-export class ProyectosComponent implements OnInit, AfterViewInit {
+export class ProyectosComponent implements OnInit {
   proyectos: Proyecto[] = [];
-  selectedProyecto: Proyecto | null = null;
-  selectedTab: string = 'general';
   filteredProyectos: Proyecto[] = [];
-
+  selectedProyecto: Proyecto | null = null;
+  
+  // Filter properties
   filterSede: string = '';
   filterFacultad: string = '';
   filterPrograma: string = '';
   filterGrupoInvestigacion: string = '';
+  filterTipoInvestigacion: string = '';
+  filterLineaInvestigacion: string = '';
+  filterAlcance: string = '';
+  filterPresupuestoMin: number = 0;
   filterCodigo: string = '';
   filterNombre: string = '';
+  filterTipoInvestigacionTable: string = '';
+  filterLineaInvestigacionTable: string = '';
   filterEstado: string = '';
+  filterPresupuesto: number = 0;
   filterFechaInicio: string = '';
   filterFechaFin: string = '';
+  
+  // Dropdown options
+  sedes: string[] = ['Sede Principal', 'Sede Norte', 'Sede Sur', 'Sede Occidente'];
+  facultades: string[] = ['Ingeniería', 'Ciencias', 'Humanidades', 'Medicina', 'Derecho', 'Economía'];
+  programas: string[] = ['Ingeniería de Sistemas', 'Medicina', 'Psicología', 'Derecho', 'Administración', 'Contaduría'];
+  grupoInvestigacionOptions: string[] = ['GIRI', 'GIC', 'GIBIO', 'GIECO', 'GITE'];
+  tiposInvestigacion: string[] = ['Básica', 'Aplicada', 'Desarrollo Tecnológico', 'Innovación'];
+  lineasInvestigacion: string[] = ['Inteligencia Artificial', 'Biotecnología', 'Energías Renovables', 'Educación', 'Salud Pública'];
+  alcancesGeograficos: string[] = ['Local', 'Regional', 'Nacional', 'Internacional'];
+  estadosProyecto: string[] = ['En formulación', 'En ejecución', 'Finalizado', 'Cancelado'];
+  
+  // Modal properties
+  selectedTab: string = 'identificacion';
+  showGanttModal: boolean = false;
+  
+  // Gantt chart properties
+  meses: string[] = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  tareas: any[] = [];
+  
+  constructor(private proyectoService: ProyectoService) { }
 
-  sedes: string[] = ['Sede 1', 'Sede 2', 'Sede 3']; // Example sedes, replace with real data
-  facultades: string[] = ['Facultad 1', 'Facultad 2', 'Facultad 3']; // Example facultades
-  programas: string[] = ['Programa 1', 'Programa 2', 'Programa 3']; // Example programas
-  grupoInvestigacionOptions: string[] = ['Grupo 1', 'Grupo 2', 'Grupo 3', 'Grupo 4', 'Grupo 5']; // Example grupos de investigación
-
-  @ViewChild('projectModal', { static: true }) projectModalRef!: ElementRef;
-  private projectModalInstance: any;
-
-  @ViewChild('ganttModal', { static: true }) ganttModalRef!: ElementRef;
-  private ganttModalInstance: any;
-
-  private isBrowser: boolean;
-
-  meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio'];
-
-  constructor(private cdr: ChangeDetectorRef, @Inject(PLATFORM_ID) private platformId: Object) {
-    this.isBrowser = isPlatformBrowser(this.platformId);
+  ngOnInit(): void {
+    this.loadProyectos();
   }
 
-  ngOnInit() {
+  loadProyectos(): void {
+    this.proyectoService.getProyectos().subscribe(
+      (response: ProyectoResponse) => {
+        this.proyectos = response.data || [];
+        this.filteredProyectos = [...this.proyectos];
+        this.initializeTareas();
+        // If API returns empty data, fallback to mock to showcase the table and tabs
+        if (!this.proyectos.length) {
+          this.loadMockData();
+        }
+      },
+      (error) => {
+        console.error('Error loading proyectos:', error);
+        // Load mock data if service fails
+        this.loadMockData();
+      }
+    );
+  }
+
+  loadMockData(): void {
     this.proyectos = [
       {
-        codigo: 'PYI-2025-01',
-        titulo: 'Proyecto de investigación ejemplo',
-        estado: 'Pendiente',
-        areaConocimiento: 'Ingeniería',
-        caracteristicas: 'Características del proyecto ejemplo',
-        objetivoGeneral: 'Objetivo general ejemplo',
-        objetivosEspecificos: 'Objetivos específicos ejemplo',
-        resumen: 'Resumen del proyecto ejemplo',
-        fechaInicio: '2025-01-01',
-        fechaFin: '2025-07-31',
+        id: 1,
+        codigo: 'PRJ-2024-001',
+        titulo: 'Desarrollo de Sistema de Gestión Académica',
+        tipoInvestigacion: 'Aplicada',
+        lineaInvestigacion: 'Inteligencia Artificial',
+        estado: 'En ejecución',
+        presupuesto: 150000000,
+        fechaInicio: '2024-01-15',
+        fechaFin: '2024-12-15',
+        sede: 'Sede Principal',
+        facultad: 'Ingeniería',
+        programa: 'Ingeniería de Sistemas',
+        grupoInvestigacion: 'GIRI',
+        alcanceGeografico: 'Nacional',
+        areaConocimiento: 'Ingeniería de Software',
+        caracteristicas: 'Proyecto de desarrollo tecnológico',
+        resumen: 'Desarrollo de un sistema integral para la gestión académica de la universidad',
+        objetivoGeneral: 'Implementar un sistema de gestión académica eficiente',
+        objetivosEspecificos: ['Análisis de requisitos', 'Diseño del sistema', 'Implementación', 'Pruebas'],
+        metodologia: 'Metodología ágil Scrum',
+        poblacionObjetivo: 'Estudiantes y docentes de la universidad',
+        palabrasClave: ['gestión académica', 'software', 'educación'],
+        impactoEsperado: 'Mejora en la eficiencia de procesos académicos',
         investigadorPrincipal: {
+          nombresApellidos: 'Dr. Juan Pérez García',
           nroIdentificacion: '123456789',
-          nombresApellidos: 'Juan Pérez',
-          horasDedicacion: 20
+          correoElectronico: 'jperez@university.edu.co'
         },
-        cronograma: [
-          { nombre: 'Tarea 1', fechaInicio: '2025-01-01', fechaFin: '2025-02-15' },
-          { nombre: 'Tarea 2', fechaInicio: '2025-02-01', fechaFin: '2025-04-30' },
-          { nombre: 'Tarea 3', fechaInicio: '2025-03-01', fechaFin: '2025-04-15' },
-          { nombre: 'Tarea 4', fechaInicio: '2025-04-01', fechaFin: '2025-05-31' },
-          { nombre: 'Tarea 5', fechaInicio: '2025-05-01', fechaFin: '2025-06-30' },
-          { nombre: 'Tarea 6', fechaInicio: '2025-06-15', fechaFin: '2025-07-31' },
-          { nombre: 'Tarea 7', fechaInicio: '2025-07-01', fechaFin: '2025-07-31' }
+        equipoInvestigacion: [
+          { nombre: 'Dra. María González', rol: 'Coordinadora', institucion: 'Universidad' },
+          { nombre: 'Ing. Carlos López', rol: 'Desarrollador', institucion: 'Universidad' }
+        ],
+        fuentesFinanciacion: ['Recursos propios', 'MinCiencias'],
+        avance: 45,
+        productos: [
+          { tipo: 'Artículo', titulo: 'Sistema de Gestión Académica', estado: 'En proceso', fecha: '2024-08-01' }
         ]
+      },
+      {
+        id: 2,
+        codigo: 'PRJ-2024-002',
+        titulo: 'Investigación en Biotecnología Agrícola',
+        tipoInvestigacion: 'Básica',
+        lineaInvestigacion: 'Biotecnología',
+        estado: 'En formulación',
+        presupuesto: 250000000,
+        fechaInicio: '2024-03-01',
+        fechaFin: '2025-03-01',
+        sede: 'Sede Norte',
+        facultad: 'Ciencias',
+        programa: 'Biología',
+        grupoInvestigacion: 'GIBIO',
+        alcanceGeografico: 'Regional',
+        areaConocimiento: 'Biotecnología',
+        caracteristicas: 'Investigación aplicada en agricultura',
+        resumen: 'Desarrollo de nuevas técnicas biotecnológicas para mejorar cultivos',
+        objetivoGeneral: 'Mejorar la productividad agrícola mediante biotecnología',
+        objetivosEspecificos: ['Estudio de genomas', 'Desarrollo de variedades', 'Pruebas de campo'],
+        metodologia: 'Investigación experimental',
+        poblacionObjetivo: 'Agricultores de la región',
+        palabrasClave: ['biotecnología', 'agricultura', 'cultivos'],
+        impactoEsperado: 'Incremento en la productividad agrícola regional',
+        investigadorPrincipal: {
+          nombresApellidos: 'Dra. Ana Rodríguez',
+          nroIdentificacion: '987654321',
+          correoElectronico: 'arodriguez@university.edu.co'
+        },
+        equipoInvestigacion: [
+          { nombre: 'Dr. Luis Martínez', rol: 'Investigador', institucion: 'Universidad' }
+        ],
+        fuentesFinanciacion: ['Ministerio de Agricultura', 'Recursos propios'],
+        avance: 15,
+        productos: []
       }
     ];
-    this.filteredProyectos = this.proyectos;
+    this.filteredProyectos = [...this.proyectos];
+    this.initializeTareas();
   }
 
-  applyFilters() {
-    this.filteredProyectos = this.proyectos.filter(proyecto => {
-      const matchSede = this.filterSede ? proyecto.areaConocimiento === this.filterSede : true;
-      const matchFacultad = this.filterFacultad ? proyecto.areaConocimiento === this.filterFacultad : true;
-      const matchPrograma = this.filterPrograma ? proyecto.areaConocimiento === this.filterPrograma : true;
-
-      const matchCodigo = proyecto.codigo.toLowerCase().includes(this.filterCodigo.toLowerCase());
-      const matchNombre = proyecto.titulo.toLowerCase().includes(this.filterNombre.toLowerCase());
-      const matchEstado = proyecto.estado.toLowerCase().includes(this.filterEstado.toLowerCase());
-
-      const fechaInicioFilter = this.filterFechaInicio ? new Date(this.filterFechaInicio) : null;
-      const fechaFinFilter = this.filterFechaFin ? new Date(this.filterFechaFin) : null;
-      const proyectoFechaInicio = new Date(proyecto.fechaInicio);
-      const proyectoFechaFin = new Date(proyecto.fechaFin);
-
-      const matchFechaInicio = fechaInicioFilter ? proyectoFechaInicio >= fechaInicioFilter : true;
-      const matchFechaFin = fechaFinFilter ? proyectoFechaFin <= fechaFinFilter : true;
-
-      return matchSede && matchFacultad && matchPrograma && matchCodigo && matchNombre && matchEstado && matchFechaInicio && matchFechaFin;
-    });
-  }
-
-  async ngAfterViewInit() {
-    console.log('ngAfterViewInit called, isBrowser:', this.isBrowser);
-    console.log('projectModalRef:', this.projectModalRef);
-    console.log('ganttModalRef:', this.ganttModalRef);
-    console.log('document.getElementById("projectModal"):', document.getElementById('projectModal'));
-    console.log('document.querySelector("#ganttModal"):', document.querySelector('#ganttModal'));
-    
-    if (this.isBrowser) {
-      try {
-        const { Modal } = await import('bootstrap');
-        console.log('Bootstrap Modal imported successfully');
-        
-        if (this.projectModalRef) {
-          console.log('projectModalRef.nativeElement:', this.projectModalRef.nativeElement);
-          this.projectModalInstance = new Modal(this.projectModalRef.nativeElement);
-        } else {
-          console.error('projectModalRef is undefined');
-        }
-        
-        if (this.ganttModalRef) {
-          console.log('ganttModalRef.nativeElement:', this.ganttModalRef.nativeElement);
-          this.ganttModalInstance = new Modal(this.ganttModalRef.nativeElement);
-        } else {
-          console.error('ganttModalRef is undefined');
-        }
-        
-        console.log('Modal instances initialized:', {
-          projectModalInstance: this.projectModalInstance,
-          ganttModalInstance: this.ganttModalInstance
-        });
-      } catch (error) {
-        console.error('Error initializing modals:', error);
+  initializeTareas(): void {
+    this.tareas = [
+      {
+        nombre: 'Fase 1: Investigación',
+        inicio: 0,
+        duracion: 3,
+        color: '#3498db'
+      },
+      {
+        nombre: 'Fase 2: Desarrollo',
+        inicio: 3,
+        duracion: 4,
+        color: '#2ecc71'
+      },
+      {
+        nombre: 'Fase 3: Implementación',
+        inicio: 7,
+        duracion: 3,
+        color: '#f39c12'
+      },
+      {
+        nombre: 'Fase 4: Evaluación',
+        inicio: 10,
+        duracion: 2,
+        color: '#e74c3c'
       }
-    } else {
-      console.log('Not in browser, skipping modal initialization');
-    }
+    ];
   }
 
-  openModal(proyecto: Proyecto) {
-    if (this.isBrowser) {
-      this.selectedProyecto = proyecto;
-      this.projectModalInstance.show();
-    }
-  }
-
-  closeModal() {
-    if (this.isBrowser) {
-      this.projectModalInstance.hide();
-      this.selectedProyecto = null;
-    }
-  }
-
-  openGanttModal() {
-    console.log('openGanttModal called, isBrowser:', this.isBrowser);
-    if (this.isBrowser) {
-      console.log('openGanttModal called, ganttModalInstance:', this.ganttModalInstance);
-      this.ganttModalInstance.show();
-    } else {
-      console.log('Not in browser, skipping modal show');
-    }
-  }
-
-  closeGanttModal() {
-    if (this.isBrowser) {
-      this.ganttModalInstance.hide();
-    }
-  }
-
-  get tareas(): Tarea[] {
-    if (!this.selectedProyecto) {
-      return [];
-    }
-    const colors = ['#b39ddb', '#80cbc4', '#e6b86a', '#f48fb1', '#90caf9', '#ef9a9a', '#a5d6a7'];
-    return this.selectedProyecto.cronograma.map((tarea, index) => {
-      const inicioDate = new Date(tarea.fechaInicio);
-      const finDate = new Date(tarea.fechaFin);
-      const inicio = inicioDate.getMonth(); // 0-based month index
-      // Calculate duration in months, rounding up partial months
-      let duracion = finDate.getMonth() - inicio + 1;
-      if (duracion <= 0) duracion = 1;
-      return {
-        nombre: tarea.nombre,
-        inicio,
-        duracion,
-        color: colors[index % colors.length]
-      };
+  applyFilters(): void {
+    this.filteredProyectos = this.proyectos.filter(proyecto => {
+      const matchesSede = !this.filterSede || proyecto.sede === this.filterSede;
+      const matchesFacultad = !this.filterFacultad || proyecto.facultad === this.filterFacultad;
+      const matchesPrograma = !this.filterPrograma || proyecto.programa === this.filterPrograma;
+      const matchesGrupo = !this.filterGrupoInvestigacion || proyecto.grupoInvestigacion === this.filterGrupoInvestigacion;
+      const matchesTipo = !this.filterTipoInvestigacion || proyecto.tipoInvestigacion === this.filterTipoInvestigacion;
+      const matchesLinea = !this.filterLineaInvestigacion || proyecto.lineaInvestigacion === this.filterLineaInvestigacion;
+      const matchesAlcance = !this.filterAlcance || proyecto.alcanceGeografico === this.filterAlcance;
+      const matchesPresupuestoMin = !this.filterPresupuestoMin || proyecto.presupuesto >= this.filterPresupuestoMin;
+      const matchesCodigo = !this.filterCodigo || proyecto.codigo.toLowerCase().includes(this.filterCodigo.toLowerCase());
+      const matchesNombre = !this.filterNombre || proyecto.titulo.toLowerCase().includes(this.filterNombre.toLowerCase());
+      const matchesTipoTable = !this.filterTipoInvestigacionTable || proyecto.tipoInvestigacion === this.filterTipoInvestigacionTable;
+      const matchesLineaTable = !this.filterLineaInvestigacionTable || proyecto.lineaInvestigacion.toLowerCase().includes(this.filterLineaInvestigacionTable.toLowerCase());
+      const matchesEstado = !this.filterEstado || proyecto.estado === this.filterEstado;
+      const matchesPresupuesto = !this.filterPresupuesto || proyecto.presupuesto === this.filterPresupuesto;
+      
+      let matchesFechaInicio = true;
+      let matchesFechaFin = true;
+      
+      if (this.filterFechaInicio && proyecto.fechaInicio) {
+        matchesFechaInicio = new Date(proyecto.fechaInicio) >= new Date(this.filterFechaInicio);
+      }
+      
+      if (this.filterFechaFin && proyecto.fechaFin) {
+        matchesFechaFin = new Date(proyecto.fechaFin) <= new Date(this.filterFechaFin);
+      }
+      
+      return matchesSede && matchesFacultad && matchesPrograma && matchesGrupo && 
+             matchesTipo && matchesLinea && matchesAlcance && matchesPresupuestoMin &&
+             matchesCodigo && matchesNombre && matchesTipoTable && matchesLineaTable &&
+             matchesEstado && matchesPresupuesto && matchesFechaInicio && matchesFechaFin;
     });
   }
 
-  getColor(index: number): string {
-    const colors = ['#b39ddb', '#80cbc4', '#e6b86a', '#f48fb1', '#90caf9', '#ef9a9a', '#a5d6a7'];
-    return colors[index % colors.length];
+  clearFilters(): void {
+    this.filterSede = '';
+    this.filterFacultad = '';
+    this.filterPrograma = '';
+    this.filterGrupoInvestigacion = '';
+    this.filterTipoInvestigacion = '';
+    this.filterLineaInvestigacion = '';
+    this.filterAlcance = '';
+    this.filterPresupuestoMin = 0;
+    this.filterCodigo = '';
+    this.filterNombre = '';
+    this.filterTipoInvestigacionTable = '';
+    this.filterLineaInvestigacionTable = '';
+    this.filterEstado = '';
+    this.filterPresupuesto = 0;
+    this.filterFechaInicio = '';
+    this.filterFechaFin = '';
+    this.filteredProyectos = [...this.proyectos];
   }
 
-  getStartColumn(tarea: Tarea): number {
-    return tarea.inicio + 2; // +2 because grid columns start at 2 (1 is for task label)
+  openModal(proyecto: Proyecto): void {
+    this.selectedProyecto = proyecto;
+    this.selectedTab = 'identificacion';
   }
 
-  getEndColumn(tarea: Tarea): number {
-    return tarea.inicio + tarea.duracion + 2; // +2 to cover the month span correctly
+  closeModal(): void {
+    this.selectedProyecto = null;
+  }
+
+  openGanttModal(): void {
+    this.showGanttModal = true;
+  }
+
+  closeGanttModal(): void {
+    this.showGanttModal = false;
+  }
+
+  // Guarda el informe de avance (observaciones y fecha) usando el servicio
+  saveInformeAvance(observaciones: string, fecha: string): void {
+    if (!this.selectedProyecto || !this.selectedProyecto.id) {
+      console.warn('No hay proyecto seleccionado o el ID no es válido');
+      return;
+    }
+
+    const payload: any = {
+      informeAvance: {
+        observaciones: observaciones?.trim() || '',
+        fecha: fecha || ''
+      }
+    };
+
+    this.proyectoService.updateProyecto(this.selectedProyecto.id, payload).subscribe({
+      next: (updated: any) => {
+        // Actualiza el estado local para reflejar los cambios en la UI
+        (this.selectedProyecto as any).informeAvance = payload.informeAvance;
+        console.log('Informe de avance actualizado', updated);
+        alert('Informe de avance guardado correctamente');
+      },
+      error: (error) => {
+        console.error('Error al guardar el informe de avance:', error);
+        alert('No fue posible guardar el informe de avance.');
+      }
+    });
+  }
+
+  getEstadoClass(estado: string): string {
+    switch (estado) {
+      case 'En formulación':
+        return 'bg-warning text-dark';
+      case 'En ejecución':
+        return 'bg-primary text-white';
+      case 'Finalizado':
+        return 'bg-success text-white';
+      case 'Cancelado':
+        return 'bg-danger text-white';
+      default:
+        return 'bg-secondary text-white';
+    }
+  }
+
+  calculateDuration(fechaInicio: string, fechaFin: string): string {
+    if (!fechaInicio || !fechaFin) return '0 días';
+    
+    const inicio = new Date(fechaInicio);
+    const fin = new Date(fechaFin);
+    const diffTime = Math.abs(fin.getTime() - inicio.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffMonths = Math.ceil(diffDays / 30);
+    
+    if (diffMonths < 1) {
+      return `${diffDays} días`;
+    } else if (diffMonths === 1) {
+      return '1 mes';
+    } else {
+      return `${diffMonths} meses`;
+    }
+  }
+
+  formatDate(date: string): string {
+    if (!date) return '';
+    const d = new Date(date);
+    return d.toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+  }
+
+  getProgress(proyecto: Proyecto): number {
+    if (!proyecto.fechaInicio || !proyecto.fechaFin) return 0;
+    
+    const inicio = new Date(proyecto.fechaInicio);
+    const fin = new Date(proyecto.fechaFin);
+    const hoy = new Date();
+    
+    if (hoy < inicio) return 0;
+    if (hoy > fin) return 100;
+    
+    const total = fin.getTime() - inicio.getTime();
+    const actual = hoy.getTime() - inicio.getTime();
+    
+    return Math.round((actual / total) * 100);
+  }
+
+  getGanttBarStyle(tarea: any): any {
+    const left = (tarea.inicio / 12) * 100;
+    const width = (tarea.duracion / 12) * 100;
+    
+    return {
+      left: `${left}%`,
+      width: `${width}%`,
+      backgroundColor: tarea.color
+    };
   }
 }

@@ -1,0 +1,51 @@
+<div class="gantt-container">
+  <div class="gantt-header">
+    <h3>Diagrama de Gantt Interactivo</h3>
+    <div class="gantt-controls">
+      <button mat-icon-button (click)="refresh()" matTooltip="Refrescar">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button mat-icon-button (click)="exportToImage()" matTooltip="Exportar imagen">
+        <mat-icon>download</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="gantt-content">
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando diagrama de Gantt...</p>
+    </div>
+
+    <div *ngIf="error" class="error-container">
+      <mat-icon color="warn">error</mat-icon>
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!isLoading && !error && tasks.length > 0" class="gantt-chart-container">
+      <div #ganttContainer class="gantt-svg-container">
+        <svg #ganttSvg class="gantt-svg"></svg>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && !error && tasks.length === 0" class="empty-container">
+      <mat-icon>event_busy</mat-icon>
+      <p>No hay tareas para mostrar en el diagrama de Gantt</p>
+    </div>
+  </div>
+
+  <div class="gantt-legend">
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #4CAF50;"></div>
+      <span>Completado</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #2196F3;"></div>
+      <span>En progreso</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #FF9800;"></div>
+      <span>Pendiente</span>
+    </div>
+  </div>
+</div>
