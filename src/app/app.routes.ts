@@ -93,6 +93,7 @@ export const routes: Routes = [
     { path: 'consulta-tablas', component: ConsultaTablasComponent, canActivate: [AuthGuard] },
     { path: 'modulo-extension', component: ModuloExtensionComponent, canActivate: [AuthGuard] },
     { path: 'proyectos', component: ProyectosComponent, canActivate: [AuthGuard] },
+    { path: 'productos', loadComponent: () => import('./investigacion/productos/productos.component').then(m => m.ProductosComponent), canActivate: [AuthGuard] },
     { path: 'practicas-pasantias', component: PracticasPasantiasComponent, canActivate: [AuthGuard] },
     { path: 'convenios-form', component: ConveniosFormComponent, canActivate: [AuthGuard] },
     { path: 'convenios-docencia', component: ConveniosDocenciaComponent, canActivate: [AuthGuard] },

@@ -63,61 +63,71 @@
     <i class="fas fa-file-alt me-2"></i> Investigación
   </a>
   <div class="collapse show" id="investigationMenu">
-        <ul class="nav nav-pills flex-column ms-3">
-          <li *ngIf="!isInvestigador">
-            <a [routerLink]="'/grupos-investigacion'" class="nav-link text-white">
-              <i class="fas fa-users me-2"></i> Grupos de investigación
-            </a>
-          </li>
-          <li *ngIf="!isInvestigador">
-            <a [routerLink]="'/semilleros-investigacion'" class="nav-link text-white">
-              <i class="fas fa-users me-2"></i> Semilleros de investigación
-            </a>
-          </li>
-          <li *ngIf="!isInvestigador">
-            <a [routerLink]="'/gestion-semilleros'" class="nav-link text-white">
-              <i class="fas fa-users me-2"></i> Gestión semilleros
-            </a>
-          </li>
-          <li>
-            <a [routerLink]="'/registro-proyecto'" class="nav-link text-white">
-              <i class="fas fa-pencil-alt me-2"></i> Registro del proyecto
-            </a>
-          </li>
-          <li *ngIf="!isInvestigador">
-            <a [routerLink]="'/proyectos'" class="nav-link text-white">
-              <i class="fas fa-folder-open me-2"></i> Proyectos
-            </a>
-          </li>
-          <li>
-            <a [routerLink]="'/convocatorias'" class="nav-link text-white">
-              <i class="fas fa-list me-2"></i> Convocatoria
-            </a>
-            <ul class="nav nav-pills flex-column ms-3">
-              <li>
-                <a [routerLink]="'/apertura-convocatoria'" class="nav-link text-white">
-                  <i class="fas fa-pencil-alt me-2"></i> Registro convocatoria
-                </a>
-              </li>
-              <li>
-                <a [routerLink]="'/evaluacion-proyectos'" class="nav-link text-white">
-                  <i class="fas fa-check-circle me-2"></i> Evaluación de proyectos
-                </a>
-              </li>
-              <li *ngIf="!isInvestigador">
-                <a [routerLink]="'/asignacion-presupuestal'" class="nav-link text-white">
-                  <i class="fas fa-file-invoice-dollar me-2"></i> Asignación presupuestal
-                </a>
-              </li>
-              <li>
-                <a [routerLink]="'/actas-inicio'" class="nav-link text-white">
-                  <i class="fas fa-file-signature me-2"></i> Acta de inicio
-                </a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-    </div>
+    <ul class="nav nav-pills flex-column ms-3">
+      <li class="mt-2">
+        <span class="text-warning fw-bold">Procesos de convocatorias</span>
+      </li>
+      <li>
+        <a [routerLink]="'/apertura-convocatoria'" class="nav-link text-white">
+          <i class="fas fa-folder-plus me-2"></i> Definición y apertura de convocatorias
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="'/registro-proyecto'" class="nav-link text-white">
+          <i class="fas fa-pencil-alt me-2"></i> Registro de proyecto
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="'/evaluacion-proyectos'" class="nav-link text-white">
+          <i class="fas fa-check-circle me-2"></i> Evaluación de proyectos
+        </a>
+      </li>
+      <li *ngIf="!isInvestigador">
+        <a [routerLink]="'/asignacion-presupuestal'" class="nav-link text-white">
+          <i class="fas fa-file-invoice-dollar me-2"></i> Asignación presupuestal
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="'/actas-inicio'" class="nav-link text-white">
+          <i class="fas fa-file-signature me-2"></i> Generación y aprobación del acta de inicio
+        </a>
+      </li>
+
+      <li class="mt-3">
+        <span class="text-warning fw-bold">Creación, consulta y gestión</span>
+      </li>
+      <li *ngIf="!isInvestigador">
+        <a [routerLink]="'/grupos-investigacion'" class="nav-link text-white">
+          <i class="fas fa-users me-2"></i> Grupos de investigación
+        </a>
+      </li>
+      <li *ngIf="!isInvestigador">
+        <a [routerLink]="'/semilleros-investigacion'" class="nav-link text-white">
+          <i class="fas fa-users me-2"></i> Semilleros de investigación
+        </a>
+      </li>
+      <li *ngIf="!isInvestigador">
+        <a [routerLink]="'/grupos-investigacion'" class="nav-link text-white">
+          <i class="fas fa-users me-2"></i> Gestión semilleros de investigación
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="'/convocatorias'" class="nav-link text-white">
+          <i class="fas fa-list me-2"></i> Convocatorias
+        </a>
+      </li>
+      <li *ngIf="!isInvestigador">
+        <a [routerLink]="'/proyectos'" class="nav-link text-white">
+          <i class="fas fa-folder-open me-2"></i> Proyectos de investigación
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="'/productos'" class="nav-link text-white">
+          <i class="fas fa-box-open me-2"></i> Productos
+        </a>
+      </li>
+    </ul>
+  </div>
   </li>
 
         <!-- Extensión Modulo -->
