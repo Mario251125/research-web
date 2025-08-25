@@ -1,0 +1,150 @@
+:root {
+  --color-primario: #0a2e5c;
+  --color-secundario: #0f5fb3;
+  --color-borde: #e3e7ee;
+  --color-fondo: #f4f7fa;
+  --color-texto: #1a1a1a;
+}
+
+:host {
+  display: block;
+  background-color: var(--color-fondo);
+}
+
+.container-consultoria {
+  padding: 24px;
+}
+
+.header-container {
+  padding: 0 8px 16px;
+  text-align: center;
+}
+
+.header-container h2 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.main-tabs {
+  background: transparent;
+}
+
+/* Tarjetas */
+.filter-card,
+.list-card,
+.form-card {
+  border-radius: 16px;
+  border: 1px solid var(--color-borde);
+  box-shadow: 0 4px 10px rgba(10, 46, 92, 0.06);
+  margin-bottom: 16px;
+}
+
+/* ===== Listado ===== */
+.filter-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.search-field { grid-column: span 2; }
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+
+.placeholder-lista {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #667085;
+  padding: 24px;
+}
+
+/* ===== Stepper ===== */
+.stepper {
+  --mat-stepper-header-hover: rgba(15,95,179,0.08);
+}
+
+.step-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.step-form-grid .full-row {
+  grid-column: 1 / -1;
+}
+
+.rh-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.rh-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.tabla-recursos {
+  margin-top: 16px;
+}
+
+.step-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Botones */
+.btn-buscar, .btn-nuevo, .btn-siguiente {
+  background: var(--color-secundario);
+  color: #fff;
+}
+.btn-buscar:hover, .btn-nuevo:hover, .btn-siguiente:hover {
+  filter: brightness(1.05);
+}
+.btn-limpiar, .btn-cancelar {
+  border-color: var(--color-borde);
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+}
+
+/* Ajustes Material stepper (cosmético) */
+:host ::ng-deep .mat-step-header.cdk-focused,
+:host ::ng-deep .mat-step-header.cdk-program-focused {
+  background-color: rgba(15, 95, 179, 0.06);
+}
+
+:host ::ng-deep .mat-step-header .mat-step-icon {
+  background-color: rgba(0, 0, 0, 0.26);
+}
+
+:host ::ng-deep .mat-step-header .mat-step-icon-selected,
+:host ::ng-deep .mat-step-header .mat-step-icon-state-done {
+  background-color: var(--color-primario) !important;
+  transform: scale(1.1);
+  transition: transform 0.15s ease-in-out;
+}
+
+:host ::ng-deep .mat-step-header .mat-step-icon-selected .mat-step-icon-content,
+:host ::ng-deep .mat-step-header .mat-step-icon-state-done .mat-step-icon-content {
+  font-size: 14px;
+}
+
+
+

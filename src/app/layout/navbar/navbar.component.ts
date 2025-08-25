@@ -29,32 +29,33 @@ export class NavbarComponent {
     private authService: AuthService,
     private elementRef: ElementRef
   ) {
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe((event: NavigationEnd) => {
-      this.showNavbar = event.url !== '/login';
-    });
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.showNavbar = event.url !== '/login';
+      });
   }
 
   navigateTo(route: string): void {
     if (route === 'login') {
-      // Open SGD link in new tab
+      // Abrir SGD en una pestaña nueva
       window.open('https://fusm.sanmartin.edu.co/', '_blank');
       return;
     }
 
-    // Map route keys to actual routes
+    // Mapear claves del menú a rutas reales
     let actualRoute = route;
     if (route === 'investigacion') {
       actualRoute = '/apertura-convocatoria';
     } else if (route === 'extension') {
-      actualRoute = '/modulo-extension';
+      // 🔁 CAMBIO: enviar al módulo nuevo lazy-loaded
+      actualRoute = '/extension';
     }
 
-    // Set selected module for sidebar filtering
+    // Guardar selección de módulo (afecta el sidebar)
     this.moduleSelectionService.setSelectedModule(route);
 
-    // Navigate to route
+    // Navegar
     this.router.navigate([actualRoute]);
   }
 
@@ -96,7 +97,7 @@ export class NavbarComponent {
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
     const clickedInsideNavbar = this.elementRef.nativeElement.contains(target);
-    
+
     if (!clickedInsideNavbar) {
       this.closeAllDropdowns();
       return;

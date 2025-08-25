@@ -1,0 +1,272 @@
+<div class="container-consultoria">
+  <div class="header-container">
+    <h2>Gestión de Consultorías</h2>
+  </div>
+
+  <mat-tab-group class="main-tabs" [(selectedIndex)]="selectedTab">
+    <!-- ================== TAB 1: LISTADO ================== -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>view_list</mat-icon> Listado de Consultorías
+      </ng-template>
+
+      <div class="tab-content">
+        <mat-card class="filter-card">
+          <mat-card-content class="filter-container" [formGroup]="filtrosForm">
+            <mat-form-field appearance="outline" class="date-range-picker">
+              <mat-label>Fecha inicio (filtro)</mat-label>
+              <input matInput [matDatepicker]="fiF" formControlName="fechaInicioFiltro" />
+              <mat-datepicker-toggle matSuffix [for]="fiF"></mat-datepicker-toggle>
+              <mat-datepicker #fiF></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="date-range-picker">
+              <mat-label>Fecha fin (filtro)</mat-label>
+              <input matInput [matDatepicker]="ffF" formControlName="fechaFinFiltro" />
+              <mat-datepicker-toggle matSuffix [for]="ffF"></mat-datepicker-toggle>
+              <mat-datepicker #ffF></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="search-field">
+              <mat-label>Buscar</mat-label>
+              <input matInput formControlName="termino" placeholder="Nombre, entidad, responsable..." />
+              <button mat-icon-button matSuffix (click)="buscar()" matTooltip="Buscar">
+                <mat-icon>search</mat-icon>
+              </button>
+            </mat-form-field>
+
+            <div class="filter-actions">
+              <button mat-stroked-button class="btn-limpiar" (click)="limpiarFiltros()">Limpiar</button>
+              <button mat-raised-button class="btn-buscar" color="primary" (click)="buscar()">Buscar</button>
+              <button mat-raised-button class="btn-nuevo" color="primary" (click)="irANuevaConsultoria()">
+                <mat-icon>add</mat-icon> Nueva Consultoría
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="list-card">
+          <mat-card-content>
+            <table mat-table [dataSource]="consultoriasDataSource" class="mat-elevation-z1">
+
+              <ng-container matColumnDef="nombre">
+                <th mat-header-cell *matHeaderCellDef>Nombre</th>
+                <td mat-cell *matCellDef="let c">{{ c.nombre }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="entidad">
+                <th mat-header-cell *matHeaderCellDef>Entidad</th>
+                <td mat-cell *matCellDef="let c">{{ c.entidad }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="responsable">
+                <th mat-header-cell *matHeaderCellDef>Responsable</th>
+                <td mat-cell *matCellDef="let c">{{ c.responsable }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="fechaInicio">
+                <th mat-header-cell *matHeaderCellDef>Fecha Inicio</th>
+                <td mat-cell *matCellDef="let c">{{ c.fechaInicio | date:'dd/MM/yyyy' }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="fechaFin">
+                <th mat-header-cell *matHeaderCellDef>Fecha Fin</th>
+                <td mat-cell *matCellDef="let c">{{ c.fechaFin | date:'dd/MM/yyyy' }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumnsConsultorias"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumnsConsultorias;"></tr>
+            </table>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <!-- ================== TAB 2: NUEVA CONSULTORÍA ================== -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>assignment</mat-icon> Nueva Consultoría
+      </ng-template>
+
+      <div class="tab-content">
+        <mat-card class="form-card">
+          <mat-card-content>
+            <mat-horizontal-stepper #stepper [linear]="true" class="stepper">
+              <!-- ===== Paso 1: Información principal ===== -->
+              <mat-step [stepControl]="infoForm" label="Información principal">
+                <form [formGroup]="infoForm" class="step-form-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Nombre del proyecto</mat-label>
+                    <input matInput formControlName="nombre" />
+                    <mat-error *ngIf="infoForm.get('nombre')?.hasError('required')">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Entidad</mat-label>
+                    <input matInput formControlName="entidad" />
+                    <mat-error *ngIf="infoForm.get('entidad')?.hasError('required')">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Responsable</mat-label>
+                    <input matInput formControlName="responsable" />
+                    <mat-error *ngIf="infoForm.get('responsable')?.hasError('required')">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <!-- Fechas conectadas al FormGroup -->
+                  <mat-form-field appearance="outline">
+                    <mat-label>Fecha Inicio</mat-label>
+                    <input matInput [matDatepicker]="pickerInicio" formControlName="fechaInicio" />
+                    <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+                    <mat-datepicker #pickerInicio></mat-datepicker>
+                    <mat-error *ngIf="infoForm.get('fechaInicio')?.hasError('required')">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Fecha Fin</mat-label>
+                    <input matInput [matDatepicker]="pickerFin" formControlName="fechaFin" />
+                    <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+                    <mat-datepicker #pickerFin></mat-datepicker>
+                    <mat-error *ngIf="infoForm.get('fechaFin')?.hasError('required')">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-row">
+                    <mat-label>Objetivo</mat-label>
+                    <textarea matInput rows="3" formControlName="objetivo"></textarea>
+                    <mat-error *ngIf="infoForm.get('objetivo')?.invalid">Mínimo 10 caracteres</mat-error>
+                  </mat-form-field>
+                </form>
+
+                <div class="step-actions">
+                  <span></span>
+                  <div>
+                    <button mat-stroked-button class="btn-cancelar" (click)="regresarALista()">Cancelar</button>
+                    <button mat-raised-button class="btn-siguiente" color="primary" matStepperNext>
+                      Siguiente
+                    </button>
+                  </div>
+                </div>
+              </mat-step>
+
+              <!-- ===== Paso 2: Detalles ===== -->
+              <mat-step [stepControl]="detalleForm" label="Detalles y presupuesto">
+                <form [formGroup]="detalleForm" class="step-form-grid">
+                  <mat-form-field appearance="outline" class="full-row">
+                    <mat-label>Alcance</mat-label>
+                    <textarea matInput rows="2" formControlName="alcance"></textarea>
+                    <mat-error *ngIf="detalleForm.get('alcance')?.invalid">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-row">
+                    <mat-label>Entregables</mat-label>
+                    <textarea matInput rows="2" formControlName="entregables"></textarea>
+                    <mat-error *ngIf="detalleForm.get('entregables')?.invalid">Requerido</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Costo total</mat-label>
+                    <input matInput type="number" formControlName="costoTotal" />
+                    <mat-error *ngIf="detalleForm.get('costoTotal')?.invalid">Monto inválido</mat-error>
+                  </mat-form-field>
+                </form>
+
+                <div class="step-actions">
+                  <button mat-button matStepperPrevious>Atrás</button>
+                  <div>
+                    <button mat-stroked-button class="btn-cancelar" (click)="regresarALista()">Cancelar</button>
+                    <button mat-raised-button class="btn-siguiente" color="primary" matStepperNext>
+                      Siguiente
+                    </button>
+                  </div>
+                </div>
+              </mat-step>
+
+              <!-- ===== Paso 3: Recurso humano ===== -->
+              <mat-step label="Recurso humano">
+                <form [formGroup]="recursoHumanoForm" class="rh-form-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Nombre</mat-label>
+                    <input matInput formControlName="nombre" />
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Rol</mat-label>
+                    <input matInput formControlName="rol" />
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Horas</mat-label>
+                    <input matInput type="number" formControlName="horas" />
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Costo/Hora</mat-label>
+                    <input matInput type="number" formControlName="costoHora" />
+                  </mat-form-field>
+
+                  <div class="rh-actions">
+                    <button mat-stroked-button class="btn-limpiar" type="button" (click)="recursoHumanoForm.reset()">
+                      Limpiar
+                    </button>
+                    <button mat-raised-button color="primary" type="button" (click)="agregarRecurso()">
+                      <mat-icon>add</mat-icon> Agregar
+                    </button>
+                  </div>
+                </form>
+
+                <div class="tabla-recursos">
+                  <table mat-table [dataSource]="recursosHumanosDataSource" class="mat-elevation-z1">
+
+                    <ng-container matColumnDef="nombre">
+                      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+                      <td mat-cell *matCellDef="let e">{{ e.nombre }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="rol">
+                      <th mat-header-cell *matHeaderCellDef>Rol</th>
+                      <td mat-cell *matCellDef="let e">{{ e.rol }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="horas">
+                      <th mat-header-cell *matHeaderCellDef>Horas</th>
+                      <td mat-cell *matCellDef="let e">{{ e.horas }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="costoHora">
+                      <th mat-header-cell *matHeaderCellDef>Costo/Hora</th>
+                      <td mat-cell *matCellDef="let e">{{ e.costoHora | number:'1.0-2' }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="acciones">
+                      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+                      <td mat-cell *matCellDef="let e; let i = index">
+                        <button mat-icon-button matTooltip="Eliminar" (click)="eliminarRecurso(i)">
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                  </table>
+
+                  <mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,20]"></mat-paginator>
+                </div>
+
+                <div class="step-actions">
+                  <button mat-button matStepperPrevious>Atrás</button>
+                  <div>
+                    <button mat-stroked-button class="btn-cancelar" (click)="regresarALista()">Cancelar</button>
+                    <button mat-raised-button class="btn-siguiente" color="primary" (click)="guardarConsultoria()">
+                      Finalizar y Guardar
+                    </button>
+                  </div>
+                </div>
+              </mat-step>
+            </mat-horizontal-stepper>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

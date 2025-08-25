@@ -1,0 +1,199 @@
+<div class="graduados-container">
+  <header class="form-header">
+    <h2>Caracterización Institucional de Egresados</h2>
+    <p>Siga los pasos para completar la información del formulario.</p>
+  </header>
+
+  <mat-stepper linear #stepper>
+    <!-- PASO 1: Generalidades -->
+    <mat-step [stepControl]="generalidadesForm">
+      <form [formGroup]="generalidadesForm">
+        <ng-template matStepLabel>Generalidades</ng-template>
+        <div class="step-content">
+          <h3>Información General y Demográfica</h3>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Género</mat-label>
+              <mat-select formControlName="genero">
+                <mat-option *ngFor="let item of generos" [value]="item">{{item}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Estrato Socioeconómico</mat-label>
+              <mat-select formControlName="estrato">
+                <mat-option *ngFor="let item of estratos" [value]="item">{{item}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Rango de Edad</mat-label>
+              <mat-select formControlName="rangoEdad">
+                <mat-option *ngFor="let item of rangosEdad" [value]="item">{{item}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Nivel de Formación</mat-label>
+              <mat-select formControlName="nivelFormacion">
+                <mat-option *ngFor="let item of nivelesFormacion" [value]="item">{{item}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- PASO 2: Datos Institucionales y Geográficos -->
+    <mat-step [stepControl]="datosForm">
+      <form [formGroup]="datosForm">
+        <ng-template matStepLabel>Datos y Ubicación</ng-template>
+        <div class="step-content">
+          <h3>Actualización de Datos Institucionales</h3>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Nº de graduados de la institución</mat-label>
+              <input matInput type="number" formControlName="numGraduadosInstitucion">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Nº de graduados por programa</mat-label>
+              <input matInput type="number" formControlName="numGraduadosPrograma">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Nº de graduados en proyectos</mat-label>
+              <input matInput type="number" formControlName="numGraduadosProyectos">
+            </mat-form-field>
+          </div>
+          <h4 class="mt-4">Información Geográfica de Vivienda</h4>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>País</mat-label>
+              <input matInput formControlName="pais">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Departamento/Provincia/Estado</mat-label>
+              <input matInput formControlName="departamento">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Ciudad</mat-label>
+              <input matInput formControlName="ciudad">
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button mat-button matStepperPrevious>Atrás</button>
+          <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- PASO 3: Información Socioeconómica -->
+    <mat-step [stepControl]="socioeconomicoForm">
+        <form [formGroup]="socioeconomicoForm">
+            <ng-template matStepLabel>Situación Socioeconómica</ng-template>
+            <div class="step-content">
+                <h3>Información Laboral y de Ingresos</h3>
+                <div class="form-grid">
+                    <mat-form-field appearance="outline">
+                        <mat-label>% de Empleados</mat-label>
+                        <input matInput type="number" formControlName="porcentajeEmpleados">
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>% de Desempleados</mat-label>
+                        <input matInput type="number" formControlName="porcentajeDesempleados">
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>% de Independientes</mat-label>
+                        <input matInput type="number" formControlName="porcentajeIndependientes">
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Tipo de empresa</mat-label>
+                        <mat-select formControlName="tipoEmpresa">
+                            <mat-option *ngFor="let item of tiposEmpresa" [value]="item">{{item}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Tipo de cargo</mat-label>
+                        <mat-select formControlName="tipoCargo">
+                            <mat-option *ngFor="let item of tiposCargo" [value]="item">{{item}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Rango de ingresos</mat-label>
+                        <mat-select formControlName="rangoIngresos">
+                            <mat-option *ngFor="let item of rangosIngreso" [value]="item">{{item}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+             <div class="step-actions">
+                <button mat-button matStepperPrevious>Atrás</button>
+                <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+            </div>
+        </form>
+    </mat-step>
+
+    <!-- PASO 4: Reconocimientos -->
+    <mat-step [stepControl]="reconocimientosForm">
+        <form [formGroup]="reconocimientosForm">
+            <ng-template matStepLabel>Reconocimientos</ng-template>
+             <div class="step-content">
+                <h3>Reconocimientos y Distinciones</h3>
+                <div formArrayName="reconocimientos">
+                    <div *ngFor="let reconocimiento of reconocimientos.controls; let i=index" [formGroupName]="i" class="dynamic-item-container">
+                        <div class="form-grid">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Nombre del Reconocimiento</mat-label>
+                                <input matInput formControlName="nombre">
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>Facultad</mat-label>
+                                <input matInput formControlName="facultad">
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>Sede</mat-label>
+                                <input matInput formControlName="sede">
+                            </mat-form-field>
+                             <mat-form-field appearance="outline">
+                                <mat-label>Programa</mat-label>
+                                <input matInput formControlName="programa">
+                            </mat-form-field>
+                             <mat-form-field appearance="outline">
+                                <mat-label>% Graduados con distinción</mat-label>
+                                <input matInput type="number" formControlName="porcentajeDistincion">
+                            </mat-form-field>
+                        </div>
+                        <button mat-icon-button color="warn" (click)="removeReconocimiento(i)" type="button" aria-label="Eliminar reconocimiento">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </div>
+                <div class="dynamic-actions">
+                    <button mat-stroked-button color="primary" type="button" (click)="addReconocimiento()">
+                        <mat-icon>add</mat-icon> Agregar Reconocimiento
+                    </button>
+                </div>
+            </div>
+            <div class="step-actions">
+                <button mat-button matStepperPrevious>Atrás</button>
+                <button mat-raised-button color="primary" matStepperNext>Siguiente</button>
+            </div>
+        </form>
+    </mat-step>
+
+    <!-- PASO 5: Finalizar -->
+    <mat-step>
+      <ng-template matStepLabel>Finalizar</ng-template>
+      <div class="step-content summary-content">
+        <mat-icon class="summary-icon">check_circle</mat-icon>
+        <h3>Revisión y Envío</h3>
+        <p>Ha completado todos los pasos. Por favor, revise la información y haga clic en "Guardar Datos" para finalizar el registro.</p>
+      </div>
+      <div class="step-actions">
+        <button mat-button matStepperPrevious>Atrás</button>
+        <button mat-raised-button color="primary" (click)="onSubmit()">Guardar Datos</button>
+      </div>
+    </mat-step>
+
+  </mat-stepper>
+</div>

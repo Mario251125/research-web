@@ -1,0 +1,297 @@
+<div class="ece-wrap">
+  <header id="ece-hero" class="ece-hero">
+    <div class="hero-left">
+      <div class="title">Estrategias curriculares y extracurriculares</div>
+      <div class="subtitle">Registro institucional de iniciativas y participación estudiantil</div>
+    </div>
+
+    <div class="hero-kpis">
+      <div class="kpi">
+        <div class="kpi-number" [matBadge]="resumenTotalEstrategias()" matBadgeColor="warn">{{ resumenTotalEstrategias() }}</div>
+        <div class="kpi-label">Estrategias</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-number">{{ resumenTotalParticipantes() }}</div>
+        <div class="kpi-label">Participantes totales</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button id="btn-guardar-hero" (click)="guardar()">Guardar</button>
+      <button id="btn-limpiar-hero" (click)="limpiar()">Limpiar</button>
+    </div>
+  </header>
+
+  <mat-card class="card-datos">
+    <div class="section-title">Datos básicos</div>
+    <mat-card-content>
+      <form [formGroup]="form" class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de diligenciamiento</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="fechaDiligenciamiento">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Facultad</mat-label>
+          <mat-select formControlName="facultad">
+            <mat-option [value]="null">Seleccione</mat-option>
+            <mat-option *ngFor="let f of facultades" [value]="f">{{ f }}</mat-option>
+          </mat-select>
+          <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Programa</mat-label>
+          <mat-select formControlName="programa">
+            <mat-option [value]="null">Seleccione</mat-option>
+            <mat-option *ngFor="let p of programas" [value]="p">{{ p }}</mat-option>
+          </mat-select>
+          <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Sede</mat-label>
+          <mat-select formControlName="sede">
+            <mat-option [value]="null">Seleccione</mat-option>
+            <mat-option *ngFor="let s of sedes" [value]="s">{{ s }}</mat-option>
+          </mat-select>
+          <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Código unidad organizacional</mat-label>
+          <mat-select formControlName="unidadOrganizacional">
+            <mat-option [value]="null">Seleccione</mat-option>
+            <mat-option *ngFor="let u of unidadesOrganizacionales" [value]="u.codigo">{{ u.nombre }} — {{ u.codigo }}</mat-option>
+          </mat-select>
+          <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Semestre</mat-label>
+          <mat-select formControlName="semestre">
+            <mat-option [value]="null">Seleccione</mat-option>
+            <mat-option *ngFor="let s of semestres" [value]="s">{{ s }}</mat-option>
+          </mat-select>
+          <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-tab-group class="tabs"
+                 [selectedIndex]="activeTab() === 'curriculares' ? 0 : activeTab() === 'extracurriculares' ? 1 : 2"
+                 (selectedIndexChange)="cambiarTab($event === 0 ? 'curriculares' : $event === 1 ? 'extracurriculares' : 'listado')">
+
+    <mat-tab label="Curriculares">
+      <div class="section-subtitle">Registro de estrategias curriculares</div>
+
+      <mat-accordion multi>
+        <mat-expansion-panel *ngFor="let g of curriculares.controls; let i = index" [expanded]="i === 0">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ g.get('nombre')?.value || 'Nueva estrategia' }}</mat-panel-title>
+            <mat-panel-description>{{ g.get('numeroParticipantes')?.value ? (g.get('numeroParticipantes')?.value + ' participantes') : 'Sin participantes' }}</mat-panel-description>
+            <div class="header-actions">
+              <button class="btn-danger-ghost" (click)="eliminarEstrategiaCurricular(i); $event.stopPropagation()">Eliminar</button>
+            </div>
+          </mat-expansion-panel-header>
+
+          <div class="panel-grid" [formGroup]="g">
+            <mat-form-field appearance="outline">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="nombre">
+              <mat-error>Campo obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-row">
+              <mat-label>Descripción</mat-label>
+              <textarea matInput formControlName="descripcion" rows="3"></textarea>
+              <mat-error>Campo obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Número de participantes</mat-label>
+              <input matInput type="number" min="1" formControlName="numeroParticipantes">
+              <mat-error>Ingrese un número válido</mat-error>
+            </mat-form-field>
+
+            <div class="file-row">
+              <input id="files-cur-{{i}}" type="file" class="file-input" multiple (change)="cargarEvidencias($event, g)">
+              <label class="btn-file" for="files-cur-{{i}}">Elegir archivos</label>
+              <mat-chip-listbox *ngIf="(g.get('evidencias')?.value || []).length" class="chips">
+                <mat-chip-option *ngFor="let ev of g.get('evidencias')?.value">{{ ev }}</mat-chip-option>
+              </mat-chip-listbox>
+              <button class="btn-navy" (click)="agregarEstrategiaCurricular(); $event.stopPropagation()">Agregar estrategia curricular</button>
+            </div>
+          </div>
+
+          <div class="subheader">Participantes</div>
+          <div class="toolbar-sub">
+            <button class="btn-navy-ghost" (click)="agregarParticipante(i)">Agregar participante</button>
+          </div>
+
+          <div class="participantes" [formGroup]="g">
+            <div class="participante" *ngFor="let p of participantes(i).controls; let j = index" [formGroup]="p">
+              <div class="participante-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Perfil</mat-label>
+                  <mat-select formControlName="perfil">
+                    <mat-option [value]="null">Seleccione</mat-option>
+                    <mat-option *ngFor="let perf of perfilesParticipantes" [value]="perf">{{ perf }}</mat-option>
+                  </mat-select>
+                  <mat-error>Campo obligatorio</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Programa de estudio</mat-label>
+                  <mat-select formControlName="programaEstudio">
+                    <mat-option [value]="null">Seleccione</mat-option>
+                    <mat-option *ngFor="let prog of programas" [value]="prog">{{ prog }}</mat-option>
+                  </mat-select>
+                  <mat-error>Campo obligatorio</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Usuario</mat-label>
+                  <input matInput formControlName="usuario" placeholder="ID o correo">
+                  <mat-error>Campo obligatorio</mat-error>
+                </mat-form-field>
+
+                <button mat-icon-button color="warn" matTooltip="Eliminar participante" (click)="eliminarParticipante(i, j)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </mat-tab>
+
+    <mat-tab label="Extracurriculares">
+      <div class="section-subtitle">Registro de estrategias extracurriculares</div>
+
+      <mat-accordion multi>
+        <mat-expansion-panel *ngFor="let g of extracurriculares.controls; let i = index" [expanded]="i === 0">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ g.get('nombre')?.value || 'Nueva estrategia' }}</mat-panel-title>
+            <mat-panel-description>{{ g.get('numeroParticipantes')?.value ? (g.get('numeroParticipantes')?.value + ' participantes') : 'Sin participantes' }}</mat-panel-description>
+            <div class="header-actions">
+              <button class="btn-danger-ghost" (click)="eliminarEstrategiaExtracurricular(i); $event.stopPropagation()">Eliminar</button>
+            </div>
+          </mat-expansion-panel-header>
+
+          <div class="panel-grid" [formGroup]="g">
+            <mat-form-field appearance="outline">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="nombre">
+              <mat-error>Campo obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-row">
+              <mat-label>Descripción</mat-label>
+              <textarea matInput formControlName="descripcion" rows="3"></textarea>
+              <mat-error>Campo obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Número de participantes</mat-label>
+              <input matInput type="number" min="1" formControlName="numeroParticipantes">
+              <mat-error>Ingrese un número válido</mat-error>
+            </mat-form-field>
+
+            <div class="file-row">
+              <input id="files-ext-{{i}}" type="file" class="file-input" multiple (change)="cargarEvidencias($event, g)">
+              <label class="btn-file" for="files-ext-{{i}}">Elegir archivos</label>
+              <mat-chip-listbox *ngIf="(g.get('evidencias')?.value || []).length" class="chips">
+                <mat-chip-option *ngFor="let ev of g.get('evidencias')?.value">{{ ev }}</mat-chip-option>
+              </mat-chip-listbox>
+              <button class="btn-navy" (click)="agregarEstrategiaExtracurricular(); $event.stopPropagation()">Agregar estrategia extracurricular</button>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </mat-tab>
+
+    <mat-tab label="Listado">
+      <div class="section-subtitle">Estrategias registradas</div>
+      <div class="listado">
+        <div class="tables">
+          <div class="table-card">
+            <div class="table-title">Curriculares</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Participantes</th>
+                  <th>Evidencias</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let e of registrosCurriculares">
+                  <td>{{ e.nombre }}</td>
+                  <td>{{ e.numeroParticipantes || 0 }}</td>
+                  <td><span class="chip" *ngFor="let ev of e.evidencias">{{ ev }}</span></td>
+                  <td class="text-end"><button class="btn-navy-ghost sm" (click)="seleccionarEstrategiaListado(e)">Ver participantes</button></td>
+                </tr>
+                <tr *ngIf="!registrosCurriculares.length">
+                  <td colspan="4" class="empty">Sin registros</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-card">
+            <div class="table-title">Extracurriculares</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Participantes</th>
+                  <th>Evidencias</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let e of registrosExtracurriculares">
+                  <td>{{ e.nombre }}</td>
+                  <td>{{ e.numeroParticipantes || 0 }}</td>
+                  <td><span class="chip" *ngFor="let ev of e.evidencias">{{ ev }}</span></td>
+                </tr>
+                <tr *ngIf="!registrosExtracurriculares.length">
+                  <td colspan="3" class="empty">Sin registros</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="participantes-card" *ngIf="estrategiaSeleccionada">
+          <div class="table-title">Participantes de {{ estrategiaSeleccionada?.nombre }}</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Perfil</th>
+                <th>Programa</th>
+                <th>Usuario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of estrategiaSeleccionada?.participantes || []">
+                <td>{{ p.perfil }}</td>
+                <td>{{ p.programaEstudio }}</td>
+                <td>{{ p.usuario }}</td>
+              </tr>
+              <tr *ngIf="!(estrategiaSeleccionada?.participantes || []).length">
+                <td colspan="3" class="empty">Sin participantes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+

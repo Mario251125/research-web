@@ -1,122 +1,124 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
 
-/* Global heading styles - Montserrat bold with standardized sizes */
+/* 2. DEFINIR LA PALETA DE COLORES Y FUENTES COMO VARIABLES GLOBALES */
+:root {
+  /* --- Tu paleta de colores extraída de tu CSS --- */
+  --font-family-principal: 'Montserrat', sans-serif;
+  --color-primario: #0a2e4c; /* Tu azul oscuro principal */
+  --color-acento: #ffb90b;   /* Tu color dorado de los gradientes */
+  --color-advertencia: #dc3545; /* Tu color de peligro */
+  --color-exito: #28a745;   /* Tu color de éxito */
+  
+  /* --- Colores de texto y fondo --- */
+  --color-fondo: #ECEBEC;
+  --color-texto-principal: #0a2e4c;
+  --color-texto-claro: #ffffff;
+}
+
+/* 3. DEFINIR LOS COLORES PARA EL MODO OSCURO */
+body.dark-mode {
+  --color-primario: #0a2e4c;
+  --color-acento: #ffb90b;
+
+  /* --- Invertimos fondo y texto --- */
+  --color-fondo: #0a2e4c;
+  --color-texto-principal: #FFFFFF;
+}
+
+/* 4. APLICAR ESTILOS GLOBALES USANDO LAS VARIABLES */
+html, body { 
+  height: 100%; 
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  font-family: var(--font-family-principal);
+  color: var(--color-texto-principal);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Estilos de encabezados (Tus estilos originales usando variables) */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Montserrat', sans-serif !important;
+  font-family: var(--font-family-principal) !important;
   font-weight: 700 !important;
-  color: #0a2e4c !important;
+  color: var(--color-texto-principal) !important;
   margin-bottom: 1rem;
 }
 
-/* Standardized heading sizes */
-h1 {
-  font-size: 2.5rem !important;
+h1 { font-size: 2.5rem !important; }
+h2 { font-size: 2rem !important; }
+h3 { font-size: 1.75rem !important; }
+h4 { font-size: 1.5rem !important; }
+h5 { font-size: 1.25rem !important; }
+h6 { font-size: 1.1rem !important; }
+
+/* 5. APLICAR LOS COLORES A LOS COMPONENTES DE ANGULAR MATERIAL */
+
+/* Botones con fondo */
+.mat-mdc-raised-button.mat-primary, .mat-mdc-flat-button.mat-primary {
+  background-color: var(--color-primario) !important;
+  color: var(--color-texto-claro) !important;
+}
+.mat-mdc-raised-button.mat-accent, .mat-mdc-flat-button.mat-accent {
+  background-color: var(--color-acento) !important;
+  color: var(--color-primario) !important; /* Texto oscuro para el botón dorado */
+}
+.mat-mdc-raised-button.mat-warn {
+  background-color: var(--color-advertencia) !important;
+  color: var(--color-texto-claro) !important;
 }
 
-h2 {
-  font-size: 2rem !important;
+/* Botones con borde */
+.mat-mdc-outlined-button.mat-warn, .mat-mdc-icon-button.mat-warn {
+  color: var(--color-advertencia) !important;
 }
 
-h3 {
-  font-size: 1.75rem !important;
+/* Tarjetas (mat-card) */
+.mat-mdc-card {
+  background-color: var(--color-fondo) !important;
+  color: var(--color-texto-principal) !important;
+}
+body:not(.dark-mode) .mat-mdc-card {
+  background-color: #ffffff !important; /* Fondo blanco para tarjetas en modo claro */
 }
 
-h4 {
-  font-size: 1.5rem !important;
+/* Campos de formulario */
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-outline-thick {
+    color: var(--color-primario) !important;
+}
+.mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+    color: var(--color-primario) !important;
+}
+.mat-mdc-input-element {
+  caret-color: var(--color-primario) !important;
+}
+.mat-mdc-select-arrow {
+  color: var(--color-texto-principal) !important;
 }
 
-h5 {
-  font-size: 1.25rem !important;
+/* 6. TUS ESTILOS PERSONALIZADOS (conservados y usando variables) */
+.nav-link.active {
+  background-color: var(--color-primario);
+  color: var(--color-texto-claro) !important;
+}
+body.dark-mode .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
-h6 {
-  font-size: 1.1rem !important;
+.card { /* Estilo para tus tarjetas que no son de Material */
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* Dark mode heading adjustments */
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode h4,
-body.dark-mode h5,
-body.dark-mode h6 {
-  color: #FFFFFF !important;
+/* Gradientes */
+.bg-gradient-primary {
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
 }
-
-  .nav-link.active {
-    background-color: #0a2e4c;
-    color: white !important;
-  }
-  
-  body {
-    background-color: #ECEBEC;
-    font-family: 'Montserrat', sans-serif;
-    color: #0a2e4c;
-  }
-  
-  .card {
-    border-radius: 15px;
-  }
-  
-  .bg-gradient-primary {
-    background: linear-gradient(90deg, #0a2e4c, #ffb90b);
-  }
-  
-  .bg-gradient-success {
-    background: linear-gradient(90deg, #28a745, #6abf69);
-  }
-  
-  .bg-gradient-warning {
-    background: linear-gradient(90deg, #ffc107, #ffdd57);
-  }
-  
-  .bg-gradient-danger {
-    background: linear-gradient(90deg, #dc3545, #ff6b6b);
-  }
-  
-  .list-group-item {
-    border: none;
-    background-color: #ECEBEC;
-  }
-  .card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  }
-  .bg-primary {
-    background: linear-gradient(90deg, #0a2e4c, #ffb90b); /* Matches dashboard card colors */
-  }
-  body.dark-mode {
-    background-color: #0a2e4c; /* Dark mode background */
-    color: #FFFFFF; /* Text color */
-  }
-  
-  body.dark-mode .bg-primary {
-    background: linear-gradient(90deg, #0a2e4c, #0a2e4c); /* Dark gradient */
-  }
-  
-  body.dark-mode .card {
-    background-color: #0a2e4c; /* Dark card background */
-    color: #FFFFFF;
-  }
-  
-  body.dark-mode .nav-link {
-    color: #ECEBEC;
-  }
-  
-  body.dark-mode .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.3);
-  }
-  
-  body.dark-mode .btn-outline-light {
-    border-color: #ECEBEC;
-    color: #ECEBEC;
-  }
-  
-  body.dark-mode .btn-outline-light:hover {
-    background-color: #ECEBEC;
-    color: #0a2e4c;
-  }
+.bg-gradient-success {
+  background: linear-gradient(90deg, var(--color-exito), #6abf69);
+}

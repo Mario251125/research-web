@@ -1,0 +1,128 @@
+<div class="container">
+  
+  <div class="header-container">
+    <h2>Gestión de Actividad Cultural</h2>
+  </div>
+
+  <mat-tab-group class="main-tabs" [(selectedIndex)]="selectedTab">
+    
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">list_alt</mat-icon>
+        Listado de Actividades
+      </ng-template>
+      <div class="tab-content">
+        <mat-card class="filter-card">
+          <mat-card-content class="filter-container" [formGroup]="filtrosForm">
+            
+            <mat-form-field appearance="outline" class="date-range-picker">
+              <mat-label>Filtrar por Rango de Fechas</mat-label>
+              <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate formControlName="fechaInicio" placeholder="Fecha inicio">
+                <input matEndDate formControlName="fechaFinal" placeholder="Fecha final">
+              </mat-date-range-input>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+            
+            <div class="filter-button-group">
+              <button mat-stroked-button class="btn-limpiar" (click)="limpiarFiltros()">
+                <mat-icon>cleaning_services</mat-icon> Limpiar
+              </button>
+              <button mat-raised-button class="btn-filtrar" (click)="aplicarFiltros()">
+                <mat-icon>search</mat-icon> Filtrar
+              </button>
+              <button mat-raised-button class="btn-exportar" (click)="exportarSNIES()">
+                <mat-icon>download</mat-icon> Exportar a SNIES
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <div class="table-container mat-elevation-z4">
+          <table mat-table [dataSource]="actividadesDataSource">
+            <ng-container matColumnDef="codigo"><th mat-header-cell *matHeaderCellDef>Código</th><td mat-cell *matCellDef="let el">{{el.codigo}}</td></ng-container>
+            <ng-container matColumnDef="descripcion"><th mat-header-cell *matHeaderCellDef>Descripción</th><td mat-cell *matCellDef="let el">{{el.descripcion}}</td></ng-container>
+            <ng-container matColumnDef="fechaInicio"><th mat-header-cell *matHeaderCellDef>Fecha Inicio</th><td mat-cell *matCellDef="let el">{{el.fechaInicio | date:'dd/MM/yyyy'}}</td></ng-container>
+            <ng-container matColumnDef="fechaFinal"><th mat-header-cell *matHeaderCellDef>Fecha Fin</th><td mat-cell *matCellDef="let el">{{el.fechaFinal | date:'dd/MM/yyyy'}}</td></ng-container>
+            <ng-container matColumnDef="acciones">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let element">
+                <button mat-icon-button color="primary" (click)="editarActividad(element)" matTooltip="Editar"><mat-icon>edit</mat-icon></button>
+                <button mat-icon-button color="warn" (click)="eliminarActividad(element.id)" matTooltip="Eliminar"><mat-icon>delete_outline</mat-icon></button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsActividades"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumnsActividades;"></tr>
+          </table>
+          <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+        </div>
+
+        <button mat-fab color="primary" class="fab-add-button" (click)="irANuevaActividad()" matTooltip="Registrar Nueva Actividad">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">{{ isEditing ? 'edit' : 'add_box' }}</mat-icon>
+        {{ isEditing ? 'Editar Actividad' : 'Registrar Actividad' }}
+      </ng-template>
+      <div class="tab-content">
+        <mat-card class="form-card" [formGroup]="actividadForm">
+          <mat-card-content>
+            <mat-accordion multi>
+              <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header><mat-panel-title><mat-icon>info_outline</mat-icon><strong>Información General</strong></mat-panel-title></mat-expansion-panel-header>
+                <div class="form-grid">
+                  <mat-form-field appearance="outline"><mat-label>Año</mat-label><mat-select formControlName="anio"><mat-option *ngFor="let anio of anios" [value]="anio">{{ anio }}</mat-option></mat-select></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Semestre</mat-label><mat-select formControlName="semestre"><mat-option *ngFor="let semestre of semestres" [value]="semestre">{{ semestre }}</mat-option></mat-select></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Unidad Organizacional</mat-label><mat-select formControlName="unidadOrganizacional"><mat-option *ngFor="let u of unidadesOrganizacionales" [value]="u.codigo">{{ u.nombre }}</mat-option></mat-select></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Código Actividad</mat-label><input matInput formControlName="codigo"></mat-form-field>
+                  <mat-form-field appearance="outline" class="full-width"><mat-label>Descripción</mat-label><textarea matInput formControlName="descripcion" rows="3"></textarea></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Tipo de Actividad</mat-label><mat-select formControlName="tipoActividad"><mat-option *ngFor="let t of tiposActividad" [value]="t">{{ t }}</mat-option></mat-select></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Fecha Inicio</mat-label><input matInput [matDatepicker]="pickerInicio" formControlName="fechaInicio"><mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle><mat-datepicker #pickerInicio></mat-datepicker></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Fecha Final</mat-label><input matInput [matDatepicker]="pickerFin" formControlName="fechaFinal"><mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle><mat-datepicker #pickerFin></mat-datepicker></mat-form-field>
+                </div>
+              </mat-expansion-panel>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header><mat-panel-title><mat-icon>monetization_on</mat-icon><strong>Fuentes de Financiación</strong></mat-panel-title></mat-expansion-panel-header>
+                <h3 class="subsection-title">Financiación Nacional</h3><div class="form-grid">
+                <mat-form-field appearance="outline"><mat-label>Fuente Nacional</mat-label><mat-select formControlName="fuenteNacional"><mat-option *ngFor="let f of fuentesNacionales" [value]="f">{{ f }}</mat-option></mat-select></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>Valor Financiación Nacional</mat-label><input matInput type="number" formControlName="valorFinanciacionNacional"></mat-form-field></div>
+                <h3 class="subsection-title">Financiación Internacional (Opcional)</h3><div class="form-grid">
+                <mat-form-field appearance="outline"><mat-label>Nombre Institución</mat-label><input matInput formControlName="nombreInstitucion"></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>País Financiador</mat-label><mat-select formControlName="paisFinanciador"><mat-option *ngFor="let p of paises" [value]="p.code">{{ p.name }}</mat-option></mat-select></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>Fuente Internacional</mat-label><mat-select formControlName="fuenteInternacional"><mat-option *ngFor="let f of fuentesInternacionales" [value]="f">{{ f }}</mat-option></mat-select></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>Valor Financiación Intl.</mat-label><input matInput type="number" formControlName="valorFinanciacionInternacional"></mat-form-field></div>
+              </mat-expansion-panel>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header><mat-panel-title><mat-icon>groups</mat-icon><strong>Recurso Humano Asociado</strong></mat-panel-title></mat-expansion-panel-header>
+                <div [formGroup]="recursoHumanoForm" class="recurso-humano-form">
+                  <mat-form-field appearance="outline"><mat-label>Tipo Documento</mat-label><mat-select formControlName="tipoDocumento"><mat-option *ngFor="let td of tiposDocumento" [value]="td">{{ td }}</mat-option></mat-select></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Nro. Documento</mat-label><input matInput formControlName="numeroDocumento"></mat-form-field>
+                  <mat-form-field appearance="outline"><mat-label>Dedicación</mat-label><input matInput formControlName="dedicacion"></mat-form-field>
+                  <button mat-stroked-button color="primary" type="button" [disabled]="!recursoHumanoForm.valid" (click)="agregarRecurso()"><mat-icon>add</mat-icon> Agregar</button>
+                </div>
+                <table mat-table [dataSource]="recursosHumanosDataSource" *ngIf="recursosHumanos.length > 0">
+                  <ng-container matColumnDef="tipoDocumento"><th mat-header-cell *matHeaderCellDef>Tipo</th><td mat-cell *matCellDef="let el">{{el.tipoDocumento}}</td></ng-container>
+                  <ng-container matColumnDef="numeroDocumento"><th mat-header-cell *matHeaderCellDef>Número</th><td mat-cell *matCellDef="let el">{{el.numeroDocumento}}</td></ng-container>
+                  <ng-container matColumnDef="dedicacion"><th mat-header-cell *matHeaderCellDef>Dedicación</th><td mat-cell *matCellDef="let el">{{el.dedicacion}}</td></ng-container>
+                  <ng-container matColumnDef="acciones"><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef="let el; let i = index;"><button mat-icon-button color="warn" (click)="eliminarRecurso(i)"><mat-icon>delete_outline</mat-icon></button></td></ng-container>
+                  <tr mat-header-row *matHeaderRowDef="displayedColumnsRecursos"></tr><tr mat-row *matRowDef="let row; columns: displayedColumnsRecursos;"></tr>
+                </table>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </mat-card-content>
+          <mat-card-actions class="form-actions">
+            <button mat-stroked-button (click)="cancelarEdicion()">Cancelar</button>
+            <button mat-raised-button color="primary" (click)="guardarActividad()">
+              <mat-icon>save</mat-icon> {{ isEditing ? 'Actualizar Actividad' : 'Guardar Actividad' }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

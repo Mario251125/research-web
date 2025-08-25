@@ -1,0 +1,123 @@
+/* Variables de color institucionales */
+:root {
+  --color-primario: #0a2e4c; /* Azul oscuro */
+  --color-acento: #f0b913;   /* Dorado/Amarillo */
+  --color-fondo: #f8f9fa;
+  --color-texto: #343a40;
+}
+
+/* Contenedor principal */
+.graduados-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 2rem auto;
+  background-color: var(--color-fondo);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Encabezado del formulario */
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-header h2 {
+  color: var(--color-primario);
+  font-weight: 700;
+  font-size: 1.75rem;
+}
+
+.form-header p {
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+/* --- ESTILOS MEJORADOS PARA EL STEPPER --- */
+
+/* Círculo y número del paso SELECCIONADO (ACTIVO) */
+::ng-deep .mat-step-header .mat-step-icon-selected {
+  background-color: var(--color-acento) !important;
+  color: var(--color-primario) !important;
+  /* Hacemos el círculo y el número más grandes */
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+}
+
+/* Círculo de los pasos ya completados */
+::ng-deep .mat-step-header .mat-step-icon-state-edit {
+    background-color: var(--color-primario) !important;
+}
+
+/* Etiqueta del paso activo */
+::ng-deep .mat-step-header .mat-step-label.mat-step-label-active {
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+/* --- FIN DE ESTILOS MEJORADOS --- */
+
+
+/* Contenido de cada paso */
+.step-content h3 {
+  font-weight: 600;
+  color: var(--color-primario);
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+  /* Reducimos el tamaño del subtítulo */
+  font-size: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Botones */
+.step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.mat-raised-button.mat-primary {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.mat-stroked-button.mat-primary {
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+}
+
+/* Items dinámicos */
+.dynamic-item-container {
+  border-left: 3px solid var(--color-acento);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+/* Paso final */
+.summary-content {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.summary-icon {
+  font-size: 4rem;
+  width: 4rem;
+  height: 4rem;
+  color: #28a745; /* Verde para éxito */
+  margin-bottom: 1rem;
+}
